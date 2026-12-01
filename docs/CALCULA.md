@@ -59,8 +59,12 @@ Design pillars (each defensible against the research in §3):
   most robust learning effects (Roediger & Karpicke 2006; Cepeda et al.
   2006) — hence per-fact scheduling.
 - **Timed testing** improves speed for some learners but induces math
-  anxiety in others, especially early and when public or graded (Boaler
-  2014 *Fluency Without Fear*; Ramirez et al. 2013). Mitigations we
+  anxiety in others, especially early and when public or graded (Boaler,
+  Williams & Confer 2015 *Fluency Without Fear*; Ramirez et al. 2013) —
+  while the WWC practice guide (Fuchs et al. 2021, Rec. 6, strong evidence)
+  supports brief 1–5 min timed activities *after* a concept is taught,
+  framed as meet-or-beat with accuracy as the goal and immediate
+  correction of errors. Mitigations we
   adopt: learner-chosen, private, personal-best only, untimed and
   hidden-clock options, never required for stars or mastery.
 - **Bilingual math:** emergent bilinguals benefit from hearing and
@@ -86,6 +90,13 @@ Design pillars (each defensible against the research in §3):
 | **Leaderboards / class competition** | ❌ rejected | Public speed comparison is the anxiety driver; also needs accounts |
 | **Daily streak pressure** | ❌ rejected | Loss-aversion mechanics conflict with “never punitive” |
 | **Lola game: Lola flies home as facts get faster** | ⏸️ later | Reuse El Vuelo once the core loop is proven |
+| **Ruta sugerida** (0/1 → 10/5 → 2/9 → 3/4 → 6/7/8 → 11/12) on the picker | ✅ v1 | WWC sequencing; a suggestion, never a lock |
+| **“Dilo en voz alta”** before each flash-card flip | ✅ v1 | Can-Do 2026 Interpersonal NM example (“2 times 3 is 6”); oral production, no mic |
+| **Three-way self-rating** ¡Lo sé! / Lo calculo / Todavía no | ✅ v1 | Separates recall from strategy use (Baroody phases; IM grade 3) |
+| **Corrige tus errores** after a timed test | ✅ v1 | WWC Rec. 6: immediate correction with a strategy |
+| **Meet-or-beat history chart** (last 10 runs per setting) | ✅ v1 | WWC graphing example; self-referenced progress |
+| **Missing-factor items** (3 × __ = 12) | ⏸️ D (with ÷) | Grade-3 standard (3.OA.A.4/B.6); natural bridge to ÷ |
+| **“Construye el número”** word tiles (*cincuenta · y · seis*) | ⏸️ E | Presentational NM production without spelling load; reuse Conjuga Práctica tiles |
 
 ## 4. Architecture
 
@@ -135,11 +146,17 @@ extra card, not a rewrite. Spanish operator words: `por` (×),
 ```
   `ms` = rolling median response time for that fact (fluency signal).
   `timed` signature = `${op}|${sorted tables}|${seconds}` (e.g.
-  `mul|3,4|60`), so “3s in 1 min” has its own personal best.
+  `mul|3,4|60`), so “3s in 1 min” has its own personal best; each
+  signature also keeps `history` (last 10 runs: correct, total, ms, at)
+  for the meet-or-beat chart.
 - **Leitner boxes** 0–4; a right answer moves a fact up one box, a miss
   moves it to box 1 (never below 1 once seen — informative, not punitive);
-  due after 0/1/2/4/7 days. Flash-card “¡Lo sé!” counts as right;
-  “Todavía no” as a miss.
+  due after 0/0/1/3/7 days by box (a miss is due again the same day,
+  so 🔁 Repasa brings it back today); a first-ever correct answer starts
+  at box 2, a first-ever miss at box 1. Flash-card “¡Lo sé!” counts as right;
+  “Lo calculo” (worked it out with a strategy) counts as right but caps
+  the box at 3 — only instant recall or timed fluency reaches box 4;
+  “Todavía no” is a miss.
 - **Mastery** (Mapa colour) per fact: `new` (unseen) · `learning`
   (box ≤ 1) · `growing` (box 2–3) · `fluent` (box 4 **and** median ≤ 3 s).
 
@@ -167,15 +184,19 @@ extra card, not a rewrite. Spanish operator words: `por` (×),
   every displayed fact is tap-to-hear).
 - **Setting “Números en palabras”** (☰ switch, Calcula-only): prompts
   show *siete por ocho* instead of 7 × 8.
-- Register: Latin American classroom Spanish; “la tabla del 3”,
-  “por”, “es igual a”; no vosotros.
+- Register (verified against SDCOE's Spanish CCSS and Latin American
+  texts): model sentence “tres por cuatro es igual a doce”; recited chant
+  form “tres por uno, tres; tres por dos, seis…”; skip count “tres, seis,
+  nueve…”; “la tabla del tres”, “las tablas de multiplicar”, “producto”,
+  “factor”, **“matriz”** for arrays; “¿Cuánto es…?”; future ÷ “entre”;
+  no vosotros; numbers as standalone cardinals (“veintiuno”).
 
 ## 7. Activities & scoring tracks (rule 3)
 
 | Key | Name | Track | Round |
 |---|---|---|---|
 | `estudia` | 📖 Estudia la tabla | unscored | the 13 facts as a table with dot-array on tap, strategy card, commutative hints, Spanish chant (skip count with highlight), tap-to-hear |
-| `tarjetas` | 🃏 Tarjetas | unscored (feeds Leitner) | flip card (front `3 × 4`, back `12 · doce` + phrase); self-rate ¡Lo sé! / Todavía no; due cards first; printable sheet |
+| `tarjetas` | 🃏 Tarjetas | unscored (feeds Leitner) | flip card (front `3 × 4` + prompt “🗣️ Dilo en voz alta: tres por cuatro es…”, back `12 · doce` + full phrase); self-rate ¡Lo sé! / Lo calculo / Todavía no; due cards first; printable cut-out sheet |
 | `elige` | ✅ Elige | ⭐ | 13 items, 4 numeric options |
 | `escribe` | ✏️ Escribe | ⭐ | 13 items, typed answer with on-screen keypad (0–9, ⌫, ✓) — production |
 | `palabras` | 🔤 En palabras | ⭐ | 13 items: show `3 × 4 = ?`, pick the written Spanish answer (*doce / trece / catorce*); prompt shows digits; with “Números en palabras” on, the prompt is words too |
@@ -192,20 +213,30 @@ retry — retrieval right after correction).
 ## 8. ⏱️ Contrarreloj (timed practice test)
 - **Setup screen:** pick **one or more tables** (0–12 chips, plus
   shortcuts “0–5”, “6–12”, “Todas”), a **time limit** (30 s · 1 min ·
-  2 min · 3 min · 5 min · **Sin reloj / Modo calma**), an **answer mode**
-  (✏️ keypad — default; ✅ options; 🔤 palabras), and **“Esconder el reloj”**.
+  2 min · 3 min · 5 min · **Sin reloj / Modo calma**; default = 1 min
+  per chosen table, capped at 5 — the WWC 1–5 min window, ~13 facts per
+  minute), an **answer mode** (✏️ keypad — default; ✅ options;
+  🔤 palabras), and a clock display: **barra** (default: a shrinking bar,
+  no digits, no sounds) · **segundos** · **escondido**. A soft nudge (never
+  a block) appears when a chosen table has no Estudia/Elige history yet:
+  “¿Estudiamos primero la tabla del 7?”.
 - **Question set:** every fact of every chosen table exactly once,
   shuffled (3s → 13 questions; 3s+4s → 26). The round ends when all are
   answered or time runs out (unanswered = not counted, shown as “sin
   tiempo”). No penalty for skipping (⏭️ Pasa); skipped facts return at
   the end if time remains.
-- **Feedback during the test:** minimal (✓/✗ flash + count) — the
-  Spanish answer echo is shown on the results screen to keep speed tests
-  fast; misses still update Leitner.
-- **Results:** correct / total, time used, facts per minute, a **personal
-  best** badge when beaten for that exact signature (tables + limit),
-  the list of misses with `3 × 4 = 12 · tres por cuatro es igual a doce`
-  (tap-to-hear), and “🃏 Practica estas” (flash cards of just the misses).
+- **Feedback during the test:** a ✓ flash on a right answer; on a miss
+  the correct numeral shows for ~1 s (immediate correction, WWC) before
+  the next item; the full Spanish echo is on the results screen. Misses
+  update Leitner.
+- **Results:** headline is **accuracy** (correct / total), then time
+  used; a **meet-or-beat** line against the personal best for that exact
+  signature (tables + limit) and a small private chart of the last 10
+  runs; then **“✏️ Corrige tus errores”** — re-answer each miss, untimed,
+  with its strategy card and the Spanish echo `3 × 4 = 12 · tres por
+  cuatro es igual a doce` (tap-to-hear) — and “🃏 Practica estas”
+  (flash cards of just the misses). Facts-per-minute appears only in the
+  Informe (adult view).
 - **Anxiety guardrails:** opt-in only; private; no ranks; the clock is a
   shrinking bar plus seconds (hideable); last 10 s never flash red; copy
   is self-referenced (“¡Tu mejor marca!” / “Sigue practicando: tu mejor
@@ -215,7 +246,7 @@ retry — retrieval right after correction).
 
 | Route | Screen | Chrome |
 |---|---|---|
-| `#/` | **Inicio** — Lola, ⭐ total, operation tabs (× only in v1; future ops appear as tabs), **table picker 0–12** (cards with ⭐/9 and a mini mastery bar), 🔁 Repasa hoy (due facts), entry cards for ⏱️ Contrarreloj and 🗺️ Mapa | ☰ only |
+| `#/` | **Inicio** — Lola, ⭐ total, operation tabs (× only in v1; future ops appear as tabs), **table picker 0–12** (cards with ⭐/9 and a mini mastery bar; a “Ruta sugerida” toggle orders/badges the cards 0, 1, 10, 5, 2, 9, 3, 4, 6, 7, 8, 11, 12), 🔁 Repasa hoy (due facts), entry cards for ⏱️ Contrarreloj and 🗺️ Mapa | ☰ only |
 | `#/tabla/<t>` | **Tabla** screen — the 6 activity cards for table *t* + mini mastery row | crumbs + ☰ |
 | `#/estudia/<t>` · `#/tarjetas/<t>` · `#/juego/<t>/<act>` | activities | crumbs + ☰ + ℹ️ |
 | `#/repasa` | mixed review of due facts (Leitner) — Elige/Escribe mix, ⭐-less | crumbs + ☰ + ℹ️ |

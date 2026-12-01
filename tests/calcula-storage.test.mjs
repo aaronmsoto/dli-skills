@@ -1,0 +1,128 @@
+/**
+ * Calcula progress (docs/CALCULA.md §4.2, §7, §8): calcula.v1 schema,
+ * shared starsFor, ⭐ totals (9/table, 117), 🎧 isolation, per-fact
+ * Leitner memory, ⏱️ personal bests, robustness, and "Borrar" clearing
+ * ONLY calcula.v1. localStorage is stubbed BEFORE the module loads.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const mem = new Map();
+globalThis.localStorage = {
+  getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+  setItem: (k, v) => mem.set(k, String(v)),
+  removeItem: (k) => mem.delete(k),
+};
+mem.set("conjuga.v1", JSON.stringify({ settings: { sound: false, hints: true }, best: { "1.present.choice": { score: 10, total: 10, stars: 3, plays: 1, at: 1 } } }));
+mem.set("cuentos.v1", JSON.stringify({ best: { "x.1.preguntas": { score: 5, total: 5, stars: 3 } }, reads: {} }));
+mem.set("calcula.v1", "{not json");
+
+const store = await import("../calcula/js/storage.js");
+const { timedSignature, DAY } = await import("../calcula/js/facts.js");
+const saved = () => JSON.parse(mem.get("calcula.v1"));
+const NOW = Date.UTC(2026, 11, 1);
+
+test("corrupt storage starts fresh", () => {
+  assert.equal(store.totalStars("mul"), 0);
+  assert.deepEqual(store.getFacts(), {});
+  mem.set("calcula.v1", JSON.stringify({ best: [], facts: "x", timed: null }));
+  store.reload();
+  assert.equal(store.totalStars("mul"), 0);
+  assert.deepEqual(store.getFacts(), {});
+  assert.equal(store.getTimed("mul|3|60"), null);
+});
+
+test("recordResult writes calcula.v1 with shared starsFor; keeps best", () => {
+  const r = store.recordResult("mul", 3, "elige", 11, 13, NOW); // 84.6% → 2
+  assert.equal(r.stars, 2);
+  const e = saved().best["mul.3.elige"];
+  assert.deepEqual(e, { score: 11, total: 13, stars: 2, plays: 1, at: NOW });
+  store.recordResult("mul", 3, "elige", 5, 13, NOW);
+  assert.equal(store.getBest("mul", 3, "elige").stars, 2);
+  assert.equal(store.getBest("mul", 3, "elige").plays, 2);
+  store.recordResult("mul", 3, "elige", 13, 13, NOW);
+  assert.equal(store.getBest("mul", 3, "elige").stars, 3);
+});
+
+test("unscored / timed activities can't record stars (rule 3)", () => {
+  for (const act of ["estudia", "tarjetas", "reloj", "nope"]) {
+    assert.throws(() => store.recordResult("mul", 3, act, 13, 13));
+  }
+});
+
+test("tableStars / totalStars count Elige+Escribe+Palabras only; 🎧 separate", () => {
+  store.recordResult("mul", 3, "escribe", 13, 13);
+  store.recordResult("mul", 3, "palabras", 8, 13); // 61.5% → 1
+  store.recordResult("mul", 7, "palabras", 13, 13);
+  store.recordResult("mul", 3, "escucha", 13, 13);
+  assert.equal(store.tableStars("mul", 3), 3 + 3 + 1);
+  assert.equal(store.totalStars("mul"), 7 + 3);
+  assert.equal(store.badges("mul", 3), 3);
+  assert.equal(store.badges("mul", 4), 0);
+});
+
+test("recordFact applies Leitner + timing and persists", () => {
+  const e1 = store.recordFact("mul", 7, 8, { correct: false, ms: 5000 }, NOW);
+  assert.equal(e1.box, 1);
+  assert.equal(saved().facts["mul:7x8"].wrong, 1);
+  const e2 = store.recordFact("mul", 7, 8, { correct: true, ms: 2500 }, NOW + DAY);
+  assert.deepEqual({ box: e2.box, seen: e2.seen, right: e2.right, ms: e2.ms }, { box: 2, seen: 2, right: 1, ms: 2500 });
+  assert.deepEqual(store.getFact("mul", 7, 8), e2);
+  store.recordFact("mul", 3, 4, { correct: true, ms: 1500 }, NOW); // box 2
+  assert.throws(() => store.recordFact("div", 12, 3, { correct: true }));
+  const facts = store.getFacts();
+  facts["mul:7x8"] = null; // a copy — the store is untouched
+  assert.ok(store.getFact("mul", 7, 8));
+});
+
+test("dueFacts by Leitner interval", () => {
+  // both facts sit in box 2 (due 1 day after their last answer):
+  // 3×4 answered at NOW, 7×8 at NOW + 1 day
+  const ids = (t) => store.dueFacts(t).map((f) => `${f.a}x${f.b}`).sort();
+  assert.deepEqual(ids(NOW + DAY - 1), []);
+  assert.deepEqual(ids(NOW + DAY), ["3x4"]);
+  assert.deepEqual(ids(NOW + 2 * DAY), ["3x4", "7x8"]);
+  store.recordFact("mul", 6, 7, { correct: false, ms: 4000 }, NOW + 2 * DAY); // miss → box 1, due the same day
+  assert.deepEqual(ids(NOW + 2 * DAY), ["3x4", "6x7", "7x8"]);
+});
+
+test("recordTimed: more correct wins; tie → less time; first run is a best", () => {
+  const sig = timedSignature("mul", [3, 4], 60);
+  let r = store.recordTimed(sig, { correct: 20, total: 26, ms: 60000 }, NOW);
+  assert.deepEqual([r.isNewBest, r.isFirst], [true, true]);
+  r = store.recordTimed(sig, { correct: 18, total: 26, ms: 40000 }, NOW + 1);
+  assert.deepEqual([r.isNewBest, r.isFirst], [false, false]);
+  assert.equal(r.best.correct, 20);
+  assert.equal(r.best.plays, 2);
+  r = store.recordTimed(sig, { correct: 20, total: 26, ms: 55000 }, NOW + 2);
+  assert.equal(r.isNewBest, true, "tie on correct, faster");
+  assert.deepEqual(store.getTimed(sig), { correct: 20, total: 26, ms: 55000, at: NOW + 2, plays: 3 });
+  r = store.recordTimed(sig, { correct: 20, total: 26, ms: 58000 }, NOW + 3);
+  assert.equal(r.isNewBest, false, "tie on correct, slower");
+  assert.equal(store.getTimed("mul|3|calma"), null);
+  assert.deepEqual(Object.keys(store.allTimed()), [sig]);
+  assert.equal(saved().timed[sig].correct, 20);
+});
+
+test("settings come from the shared conjuga.v1", () => {
+  assert.equal(store.getSettings().sound, false);
+  assert.equal(store.starsFor(13, 13), 3);
+});
+
+test("reload re-reads storage", () => {
+  mem.set("calcula.v1", JSON.stringify({ best: { "mul.5.elige": { score: 13, total: 13, stars: 3 } } }));
+  store.reload();
+  assert.equal(store.tableStars("mul", 5), 3);
+  assert.equal(store.tableStars("mul", 3), 0);
+});
+
+test("resetProgress clears ONLY calcula.v1", () => {
+  store.recordResult("mul", 2, "elige", 13, 13);
+  store.resetProgress();
+  assert.equal(mem.has("calcula.v1"), false);
+  assert.equal(store.totalStars("mul"), 0);
+  assert.deepEqual(store.getFacts(), {});
+  assert.ok(mem.has("conjuga.v1"));
+  assert.ok(mem.has("cuentos.v1"));
+  assert.equal(JSON.parse(mem.get("conjuga.v1")).best["1.present.choice"].stars, 3);
+});
