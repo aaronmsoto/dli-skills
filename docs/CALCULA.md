@@ -301,6 +301,27 @@ keypad works with a physical keyboard (digits, Backspace, Enter).
   personal best), Mapa, Informe, voiceless + stubbed-voice, dark, 360 px,
   axe zero critical/serious; chained into `npm run e2e`.
 
+## 12b. Implementation notes (phase A build, 2026-12-01)
+
+- Default timed limit = 1 min per chosen table **rounded up to an offered
+  limit** (so 4 tables → 5 min), capped at 5.
+- “Ruta sugerida” is a per-device setting stored with the shared site
+  settings (`conjuga.v1` → `calculaRuta`), default off (numeric order).
+- The study nudge fires for a table with no Calcula history (no stars and
+  no fact seen) — Estudia visits are not stored.
+- Tarjetas: only a card's first rating in a session is recorded; a
+  “Todavía no” card returns at most twice; flash cards record no response
+  time (so they can raise a fact to box 4 but never make it “fluent”).
+- Mapa cells are links (they navigate) with non-colour cues 🌱/🌿/🌳 and a
+  dashed border for new facts; aria-labels carry the words.
+- No operation tab row while × is the only operation (it appears with ÷).
+- “Corrige tus errores” re-answers in the run's answer mode and records
+  nothing new (misses were recorded during the run).
+- A miss's hint uses the most useful rule for that fact (×0, ×1, ×10
+  rules) before the table's general strategy.
+- Not built in v1: the reverse 🔤 direction (words → numeral).
+- Spaced repetition uses `DUE_DAYS = [0, 0, 1, 3, 7]` by box.
+
 ## 13. Phases
 - **A (this build):** everything above for ×, site integration, docs.
 - **B:** UX evaluation + fixes (same method as Cuentos).
