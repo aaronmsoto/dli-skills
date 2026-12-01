@@ -25,7 +25,7 @@ const NOW = Date.UTC(2026, 11, 1);
 test("corrupt storage starts fresh", () => {
   assert.equal(store.totalStars("mul"), 0);
   assert.deepEqual(store.getFacts(), {});
-  mem.set("calcula.v1", JSON.stringify({ best: [], facts: "x", timed: null }));
+  mem.set("calcula.v1", JSON.stringify({ best: [], facts: "x", timed: null, visits: 7 }));
   store.reload();
   assert.equal(store.totalStars("mul"), 0);
   assert.deepEqual(store.getFacts(), {});
@@ -123,10 +123,42 @@ test("recordTimed keeps the last 10 runs per signature (oldest first), best or n
 });
 
 test("recordFact passes the Lo calculo cap through", () => {
-  for (let i = 0; i < 5; i++) store.recordFact("mul", 9, 9, { correct: true, cap: 3 }, NOW);
+  for (let i = 0; i < 5; i++) store.recordFact("mul", 9, 9, { correct: true, cap: 3 }, NOW + i * 7 * DAY);
   assert.equal(store.getFact("mul", 9, 9).box, 3);
-  store.recordFact("mul", 9, 9, { correct: true }, NOW);
+  store.recordFact("mul", 9, 9, { correct: true }, NOW + 5 * 7 * DAY);
   assert.equal(store.getFact("mul", 9, 9).box, 4);
+});
+
+test("NH-1: three right rounds on the same day leave a new fact at box 2", () => {
+  for (let i = 0; i < 3; i++) store.recordFact("mul", 8, 7, { correct: true, ms: 1500 }, NOW + i * 60_000);
+  const e = store.getFact("mul", 8, 7);
+  assert.equal(e.box, 2);
+  assert.equal(e.right, 3);
+  store.recordFact("mul", 8, 7, { correct: true, ms: 1500 }, NOW + 120_000 + DAY);
+  assert.equal(store.getFact("mul", 8, 7).box, 3, "promotes once it is due (next day)");
+});
+
+test("recordVisit: unscored Estudia/Tarjetas visits only; never stars", () => {
+  assert.equal(store.getVisit("mul", 4, "estudia"), null);
+  const v = store.recordVisit("mul", 4, "estudia", NOW);
+  assert.deepEqual(v, { n: 1, at: NOW });
+  store.recordVisit("mul", 4, "estudia", NOW + 5);
+  assert.deepEqual(saved().visits["mul.4.estudia"], { n: 2, at: NOW + 5 });
+  store.recordVisit("mul", 4, "tarjetas", NOW);
+  assert.equal(store.getVisit("mul", 4, "tarjetas").n, 1);
+  for (const act of ["elige", "escribe", "palabras", "escucha", "reloj", "nope"]) {
+    assert.throws(() => store.recordVisit("mul", 4, act, NOW), act);
+  }
+  assert.throws(() => store.recordVisit("mul", 13, "estudia", NOW));
+  assert.throws(() => store.recordResult("mul", 4, "estudia", 13, 13), "recordResult still refuses estudia");
+  assert.equal(store.tableStars("mul", 4), 0, "a visit is never a star");
+});
+
+test("recordTimed keeps `answered` in the run when given", () => {
+  const sig = timedSignature("mul", [11], 60);
+  const r = store.recordTimed(sig, { correct: 5, total: 13, ms: 60000, answered: 6 }, NOW);
+  assert.equal(r.best.answered, 6);
+  assert.deepEqual(store.timedHistory(sig), [{ correct: 5, total: 13, ms: 60000, answered: 6, at: NOW }]);
 });
 
 test("settings come from the shared conjuga.v1", () => {

@@ -292,32 +292,39 @@
 .ca-key-del { font-size: 1.3rem; }
 
 /* ---------- Tarjetas ---------- */
+/* NH-13: both faces share ONE grid cell, so the card is always as tall as
+   its taller face — revealing the back never changes the card's height */
 .ca-card {
   max-width: 520px; margin: 0 auto; min-height: 200px; padding: 20px 18px;
-  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  display: grid; align-items: center;
   text-align: center; cursor: pointer;
   background: var(--card); border-radius: var(--radius-lg, 22px);
   border: 3px solid var(--brand-tint); box-shadow: var(--shadow-raised, var(--shadow));
 }
 .ca-card:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .ca-card.is-flipped { cursor: default; border-color: var(--brand); }
-.ca-card.is-flipped .ca-front { padding-bottom: 10px; border-bottom: 2px dashed var(--ca-line); }
-.ca-card.is-flipped .ca-say-aloud { display: none; }
+.ca-face { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.ca-card:not(.is-flipped) .ca-back, .ca-card.is-flipped .ca-front { visibility: hidden; opacity: 0; }
 .ca-card-q { font-family: var(--font-display, inherit); font-weight: 800; font-size: 2.8rem; line-height: 1.1; margin: 0; color: var(--ink); }
-.ca-card.is-flipped .ca-card-q { font-size: 1.6rem; color: var(--ink-soft); }
 .ca-say-aloud { margin: 0; font-weight: 700; color: var(--ink); }
 .ca-say-aloud .h-en { display: block; font-weight: 400; }
 .ca-card-a { margin: 0; }
+.ca-card-eq { margin: 0; font-family: var(--font-display, inherit); font-weight: 800; font-size: 1.4rem; color: var(--ink-soft); }
 .ca-card-num { font-family: var(--font-display, inherit); font-weight: 800; font-size: 3rem; color: var(--brand); }
 .ca-card-word { font-size: 1.5rem; font-weight: 800; color: var(--ink); }
 .ca-card-frase { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 1.15rem; font-style: italic; color: var(--ink); }
-.ca-card-tip { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.ca-card-tip { margin: 0; color: var(--ink); font-size: 0.95rem; text-align: left; }
+.ca-card-tip summary { cursor: pointer; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; color: var(--ink); }
+.ca-card-tip summary .h-en { font-weight: 400; }
+.ca-card-tip p { margin: 2px 0 0; }
+.ca-card-tip-en { display: block; color: var(--ink-soft); }
 .ca-card-actions { max-width: 560px; margin: 14px auto 0; text-align: center; }
 .ca-flip { min-height: 56px; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 6px; }
 .ca-flip kbd { font-size: 0.75rem; padding: 0 6px; border-radius: 6px; background: transparent; color: inherit; border: 1.5px solid currentColor; }
 .ca-rate-q { margin: 0 0 8px; font-weight: 800; }
 .ca-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ca-rate { min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 800; padding: 6px 4px; }
+:root[data-redesign] .ca-rate { border-radius: var(--radius-md, 16px); } /* NH-13: never a squashed pill */
 .ca-rate .h-en { font-weight: 400; font-size: 0.8rem; }
 .ca-rate kbd { font-size: 0.7rem; padding: 0 6px; border-radius: 6px; background: var(--brand-tint); color: var(--ink); }
 :root[data-redesign] .ca-rate-se { background: var(--good-bg); color: var(--good-ink); border: 2px solid var(--good); }
@@ -395,18 +402,38 @@
 .ca-start-row { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 18px 0 6px; }
 .ca-summary { margin: 0; font-weight: 800; text-align: center; }
 .ca-start { min-height: 56px; font-size: 1.2rem; padding: 0 28px; }
-:root[data-redesign] .ca-start:disabled { background: var(--brand-tint); color: var(--ink); box-shadow: none; cursor: not-allowed; border: 2px dashed var(--ca-line); }
+:root[data-redesign] .ca-start[aria-disabled="true"] { background: var(--brand-tint); color: var(--ink); box-shadow: none; cursor: not-allowed; border: 2px dashed var(--ca-line); }
+.ca-pick-hint { margin: 0 0 8px; font-weight: 800; color: var(--ink); }
+.ca-pick-hint[hidden] { display: none; }
+/* CW-3 / NH-3: on phones and tablets the summary + start stay in reach */
+@media (max-width: 768px) {
+  .ca-start-row {
+    position: sticky; bottom: 0; z-index: 5;
+    flex-direction: row; justify-content: space-between; gap: 10px;
+    margin: 18px -16px 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--card); border-top: 2px solid var(--brand-tint);
+    box-shadow: 0 -6px 16px color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .ca-start-row .ca-summary { text-align: left; font-size: 0.95rem; flex: 1; min-width: 0; }
+  .ca-start-row .ca-summary-best { display: block; font-weight: 700; color: var(--ink-soft); }
+  .ca-start { flex: none; padding: 0 18px; }
+}
 
 /* ---------- Contrarreloj: run ---------- */
 .ca-run-head { display: flex; align-items: center; gap: 10px; }
 .ca-timer { flex: 1; margin: 0; font-weight: 700; color: var(--ink-soft); }
-/* the bar: calm brand green, NEVER red, no pulse; width only */
+/* the time bar (CW-2): amber/sand — visibly NOT the green progress bar —
+   with ⏱️ + a "Tiempo / Time" label; NEVER red, no pulse; width only */
+.ca-timer-bar { display: flex; align-items: center; gap: 8px; }
+.ca-time-label { flex: none; font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+.ca-time-label .h-en { font-weight: 400; }
 .ca-timebar {
-  display: block; height: 14px; overflow: hidden;
+  flex: 1; display: block; height: 14px; overflow: hidden;
   border-radius: var(--radius-pill, 999px);
-  background: var(--brand-tint); border: 1px solid var(--ca-line);
+  background: color-mix(in srgb, var(--star) 18%, var(--card));
+  border: 1.5px dashed color-mix(in srgb, var(--star-glyph) 60%, transparent);
 }
-.ca-timefill { display: block; height: 100%; background: var(--brand); border-radius: inherit; }
+.ca-timefill { display: block; height: 100%; background: color-mix(in srgb, var(--star) 75%, var(--card)); border-radius: inherit; }
 .ca-timesecs { font-family: var(--font-display, inherit); font-size: 1.5rem; color: var(--ink); font-variant-numeric: tabular-nums; }
 .ca-run-progress { margin: 6px 0; color: var(--ink-soft); font-weight: 700; }
 .ca-run-prompt { position: relative; }
@@ -415,8 +442,8 @@
 .ca-flash-ok { box-shadow: inset 0 0 0 3px var(--good); }
 .ca-flash-miss { box-shadow: inset 0 0 0 3px var(--star-glyph); }
 .ca-flash-miss .ca-flash strong { font-size: 1.8rem; color: var(--ink); }
-.ca-pass-row { text-align: center; margin-top: 12px; }
-.ca-pass { min-height: 48px; }
+.ca-pass-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.ca-pass, .ca-end { min-height: 48px; }
 
 /* ---------- Contrarreloj: results ---------- */
 .ca-acc { font-size: 2rem; }
@@ -426,6 +453,15 @@
 .ca-best { font-size: 1.25rem; font-weight: 800; margin: 8px 0; color: var(--ink); }
 .ca-best .h-en { display: block; font-size: 0.75em; font-weight: 400; }
 .ca-best-new { color: var(--good-ink, var(--good)); }
+.ca-acc-none { font-size: 1.25rem; }
+.ca-acc-none .h-en { display: block; font-size: 0.8em; font-weight: 400; }
+.ca-time-line .h-en { display: block; font-weight: 400; }
+.ca-history-first { font-weight: 700; margin: 10px 0; }
+.ca-history-first .h-en { display: block; font-weight: 400; }
+.ca-primary-next { margin-top: 6px; }
+.ca-fix-hint { margin: 8px 0; }
+.ca-fix-gave { margin: 0 0 4px; font-weight: 700; color: var(--ink); }
+.ca-fix-gave .h-en { font-weight: 400; }
 .ca-history { max-width: 360px; margin: 10px auto; }
 .ca-history figcaption { font-weight: 700; margin-bottom: 4px; }
 .ca-history figcaption .h-en { font-weight: 400; }
@@ -473,6 +509,16 @@
   .ca-keypad { grid-template-columns: repeat(3, 60px); }
   .ca-key { width: 60px; height: 56px; }
   .ca-entry { min-height: 56px; font-size: 2rem; }
+  /* NH-15: the kicker never runs under the ℹ️ corner button */
+  .ca-prompt .ca-kicker { padding-right: 44px; padding-left: 44px; }
+  :root[data-redesign] .ca-prompt.ca-run-prompt, .ca-prompt.ca-run-prompt { padding-top: 14px; }
+  /* CW-14: smaller Lola so the next step stays above the fold */
+  .ca-results .lola-wrap svg { width: 72px; height: 72px; }
+  /* NH-8: Mapa — sticky headers + scroll cue */
+  .ca-map-scroll { max-height: 72vh; overflow: auto; }
+  .ca-map thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+  .ca-map tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+  .ca-map thead th:first-child { left: 0; z-index: 3; }
 }
 
 /* ---------- motion (opt-in only) ---------- */
@@ -480,8 +526,8 @@
   .ca-table-card, .ca-entry-card { transition: transform 0.12s ease, border-color 0.12s ease; }
   .ca-table-card:hover, .ca-table-card:focus-visible,
   .ca-entry-card:hover, .ca-entry-card:focus-visible { transform: translateY(-2px); }
-  .ca-card.is-flipped .ca-back { animation: ca-flip 0.32s ease-out; transform-origin: center; }
-  @keyframes ca-flip { from { transform: perspective(600px) rotateX(70deg); } to { transform: none; } }
+  .ca-card.is-flipped .ca-back { animation: ca-reveal 0.24s ease-out; }
+  @keyframes ca-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .ca-dot { animation: ca-pop 0.25s ease-out both; }
   @keyframes ca-pop { from { transform: scale(0.3); } to { transform: none; } }
   .ca-flash-ok .ca-flash { animation: ca-pop 0.25s ease-out; }
@@ -508,4 +554,93 @@
   .ca-cut strong { font-size: 18pt; }
   .ca-cut span { font-size: 9pt; }
   .ca-report-table, .ca-timed-table { font-size: 0.85rem; }
+}
+
+/* ---------- UX audit fixes (2026-12-01) ---------- */
+/* CW-17: one strong 3 px brand ring on every button, chip and card link */
+:root[data-redesign] .btn:focus-visible, :root[data-redesign] .ca-chip:focus-visible,
+:root[data-redesign] .ca-tchip:focus-visible, :root[data-redesign] .ca-quick-link:focus-visible,
+:root[data-redesign] .ca-sigue:focus-visible, :root[data-redesign] .ca-skip-btn:focus-visible,
+:root[data-redesign] .mode-card:focus-visible, :root[data-redesign] .ca-opt-btn:focus-visible,
+:root[data-redesign] .ca-shortcut:focus-visible, :root[data-redesign] .hint-btn:focus-visible,
+:root[data-redesign] .ca-card-tip summary:focus-visible {
+  outline: 3px solid var(--brand); outline-offset: 2px;
+}
+.ca-h1:focus, h1[tabindex="-1"]:focus { outline: none; }
+/* NH-16: keyboard hints mean nothing on a touch-only device */
+@media (hover: none) and (pointer: coarse) {
+  .ca-choice kbd, .ca-flip kbd, .ca-rate kbd { display: none; }
+}
+
+/* Inicio: ▶️ Sigue card + compact entry row */
+.ca-sigue {
+  display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; padding: 12px 16px; min-height: 56px;
+  text-decoration: none; color: var(--ink);
+  background: var(--brand-tint); border: 2px solid var(--brand); border-radius: var(--radius-lg, 22px);
+}
+.ca-sigue-text { display: flex; flex-direction: column; }
+.ca-sigue strong { font-size: 1.1rem; }
+.ca-sigue .h-en { font-weight: 400; }
+.ca-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; max-width: 520px; margin-left: auto; margin-right: auto; }
+.ca-quick-link {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 8px;
+  font-weight: 800; text-decoration: none; color: var(--ink);
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  border-radius: var(--radius-pill, 999px);
+}
+.ca-quick-link:hover { border-color: var(--brand); }
+
+/* Tabla: chips are links; the day's growth note; print entry */
+.ca-chips li { display: inline-flex; }
+a.ca-chip { text-decoration: none; min-height: 32px; }
+a.ca-chip:hover { border-color: var(--brand); }
+.ca-today { margin: 4px 0 8px; font-weight: 700; color: var(--ink); }
+.ca-today .h-en { font-weight: 400; }
+.ca-reloj-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.ca-print-cards-btn { min-height: 48px; }
+
+/* Estudia: next step tag; tap-to-hear or flat skip chips */
+.ca-next-tag { font-weight: 700; font-size: 0.85em; }
+.ca-skip-say { padding: 0; }
+.ca-skip-btn {
+  display: flex; flex-direction: column; align-items: center; min-width: 56px; min-height: 44px; padding: 4px 8px;
+  font: inherit; background: none; border: 0; color: inherit; cursor: pointer; border-radius: inherit;
+}
+.ca-skip-flat { background: none; box-shadow: none; padding: 2px 4px; min-width: 44px; }
+
+/* rounds: retry chip next to the fixed "Pregunta n de 13" */
+.ca-play-header .progress-wrap { flex-wrap: wrap; row-gap: 4px; }
+.ca-play-header .bar-holder { flex: 1 1 140px; min-width: 120px; }
+.ca-extra-chip {
+  display: inline-block; padding: 1px 10px; border-radius: var(--radius-pill, 999px);
+  background: color-mix(in srgb, var(--star) 22%, var(--card)); color: var(--ink); font-weight: 700; font-size: 0.85rem;
+}
+.ca-extra-chip .h-en { font-weight: 400; }
+.ca-fb-tip .h-en { display: block; }
+
+/* Mapa: mirror marker, scroll cue */
+.ca-cell .ca-mirror-mark { position: absolute; bottom: 0; left: 2px; font-size: 0.55rem; line-height: 1; }
+.ca-swipe-hint { display: none; margin: 4px 0; font-weight: 700; color: var(--ink); }
+@media (max-width: 480px) {
+  .ca-swipe-hint { display: block; }
+  .ca-quick-link { font-size: 0.85rem; border-radius: var(--radius-md, 16px); }
+}
+.ca-map-wrap { position: relative; }
+.ca-map-wrap.ca-more-right::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--bg));
+}
+
+/* Informe: trouble facts */
+.ca-trouble { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.ca-trouble li { font-weight: 700; }
+.ca-trouble .h-en { font-weight: 400; }
+
+/* Tarjetas: "Una vuelta más" */
+.ca-vuelta p .h-en { display: block; }
+
+/* CW-11: printing only the flash-card sheet (Tabla / Tarjetas print buttons) */
+@media print {
+  body.ca-print-cards #app > :not(.ca-print-sheet), body.ca-print-cards .skip-link { display: none !important; }
+  body.ca-print-cards .ca-print-sheet { display: block !important; }
 }

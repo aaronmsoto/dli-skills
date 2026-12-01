@@ -86,7 +86,8 @@ journal/.)
         personal bests), 🔁 Repasa, 🗺️ Mapa 13×13, Informe; numeros.js
         Spanish number-words engine (hand-verified 0–144); site
         integration (homepage card, ☰ rows, about, beacon names); tests.
-  - [ ] **B — UX evaluation + fixes** (Nielsen + cognitive walkthrough).
+  - [x] **B — UX evaluation + fixes** (Nielsen + cognitive walkthrough;
+        2026-12-01, docs/audits/2026-12-01-calcula-*.md, all items applied).
   - [ ] **[OWNER] decisions to confirm:** name/URL "Calcula" `/calcula/`;
         117 ⭐ (3 star activities × 3 × 13 tables); ⏱️ personal bests as
         their own track (never stars); CCSS Math 3.OA cites for Calcula.

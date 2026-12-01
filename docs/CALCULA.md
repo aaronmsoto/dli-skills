@@ -322,6 +322,42 @@ keypad works with a physical keyboard (digits, Backspace, Enter).
 - Not built in v1: the reverse 🔤 direction (words → numeral).
 - Spaced repetition uses `DUE_DAYS = [0, 0, 1, 3, 7]` by box.
 
+## 12c. UX evaluation fix round (2026-12-01)
+
+Audits: `docs/audits/2026-12-01-calcula-nielsen.md` (NH-1…17) and
+`docs/audits/2026-12-01-calcula-walkthrough.md` (CW-1…18); all applied.
+Binding changes:
+- **Strategy copy names its operations** (CW-1): no line may read as
+  “+1” (“Por tres: el doble y suma el número otra vez.”); unit tests check
+  each table's wording against its `derive` and ban “y uno más”.
+- **Per-fact hints** `factHint(fact)` (rules for ×0/×1/×10/×11, else the
+  table strategy worked for that fact: “3 × 8: 8 + 8 = 16, 16 + 8 = 24”),
+  used in miss feedback, the card back, Corrige tus errores and 💡 Pista
+  (Pista hides the final result so it never gives away a scored answer).
+- **Leitner promotes only a new or due fact** (same-day repetition updates
+  counts and timing but not the box); misses still drop to box 1 at once.
+- **Timed results** report accuracy over *answered* items, then
+  “Respondiste x de y en m:ss · ⏳ n sin tiempo”; an expired run leads
+  with what the learner did; 0 answered records nothing (no 🏆, best or
+  history); after expiry or <60 % a “🌿 Prueba sin reloj” rerun is offered;
+  the best reads “N bien en X min”; the chart appears from 2 runs.
+- **The clock pauses** during ✓/miss feedback and the leave dialog;
+  “🏁 Terminar” is always available; leaving mid-run asks first (browser
+  Back is not intercepted).
+- **Setup** preselects a table (last played → first played Ruta table →
+  ×2), keeps a sticky summary + ▶️ ¡Empezar! bar on small screens, and
+  Enter starts; the time bar is amber with a “⏱️ Tiempo” label.
+- **Rounds** keep “Pregunta n de 13” fixed (retries shown as “↺ +1 para
+  practicar”); a “Todavía no” card returns ≥3 cards later.
+- **Inicio**: “▶️ Sigue con la tabla del N” card, ¡Empieza aquí! only when
+  nothing is played, “🌿 x/13 practicados · 🌳 n” labels, a ⏱️/🗺️/📄
+  entry row; `calcula.v1` gains `visits` (Estudia/Tarjetas, unscored) so
+  the study nudge knows a table was studied.
+- **Mapa** shows the better mastery of a×b / b×a with a 🔄 marker; sticky
+  headers + swipe hint at ≤480px. **Informe** lists “🌱 Datos difíciles”.
+- Tarjetas reveal by fade (no flip, no height jump); 3px focus rings;
+  focus moves to the h1 on route changes; key hints hidden on touch.
+
 ## 13. Phases
 - **A (this build):** everything above for ×, site integration, docs.
 - **B:** UX evaluation + fixes (same method as Cuentos).

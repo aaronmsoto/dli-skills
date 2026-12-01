@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as F from "../calcula/js/facts.js";
 import { palabra, pregunta } from "../calcula/js/numeros.js";
-import { STRATEGIES, commutativeHint } from "../calcula/js/strategies.js";
+import { STRATEGIES, commutativeHint, factHint } from "../calcula/js/strategies.js";
 
 const { DAY } = F;
 const SEEDS = [1, 2, 3, 42, 2026];
@@ -182,7 +182,12 @@ test("updateFact returns a new entry with counts, box, at, rolling median of las
   assert.notEqual(e2, e1);
   assert.equal(e1.box, 2, "input not mutated");
   let e = e2;
-  for (const ms of [1000, 2000, 3000, 5000, 6000]) e = F.updateFact(e, { correct: true, ms }, NOW + 2);
+  // one right answer per review interval (each is due when answered)
+  let t = NOW + 2;
+  for (const ms of [1000, 2000, 3000, 5000, 6000]) {
+    t += F.DUE_DAYS[e.box] * DAY;
+    e = F.updateFact(e, { correct: true, ms }, t);
+  }
   assert.deepEqual(e.msLog, [1000, 2000, 3000, 5000, 6000], "keeps the last 5");
   assert.equal(e.ms, 3000);
   assert.equal(e.box, 4);
@@ -282,19 +287,22 @@ test("RUTA sugerida is a permutation of the 13 tables in the spec order", () => 
 });
 
 test("updateFact cap: Tarjetas 'Lo calculo' is right but never above box 3", () => {
-  const NOW = 1_000_000;
-  let e = F.updateFact(null, { correct: true, cap: F.CALCULO_CAP }, NOW);
+  let t = 1_000_000;
+  let e = F.updateFact(null, { correct: true, cap: F.CALCULO_CAP }, t);
   assert.equal(e.box, 2, "first right → 2 (under the cap)");
   assert.equal(e.right, 1);
-  e = F.updateFact(e, { correct: true, cap: 3 }, NOW);
+  t += 7 * DAY;
+  e = F.updateFact(e, { correct: true, cap: 3 }, t);
   assert.equal(e.box, 3);
-  e = F.updateFact(e, { correct: true, cap: 3 }, NOW);
+  t += 7 * DAY;
+  e = F.updateFact(e, { correct: true, cap: 3 }, t);
   assert.equal(e.box, 3, "stays at 3");
-  e = F.updateFact(e, { correct: true }, NOW);
+  t += 7 * DAY;
+  e = F.updateFact(e, { correct: true }, t);
   assert.equal(e.box, 4, "¡Lo sé! (no cap) reaches 4");
-  e = F.updateFact(e, { correct: true, cap: 3 }, NOW);
-  assert.equal(e.box, 3, "Lo calculo on a box-4 fact → 3");
-  e = F.updateFact(e, { correct: false, cap: 3 }, NOW);
+  e = F.updateFact(e, { correct: true, cap: 3 }, t);
+  assert.equal(e.box, 3, "Lo calculo on a box-4 fact → 3 (even when not due)");
+  e = F.updateFact(e, { correct: false, cap: 3 }, t);
   assert.equal(e.box, 1, "a miss is still box 1");
   assert.equal(F.updateFact(null, { correct: true, cap: 0 }, NOW).box, 2, "invalid cap ignored");
 });
@@ -373,9 +381,125 @@ test("commutativeHint only when a ≠ b and the swapped table is smaller", () =>
   });
   assert.equal(commutativeHint(3, 4), null, "swapped table is bigger");
   assert.equal(commutativeHint(5, 5), null);
-  assert.ok(commutativeHint(7, 0).es.includes("0 × 7 = 0"));
+  assert.deepEqual(commutativeHint(7, 0), { es: "Es lo mismo que 0 × 7.", en: "Same as 0 × 7." });
   for (const f of ALL) {
     const h = commutativeHint(f.a, f.b);
     assert.equal(h !== null, f.b < f.a, F.factId(f));
   }
+});
+
+// ------------------------------------------------------------ Leitner: classic promotion (NH-1)
+
+test("NH-1: a right answer promotes only a new or DUE fact; same-day repeats keep the box", () => {
+  let e = F.updateFact(null, { correct: true, ms: 2000 }, NOW);
+  assert.equal(e.box, 2, "new → 2");
+  // two more right rounds the SAME day (Elige → Escribe → Palabras)
+  e = F.updateFact(e, { correct: true, ms: 1500 }, NOW + 60_000);
+  e = F.updateFact(e, { correct: true, ms: 1200 }, NOW + 120_000);
+  assert.equal(e.box, 2, "three right rounds in one day leave the fact at box 2");
+  assert.equal(e.right, 3, "counts still update");
+  assert.deepEqual(e.msLog, [2000, 1500, 1200], "timing log still updates");
+  assert.equal(e.at, NOW + 120_000);
+  assert.equal(F.mastery(e), "growing", "never 🌳 on the first day");
+  // tomorrow it is due → promotes once
+  e = F.updateFact(e, { correct: true, ms: 1000 }, NOW + 120_000 + DAY);
+  assert.equal(e.box, 3);
+  e = F.updateFact(e, { correct: true, ms: 1000 }, NOW + 120_000 + DAY + 5);
+  assert.equal(e.box, 3, "not due again until 3 days later");
+  // a miss still drops at once, even when not due
+  e = F.updateFact(e, { correct: false }, NOW + 120_000 + DAY + 10);
+  assert.equal(e.box, 1);
+  // box 1 is due the same day → a right answer climbs back to 2 at once
+  e = F.updateFact(e, { correct: true }, NOW + 120_000 + DAY + 20);
+  assert.equal(e.box, 2);
+});
+
+// ------------------------------------------------------------ strategy copy (CW-1)
+
+// For every table: the phrases (es / en) that name what derive(b) does.
+const STRATEGY_PHRASES = {
+  0: { es: ["por cero es cero"], en: ["times zero is zero"] },
+  1: { es: ["no cambia"], en: ["stays the same"] },
+  2: { es: ["el doble", "suma el número a sí mismo"], en: ["double", "add the number to itself"] },
+  3: { es: ["el doble", "suma el número otra vez"], en: ["double", "add the number once more"] },
+  4: { es: ["el doble del doble"], en: ["double, then double again"] },
+  5: { es: ["la mitad", "por diez"], en: ["half", "times ten"] },
+  6: { es: ["por cinco", "suma el número otra vez"], en: ["times five", "add the number once more"] },
+  7: { es: ["por cinco", "suma otra vez el doble del número"], en: ["times five", "add double the number"] },
+  8: { es: ["el doble del doble del doble"], en: ["double", "double again", "double once more"] },
+  9: { es: ["por diez", "resta el número"], en: ["times ten", "take away the number"] },
+  10: { es: ["un cero al final"], en: ["a zero at the end"] },
+  11: { es: ["se repite"], en: ["repeats"] },
+  12: { es: ["por diez", "suma otra vez el doble del número"], en: ["times ten", "add double the number"] },
+};
+
+test("CW-1: every strategy line names the operations its derive(b) performs", () => {
+  STRATEGIES.forEach((s, t) => {
+    for (const lang of ["es", "en"]) {
+      for (const phrase of STRATEGY_PHRASES[t][lang]) {
+        assert.ok(s[lang].toLowerCase().includes(phrase), `table ${t} ${lang}: "${s[lang]}" should say "${phrase}"`);
+      }
+    }
+  });
+});
+
+test("CW-1: no strategy line can be read as '+1'", () => {
+  for (const s of STRATEGIES) {
+    for (const text of [s.es, s.tip]) {
+      assert.ok(!/y uno más|más uno|\+ ?1\b/i.test(text), `ambiguous "+1" wording: ${text}`);
+    }
+    assert.ok(!/plus one|one more group|\+ ?1\b/i.test(s.en), `ambiguous "+1" wording: ${s.en}`);
+  }
+});
+
+// ------------------------------------------------------------ factHint (CW-5 / CW-6)
+
+test("factHint: worked steps are arithmetically true and end at the answer, for all 169 facts", () => {
+  const ops = { "×": (x, y) => x * y, "+": (x, y) => x + y, "−": (x, y) => x - y, "÷": (x, y) => x / y };
+  for (const f of ALL) {
+    const h = factHint(f);
+    assert.ok(h.es.startsWith(`${f.a} × ${f.b}`), `${F.factId(f)} leads with the fact: ${h.es}`);
+    assert.ok(h.en.length > 0 && h.en.length <= 60, `${F.factId(f)} short English`);
+    if (h.rule) {
+      assert.equal(h.steps.length, 0);
+      assert.ok(h.es.includes(`${f.a} × ${f.b} = ${f.answer}`), `${F.factId(f)} rule states the product: ${h.es}`);
+    } else {
+      assert.ok(h.steps.length >= 1);
+      for (const s of h.steps) assert.equal(ops[s.op](s.x, s.y), s.r, `${F.factId(f)} step ${s.x} ${s.op} ${s.y}`);
+      assert.equal(h.steps.at(-1).r, f.answer, `${F.factId(f)} final step is the answer`);
+      assert.ok(h.es.endsWith(`= ${f.answer}`), `${F.factId(f)}: ${h.es}`);
+    }
+    // every "x op y = r" written in the text is true
+    for (const m of h.es.matchAll(/(\d+) ([×+−÷]) (\d+) = (\d+)/g)) {
+      assert.equal(ops[m[2]](Number(m[1]), Number(m[3])), Number(m[4]), `${F.factId(f)}: ${m[0]}`);
+    }
+  }
+});
+
+test("factHint: rules first (×0, ×1, ×10, ×11 up to 9), either way round; else table a's strategy", () => {
+  assert.equal(factHint({ a: 4, b: 0, answer: 0 }).rule, "zero", "4 × 0 → the zero rule, never 'doble del doble'");
+  assert.ok(factHint({ a: 4, b: 0, answer: 0 }).es.includes("cualquier número por cero es cero"));
+  assert.ok(!factHint({ a: 4, b: 0, answer: 0 }).es.includes("doble"));
+  assert.equal(factHint({ a: 0, b: 9, answer: 0 }).rule, "zero");
+  assert.equal(factHint({ a: 7, b: 1, answer: 7 }).rule, "one");
+  assert.equal(factHint({ a: 10, b: 6, answer: 60 }).rule, "ten");
+  assert.equal(factHint({ a: 6, b: 10, answer: 60 }).rule, "ten");
+  assert.equal(factHint({ a: 11, b: 3, answer: 33 }).rule, "eleven");
+  assert.equal(factHint({ a: 11, b: 12, answer: 132 }).rule, null, "11 × 12 is worked, not the digit rule");
+  assert.equal(factHint({ a: 3, b: 8, answer: 24 }).es, "3 × 8: el doble de 8 y suma 8 otra vez: 8 + 8 = 16, 16 + 8 = 24");
+  assert.equal(factHint({ a: 3, b: 8, answer: 24 }).en, "double 8, then add 8 once more");
+  assert.equal(factHint({ a: 7, b: 8, answer: 56 }).es, "7 × 8: 5 × 8 y suma otra vez 2 × 8: 5 × 8 = 40, 2 × 8 = 16, 40 + 16 = 56");
+  assert.equal(factHint({ a: 9, b: 7, answer: 63 }).es, "9 × 7: 10 × 7 y resta 7: 10 × 7 = 70, 70 − 7 = 63");
+});
+
+test("factHint reveal:false (💡 Pista) hides the final result only", () => {
+  for (const f of ALL) {
+    const h = factHint(f, { reveal: false });
+    assert.ok(/= \?/.test(h.es), `${F.factId(f)}: ${h.es}`);
+    if (!h.rule) {
+      assert.ok(h.es.endsWith("= ?"), `${F.factId(f)}: ${h.es}`);
+      assert.equal((h.es.match(/\?/g) || []).length, 1);
+    }
+  }
+  assert.equal(factHint({ a: 3, b: 8 }, { reveal: false }).es, "3 × 8: el doble de 8 y suma 8 otra vez: 8 + 8 = 16, 16 + 8 = ?");
 });

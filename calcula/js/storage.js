@@ -2,7 +2,8 @@
  * Calcula progress (docs/CALCULA.md §4.2) — localStorage key `calcula.v1`:
  *   { best:  { "<op>.<t>.<act>": { score, total, stars, plays, at } },  // ⭐ / 🎧
  *     facts: { "<op>:<a>x<b>": { box, seen, right, wrong, at, msLog, ms } },
- *     timed: { "<signature>": { correct, total, ms, at, plays, history } } } // ⏱️ bests + last 10 runs
+ *     timed: { "<signature>": { correct, total, ms, at, plays, history } },  // ⏱️ bests + last 10 runs
+ *     visits: { "<op>.<t>.<act>": { n, at } } }   // unscored 📖 Estudia / 🃏 Tarjetas visits (audit CW-9)
  * Settings (theme, sound, hints, …) live in the SHARED conjuga.v1 via
  * ../../js/storage.js; "Borrar" here clears ONLY calcula.v1.
  * No accounts, no server.
@@ -14,14 +15,14 @@ export { getSettings, setSetting, starsFor };
 
 const KEY = "calcula.v1";
 const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
-const empty = () => ({ best: {}, facts: {}, timed: {} });
+const empty = () => ({ best: {}, facts: {}, timed: {}, visits: {} });
 
 function load() {
   try {
     const raw = globalThis.localStorage?.getItem(KEY);
     if (raw) {
       const d = JSON.parse(raw);
-      if (d && typeof d === "object") return { best: obj(d.best), facts: obj(d.facts), timed: obj(d.timed) };
+      if (d && typeof d === "object") return { best: obj(d.best), facts: obj(d.facts), timed: obj(d.timed), visits: obj(d.visits) };
     }
   } catch {
     /* corrupted or unavailable storage — start fresh */
@@ -62,6 +63,26 @@ export function recordResult(op, t, act, score, total, now = Date.now()) {
   };
   save();
   return { stars, best: state.best[key] };
+}
+
+/**
+ * Record a visit to an UNSCORED activity (📖 Estudia, 🃏 Tarjetas) — no
+ * stars, no badges, just "she has been here" for the study nudge, the
+ * Estudia next-step and Inicio's "Sigue" card (audit CW-9). Scored and
+ * timed activities are refused (they have their own records).
+ */
+export function recordVisit(op, t, act, now = Date.now()) {
+  if (actMeta(act)?.track !== "none") throw new Error(`${act} is not an unscored activity`);
+  if (!TABLES.includes(t)) throw new RangeError(`no table ${t}`);
+  const key = `${op}.${t}.${act}`;
+  const prev = state.visits[key];
+  state.visits[key] = { n: (Number(prev?.n) || 0) + 1, at: now };
+  save();
+  return state.visits[key];
+}
+
+export function getVisit(op, t, act) {
+  return state.visits[`${op}.${t}.${act}`] || null;
 }
 
 export function getBest(op, t, act) {
@@ -125,11 +146,14 @@ const better = (x, y) =>
  * more correct; tie → less time. Returns { best, isNewBest, isFirst } —
  * the first run of a signature is a new personal best by definition.
  * Every run (best or not) is appended to `history` — the last 10 runs
- * { correct, total, ms, at }, oldest first — for the meet-or-beat chart.
+ * { correct, total, ms, at } (+ answered when given), oldest first — for
+ * the meet-or-beat chart. Callers never record a run with 0 answered
+ * (audit NH-2: no 🏆 / history for a run where nothing was tried).
  */
-export function recordTimed(signature, { correct, total, ms }, now = Date.now()) {
+export function recordTimed(signature, { correct, total, ms, answered }, now = Date.now()) {
   const prev = state.timed[signature];
   const run = { correct: Number(correct) || 0, total: Number(total) || 0, ms: Number(ms) || 0 };
+  if (Number.isFinite(answered)) run.answered = answered;
   const isFirst = !prev;
   const isNewBest = isFirst || better(run, prev);
   const plays = (Number(prev?.plays) || 0) + 1;

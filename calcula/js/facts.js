@@ -218,14 +218,24 @@ export function median(xs) {
  * `cap` (optional, ≥1) caps the resulting box: 🃏 Tarjetas "Lo calculo"
  * (worked it out with a strategy) is right but capped at box 3 — only
  * instant recall or timed fluency reaches box 4 (§4.2).
+ *
+ * Classic Leitner promotion (audit NH-1, 2026-12-01): a correct answer
+ * moves the box up ONLY when the fact is new (box 0) or currently DUE
+ * (isFactDue(prev, now)); a correct answer on a fact that is not due yet
+ * updates the counts, timing log and `at` but keeps the box — so three
+ * right rounds in one sitting leave a new fact at box 2, not 4. A miss
+ * still drops to box 1 at once.
  */
 export function updateFact(entry, { correct, ms, cap } = {}, now) {
   const prev = entry || {};
   const log = Array.isArray(prev.msLog) ? prev.msLog.filter((x) => Number.isFinite(x) && x > 0) : [];
   if (correct && Number.isFinite(ms) && ms > 0) log.push(Math.round(ms));
   const msLog = log.slice(-MS_WINDOW);
+  const prevBox = Math.max(0, Math.min(MAX_BOX, Number(prev.box) || 0));
+  const promote = !correct || prevBox === 0 || isFactDue(prev, now);
+  const box0 = promote ? nextBox(prevBox, !!correct) : prevBox;
   return {
-    box: Number.isInteger(cap) && cap >= 1 ? Math.min(cap, nextBox(prev.box, !!correct)) : nextBox(prev.box, !!correct),
+    box: Number.isInteger(cap) && cap >= 1 ? Math.min(cap, box0) : box0,
     seen: (Number(prev.seen) || 0) + 1,
     right: (Number(prev.right) || 0) + (correct ? 1 : 0),
     wrong: (Number(prev.wrong) || 0) + (correct ? 0 : 1),

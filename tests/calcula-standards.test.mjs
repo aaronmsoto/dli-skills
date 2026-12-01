@@ -55,3 +55,8 @@ test("every ℹ️ key is wired in the Calcula UI, and every wired key exists", 
   const wired = new Set([...literal, ...games]);
   for (const k of KEYS) assert.ok(wired.has(k), `STANDARDS_INFO.${k} is never shown`);
 });
+
+test("UX audit 2026-12-01: reloj ℹ️ says the clock pauses during feedback; report ℹ️ has the shared-station line", () => {
+  assert.match(STANDARDS_INFO.reloj.en, /clock pauses while feedback/i);
+  assert.match(STANDARDS_INFO.report.en, /Shared station: print the report, then erase progress for the next reader\./);
+});

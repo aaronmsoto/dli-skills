@@ -20,9 +20,9 @@ import { palabra, numeral, expresion, frase, pregunta, ecuacion } from "./numero
 import {
   TABLES, RUTA, ACTIVITIES, STAR_ACTS, LISTEN_ACT, STARS_PER_TABLE, TOTAL_STARS, CALCULO_CAP,
   actMeta, tableFacts, factId, parseFactId, makeItem, shuffle, isFactDue, mastery, tableMastery,
-  buildElige, buildEscribe, buildPalabras, buildEscucha, buildRepasa,
+  buildElige, buildEscribe, buildPalabras, buildEscucha, buildRepasa, repasaPriority,
 } from "./facts.js";
-import { STRATEGIES, commutativeHint } from "./strategies.js";
+import { STRATEGIES, commutativeHint, factHint } from "./strategies.js";
 import * as store from "./storage.js";
 import { STANDARDS_INFO } from "./standards-info.js";
 import { createKeypad } from "./keypad.js";
@@ -36,6 +36,7 @@ const OP = "mul";
 const MATH_STD = { href: "https://www.thecorestandards.org/Math/Content/3/OA/", label: "Common Core (Matemáticas)" };
 const PRAISE = ["¡Muy bien!", "¡Excelente!", "¡Genial!", "¡Fantástico!", "¡Perfecto!", "¡Súper!"];
 const AUTO_ADVANCE_MS = 1200;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const BUILDERS = { elige: buildElige, escribe: buildEscribe, palabras: buildPalabras, escucha: buildEscucha };
 const GAME_ACTS = ["elige", "escribe", "palabras", "escucha"];
 // Mapa / mastery: colour + a growth glyph + words — never colour alone.
@@ -316,6 +317,42 @@ const BEACON_PAGES = {
 
 let keyHandler = null;
 let cleanup = [];
+let firstRender = true;
+/**
+ * Leave guard (audit NH-5): while a run is in progress, any link click
+ * (crumbs, ☰ rows, footer) asks "¿Salir?" first. A screen sets it with
+ * guardLeave({ pause, resume }); render() clears it.
+ */
+let leaveGuard = null;
+const guardLeave = (g) => { leaveGuard = g; };
+document.addEventListener("click", (e) => {
+  if (!leaveGuard || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest?.("a[href]");
+  if (!a || a.closest(".info-overlay") || a.target === "_blank") return;
+  e.preventDefault();
+  const url = a.href;
+  const g = leaveGuard;
+  g.pause?.();
+  // after the ☰ drawer has closed itself (it refocuses its button)
+  setTimeout(() => {
+    let leaving = false;
+    const dlg = openDialog({
+      label: "¿Salir? / Leave?", opener: null,
+      onClose: () => { if (!leaving) g.resume?.(); },
+      build: (close) => [
+        el("p", { class: "info-kid" }, "🚪 ¿Salir? Perderás esta vuelta."),
+        el("p", { class: "info-en", lang: "en" }, "Leave? This run won't be saved."),
+        el("div", { class: "ca-dialog-actions" },
+          el("button", { class: "btn primary ca-stay", type: "button", onclick: () => close() }, "▶️ Seguir jugando ", en("Keep playing")),
+          el("button", {
+            class: "btn ca-leave", type: "button",
+            onclick: () => { leaving = true; leaveGuard = null; close({ refocus: false }); location.href = url; },
+          }, "🚪 Salir ", en("Leave"))),
+      ],
+    });
+    dlg.overlay.querySelector(".ca-stay").focus();
+  }, 0);
+}, true);
 /** Screens register teardown (timers, speech loops) here. */
 const onLeave = (fn) => cleanup.push(fn);
 document.addEventListener("keydown", (e) => {
@@ -329,6 +366,9 @@ function render() {
   const route = parseRoute();
   for (const fn of cleanup.splice(0)) { try { fn(); } catch { /* best effort */ } }
   keyHandler = null;
+  leaveGuard = null;
+  document.querySelector(".info-overlay")?.remove();
+  if (route.t != null && ["tabla", "estudia", "tarjetas", "juego"].includes(route.screen)) ssSet("calcula.lastTable", String(route.t));
   document.querySelector(".ca-toast")?.remove();
   document.title = routeTitle(route);
   app.replaceChildren();
@@ -344,6 +384,19 @@ function render() {
   else if (route.screen === "informe") renderInforme();
   else renderHome();
   pageView(BEACON_PAGES[route.screen]);
+  // CW-17: after a route change, focus the new h1 unless the screen already
+  // placed focus (a flip button, a keypad…) — not on the first paint
+  if (!firstRender) {
+    const a = document.activeElement;
+    if (!a || a === document.body || !app.contains(a)) focusH1();
+  }
+  firstRender = false;
+}
+function focusH1() {
+  const h1 = app.querySelector("h1");
+  if (!h1) return;
+  if (!h1.hasAttribute("tabindex")) h1.setAttribute("tabindex", "-1");
+  h1.focus({ preventScroll: true });
 }
 window.addEventListener("hashchange", render);
 document.getElementById("skip")?.addEventListener("click", (e) => {
@@ -360,18 +413,40 @@ try {
 // ------------------------------------------------------------ progress helpers
 
 const factsOf = () => store.getFacts();
+/** Any Calcula history for table t — stars, badges, a seen fact, or an
+ *  unscored 📖/🃏 visit (CW-9: Estudia counts for the study nudge). */
 function tablePlayed(t, facts = factsOf()) {
   if (store.tableStars(OP, t) > 0 || store.badges(OP, t) > 0) return true;
   if (GAME_ACTS.some((a) => store.getBest(OP, t, a))) return true;
+  if (store.getVisit(OP, t, "estudia") || store.getVisit(OP, t, "tarjetas")) return true;
   return tableFacts(OP, t).some((f) => facts[factId(f)]?.seen > 0);
 }
+/** Most recent activity time on table t (stars, badges, facts, visits), or 0. */
+function tableLastAt(t, facts = factsOf()) {
+  let at = 0;
+  for (const a of GAME_ACTS) at = Math.max(at, Number(store.getBest(OP, t, a)?.at) || 0);
+  for (const a of ["estudia", "tarjetas"]) at = Math.max(at, Number(store.getVisit(OP, t, a)?.at) || 0);
+  for (const f of tableFacts(OP, t)) at = Math.max(at, Number(facts[factId(f)]?.at) || 0);
+  return at;
+}
+/**
+ * The one next step for table t (NH-10, CW-7): 🃏 Tarjetas if never
+ * opened, else the first ⭐ activity under 3★, else null (all stars won).
+ */
+function nextStep(t) {
+  if (!store.getVisit(OP, t, "tarjetas")) return "tarjetas";
+  return STAR_ACTS.find((a) => (store.getBest(OP, t, a)?.stars ?? 0) < 3) || null;
+}
+const actHref = (t, key) => (key === "estudia" ? `#/estudia/${t}` : key === "tarjetas" ? `#/tarjetas/${t}` : `#/juego/${t}/${key}`);
 function masteryBar(t, facts = factsOf()) {
   const c = tableMastery(facts, OP, t);
   const label = `Dominio: ${c.fluent} dominados, ${c.growing} creciendo, ${c.learning} aprendiendo, ${c.new} nuevos (de 13)`;
   return el("span", { class: "ca-mbar", role: "img", "aria-label": label },
     MASTERY_ORDER.map((k) => el("span", { class: `ca-mseg ca-m-${k}`, style: `flex-grow:${c[k]}`, "aria-hidden": "true" })));
 }
-const knownCount = (t, facts = factsOf()) => { const c = tableMastery(facts, OP, t); return c.fluent + c.growing; };
+/** Honest Inicio label (CW-7): facts PRACTICED (seen), with 🌳 fluent apart —
+ *  the same words the Mapa entry uses. */
+const practicedCount = (t, facts = factsOf()) => { const c = tableMastery(facts, OP, t); return 13 - c.new; };
 
 // ------------------------------------------------------------ Inicio
 
@@ -383,7 +458,15 @@ function renderHome() {
   const due = store.dueFacts(now());
   const ruta = !!store.getSettings().calculaRuta;
   const order = ruta ? RUTA : TABLES;
-  const startT = RUTA.find((t) => !tablePlayed(t, facts));
+  const anyPlayed = TABLES.some((t) => tablePlayed(t, facts));
+  // "¡Empieza aquí!" only on a device with no history at all (CW-7)
+  const startT = anyPlayed ? null : RUTA[0];
+  // ▶️ Sigue: the most recently played table that still has stars to earn
+  const sigueT = anyPlayed
+    ? TABLES.filter((t) => tablePlayed(t, facts) && store.tableStars(OP, t) < STARS_PER_TABLE)
+      .sort((x, y) => tableLastAt(y, facts) - tableLastAt(x, facts))[0]
+    : undefined;
+  const sigueAct = sigueT == null ? null : nextStep(sigueT);
   const lola = createLola(76);
 
   const grid = el("section", { class: "ca-tables", "aria-label": "Las tablas" });
@@ -396,7 +479,8 @@ function renderHome() {
       el("span", { class: "ca-table-name" }, tableName(t)),
       el("span", { class: "ca-table-stars" }, `⭐ ${stars}/${STARS_PER_TABLE}`),
       masteryBar(t, facts),
-      el("span", { class: "ca-table-known" }, `${knownCount(t, facts)}/13 aprendidos`, en("learned")),
+      el("span", { class: "ca-table-known" }, `🌿 ${practicedCount(t, facts)}/13 practicados`, en("practiced"),
+        tableMastery(facts, OP, t).fluent ? ` · 🌳 ${tableMastery(facts, OP, t).fluent}` : null),
       t === startT
         ? el("span", { class: "start-here" }, "¡Empieza aquí! ", el("span", { class: "h-en", lang: "en" }, "Start here"))
         : null);
@@ -429,6 +513,13 @@ function renderHome() {
       el("p", { class: "total-stars" },
         `⭐ ${total} / ${TOTAL_STARS} estrellas`,
         showBadges ? ` · 🎧 ${totalBadges}/${TABLES.length * 3} insignias` : null)),
+    sigueAct
+      ? el("a", { class: "ca-sigue", href: actHref(sigueT, sigueAct), "data-table": String(sigueT), "data-act": sigueAct },
+        actIcon("▶️"),
+        el("span", { class: "ca-sigue-text" },
+          el("strong", {}, `Sigue con la tabla del ${sigueT}: ${actMeta(sigueAct).icon} ${actMeta(sigueAct).es}`),
+          el("span", { class: "h-en", lang: "en" }, ` Keep going: the ${sigueT}s, ${actMeta(sigueAct).en.toLowerCase()}`)))
+      : null,
     due.length
       ? el("section", { class: "review-queue ca-review", "aria-label": "Repaso de hoy" },
         el("h2", {}, "🔁 Repasa hoy ", el("span", { class: "h-en", lang: "en" }, "(today's review)")),
@@ -436,6 +527,11 @@ function renderHome() {
           en(`${due.length} fact${due.length === 1 ? "" : "s"} to review today.`)),
         el("a", { class: "btn primary ca-review-go", href: "#/repasa" }, "🔁 Repasa ahora ", en("Review now")))
       : null,
+    // NH-9 / CW-10: the three "more" destinations, reachable without scrolling past 13 cards
+    el("nav", { class: "ca-quick", "aria-label": "Más actividades / More" },
+      el("a", { class: "ca-quick-link", href: "#/reloj", "data-entry": "reloj" }, "⏱️ Contrarreloj"),
+      el("a", { class: "ca-quick-link", href: "#/mapa", "data-entry": "mapa" }, "🗺️ Mapa"),
+      el("a", { class: "ca-quick-link", href: "#/informe", "data-entry": "informe" }, "📄 Informe")),
     el("div", { class: "ca-tables-head" },
       el("h2", { class: "ca-tables-title" }, "✖️ Las tablas ", el("span", { class: "h-en", lang: "en" }, "(times tables)")),
       rutaSw),
@@ -449,7 +545,11 @@ function renderHome() {
       el("a", { class: "ca-entry-card", href: "#/mapa", "data-entry": "mapa" },
         actIcon("🗺️"), el("strong", {}, "Mapa"),
         el("span", { class: "mode-en", lang: "en" }, "Your multiplication map"),
-        el("span", { class: "mode-free" }, `${Object.values(facts).filter((e) => mastery(e) === "fluent").length} / 169 🌳`))),
+        el("span", { class: "mode-free" }, `🌿 ${Object.values(facts).filter((e) => mastery(e) !== "new").length} / 169 practicados · 🌳 ${Object.values(facts).filter((e) => mastery(e) === "fluent").length}`)),
+      el("a", { class: "ca-entry-card", href: "#/informe", "data-entry": "informe" },
+        actIcon("📄"), el("strong", {}, "Informe"),
+        el("span", { class: "mode-en", lang: "en" }, "Progress report — print or share"),
+        el("span", { class: "mode-free" }, "Para familias y maestros"))),
     renderFooter(),
   );
 }
@@ -475,15 +575,35 @@ const relojLink = (t, cls = "ca-reloj-link") => el("a", {
   onclick: () => ssSet("calcula.reloj.pre", String(t)),
 }, actIcon("⏱️"), ` Contrarreloj de esta tabla `, en("Timed practice"));
 
+/** A Tabla fact chip is a real link (CW-15): Estudia with that row's matrix open. */
 function factChip(f, entry) {
   const m = mastery(entry);
-  return el("li", { class: `ca-chip ca-m-${m}`, "aria-label": `${f.a} por ${f.b}: ${MASTERY[m].es}` },
+  return el("li", {},
+    el("a", {
+      class: `ca-chip ca-m-${m}`, href: `#/estudia/${f.a}`, "data-b": String(f.b),
+      "aria-label": `${f.a} por ${f.b}: ${MASTERY[m].es}. Ver la matriz / See the array`,
+      onclick: () => ssSet("calcula.estudia.open", String(f.b)),
+    },
     el("span", { "aria-hidden": "true" }, `${f.a}×${f.b}`),
-    MASTERY[m].glyph ? el("span", { class: "ca-glyph", "aria-hidden": "true" }, MASTERY[m].glyph) : null);
+    MASTERY[m].glyph ? el("span", { class: "ca-glyph", "aria-hidden": "true" }, MASTERY[m].glyph) : null));
+}
+/** Print only the cut-out card sheet (CW-11): a body class scopes @media print. */
+function printCards() {
+  document.body.classList.add("ca-print-cards");
+  const off = () => { document.body.classList.remove("ca-print-cards"); window.removeEventListener("afterprint", off); };
+  window.addEventListener("afterprint", off);
+  window.print();
+  setTimeout(off, 1000);
 }
 
 function renderTabla(t) {
   const facts = factsOf();
+  const n0 = now();
+  // NH-1: facts answered today that are growing but not due — celebrate the day
+  const today = tableFacts(OP, t).some((f) => {
+    const e = facts[factId(f)];
+    return e && mastery(e) === "growing" && !isFactDue(e, n0) && n0 - e.at < DAY_MS && new Date(e.at).toDateString() === new Date(n0).toDateString();
+  });
   mount(
     crumbs(homeCrumb()),
     el("h1", { class: "ca-tabla-title" }, el("span", { class: "ca-title-num", "aria-hidden": "true" }, `×${t}`), ` ${tableName(t)} `,
@@ -492,10 +612,14 @@ function renderTabla(t) {
       escuchaAvailable(t) || store.badges(OP, t) ? ` · 🎧 ${store.badges(OP, t)}/3` : null),
     el("ul", { class: "ca-chips", "aria-label": "Tus datos de esta tabla" },
       tableFacts(OP, t).map((f) => factChip(f, facts[factId(f)]))),
+    today ? el("p", { class: "ca-today" }, "🌿 ¡Hoy la sabes! Vuelve mañana para que crezca. ",
+      en("You know it today! Come back tomorrow so it grows.")) : null,
     strategyCard(t),
     el("h2", { class: "ca-acts-heading" }, "Aprende y juega ", el("span", { class: "h-en", lang: "en" }, "(learn, then play)")),
     el("div", { class: "mode-row ca-acts" }, activityCards(t)),
-    el("p", { class: "ca-reloj-row" }, relojLink(t)),
+    el("p", { class: "ca-reloj-row" }, relojLink(t),
+      el("button", { class: "btn ca-print-cards-btn no-print", type: "button", onclick: printCards }, "🖨️ Tarjetas para imprimir ", en("Printable flash cards"))),
+    printSheet(`La tabla del ${t}`, tableFacts(OP, t)),
     renderFooter(),
   );
 }
@@ -552,10 +676,16 @@ function renderEstudia(t) {
     fill(matrixSlot, dotArray(facts[i].a, facts[i].b));
     rows[i].append(matrixSlot);
   }
+  // CW-15: a skip-count chip is tap-to-hear when its word can be heard;
+  // otherwise it is flat text (no pill look that promises a tap)
   const strip = el("ol", { class: "ca-skip", "aria-label": `Cuenta de ${t} en ${t}` },
     facts.slice(1).map((f) => {
-      const c = el("li", { class: "ca-skip-chip", "data-b": String(f.b) },
-        el("span", { class: "ca-skip-num" }, String(f.answer)), el("span", { class: "ca-skip-word", lang: "es" }, palabra(f.answer)));
+      const word = palabra(f.answer);
+      const inner = [el("span", { class: "ca-skip-num" }, String(f.answer)), el("span", { class: "ca-skip-word", lang: "es" }, word)];
+      const c = speakable(word)
+        ? el("li", { class: "ca-skip-chip ca-skip-say", "data-b": String(f.b) },
+          el("button", { class: "ca-skip-btn", type: "button", "aria-label": `${f.answer}: ${word} — Escuchar / Listen`, onclick: () => sayGated(word) }, ...inner))
+        : el("li", { class: "ca-skip-chip ca-skip-flat", "data-b": String(f.b) }, ...inner);
       chips.push(c);
       return c;
     }));
@@ -595,6 +725,10 @@ function renderEstudia(t) {
   onLeave(() => { token++; speak(""); });
 
   const acts = ACTIVITIES.filter((a) => a.perTable && a.key !== "estudia" && (a.key !== LISTEN_ACT || escuchaAvailable(t)));
+  // NH-10: ONE primary next step; the rest secondary; Contrarreloj dashed
+  const primaryAct = nextStep(t) ?? "tarjetas";
+  store.recordVisit(OP, t, "estudia", now());
+  const ex = t === 4 ? 3 : 4; // never "4 × 4 = 4 × 4" (CW-18)
   mount(
     crumbs(tablaCrumb(t)),
     el("h1", { class: "ca-h1" }, `📖 Estudia la tabla del ${t} `, infoButton("estudia")),
@@ -605,31 +739,68 @@ function renderEstudia(t) {
       strip,
       chantBtn),
     el("p", { class: "study-hint tap-hint no-print" }, "👆 Toca una fila para ver la matriz. ", en("Tap a row to see the array.")),
-    el("p", { class: "ca-comm-note" }, `🔄 El orden no cambia el producto: ${t} × 4 = 4 × ${t}. `,
+    el("p", { class: "ca-comm-note" }, `🔄 El orden no cambia el producto: ${t} × ${ex} = ${ex} × ${t}. `,
       en("Order doesn't change the product.")),
     list,
     el("h2", { class: "no-print ca-acts-heading" }, "¿Listos? Practica ", el("span", { class: "h-en", lang: "en" }, "(ready? practice)")),
     el("div", { class: "study-actions ca-actions" },
       acts.map((a) => el("a", {
-        class: "btn primary ca-act-link", "data-act": a.key,
-        href: a.key === "tarjetas" ? `#/tarjetas/${t}` : `#/juego/${t}/${a.key}`,
-      }, actIcon(a.icon), ` ${a.es}`)),
-      relojLink(t, "btn primary ca-act-link"),
-      printBtn()),
+        class: `btn ${a.key === primaryAct ? "primary ca-next-step" : ""} ca-act-link`, "data-act": a.key,
+        href: actHref(t, a.key),
+      }, actIcon(a.icon), ` ${a.es}`, a.key === primaryAct ? el("span", { class: "ca-next-tag" }, " · ¡Sigue aquí!") : null)),
+      relojLink(t, "ca-reloj-link ca-act-link"),
+      printBtn("Imprime la tabla")),
     renderFooter(),
   );
+  // a Tabla fact chip asked for this row's matrix (CW-15)
+  const want = ssGet("calcula.estudia.open");
+  if (want != null && want !== "") {
+    ssSet("calcula.estudia.open", "");
+    const i = Number(want);
+    if (rows[i]) {
+      toggle(i);
+      rows[i].scrollIntoView({ block: "center", behavior: "auto" });
+      rows[i].querySelector(".ca-row").focus({ preventScroll: true });
+    }
+  }
 }
 
 // ------------------------------------------------------------ Tarjetas
 
+/**
+ * Cut-out flash-card sheet (CW-11): always in table order (a, then b),
+ * with a "Nombre" line, so a printed set can be checked and kept.
+ */
 function printSheet(title, factsList) {
+  const ordered = [...factsList].sort((x, y) => x.a - y.a || x.b - y.b);
   return el("section", { class: "ca-print-sheet print-only", "aria-label": "Hoja de tarjetas para imprimir" },
+    el("p", { class: "print-fields" }, "Nombre: ", el("span", { class: "fill-line" }, ""), "  Fecha: ", el("span", { class: "fill-line short" }, "")),
     el("h2", {}, `✂️ ${title} — recorta y dobla`),
     el("p", { class: "ca-sheet-note" }, "Recorta cada tarjeta por la línea de afuera y dóblala por la línea de puntos. / Cut out each card and fold on the dotted line."),
-    el("div", { class: "ca-cut-grid" }, factsList.map((f) => el("div", { class: "ca-cut" },
+    el("div", { class: "ca-cut-grid" }, ordered.map((f) => el("div", { class: "ca-cut" },
       el("div", { class: "ca-cut-front" }, el("strong", {}, numeral(f)), el("span", {}, expresion(f))),
       el("div", { class: "ca-cut-back" }, el("strong", {}, String(f.answer)), el("span", {}, palabra(f.answer)))))));
 }
+
+/** Round progress (NH-6 / CW-12): "Pregunta 3 de 13" never grows; retries are a separate chip. */
+function progressHeader(header, lola, { label, noun, done, total, extra }) {
+  header.replaceChildren(
+    el("div", { class: "progress-wrap" },
+      el("div", { class: "bar-holder" },
+        el("div", { class: "progress-bar", role: "progressbar", "aria-label": label, "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(Math.min(done, total)) },
+          el("div", { class: "progress-fill", style: `width:${(Math.min(done, total) / total) * 100}%` }))),
+      el("span", { class: "progress-text" }, `${noun} ${Math.min(done + 1, total)} de ${total}`),
+      extra ? el("span", { class: "ca-extra-chip" }, `↺ +${extra} para practicar`, en(`+${extra} to practice`)) : null),
+    el("span", { class: "ca-round-lola" }, lola.el));
+}
+
+/** CW-8: bring the round header back into view when a new item starts. */
+function headerIntoView(header) {
+  const top = header.getBoundingClientRect().top;
+  if (top < 0) window.scrollTo({ top: Math.max(0, window.scrollY + top - 8), behavior: reducedMotion() ? "auto" : "smooth" });
+}
+
+const TODAVIA_GAP = 3; // a "Todavía no" card returns at least 3 cards later
 
 function renderTarjetas(t) {
   const n0 = now();
@@ -642,55 +813,67 @@ function renderTarjetas(t) {
     const all = tableFacts(OP, t);
     const due = all.filter((f) => isFactDue(facts[factId(f)], n0));
     deckFacts = [...shuffle(due), ...shuffle(all.filter((f) => !due.includes(f)))];
+    store.recordVisit(OP, t, "tarjetas", n0);
   }
   const total = deckFacts.length;
   const queue = deckFacts.map((f) => ({ fact: f, returns: 0, rated: false }));
+  let later = []; // "Una vuelta más": not-yet cards that had no room ≥3 cards ahead
   const counts = { se: 0, calculo: 0, todavia: 0 };
   let i = 0;
+  let firstDone = 0; // first-time cards rated
   let flipped = false;
   const lola = createLola(44);
   const header = el("div", { class: "play-header ca-play-header" });
   const stage = el("div", { class: "stage ca-stage ca-cards-stage no-print" });
   const title = t == null ? "🃏 Practica estas" : `🃏 Tarjetas · tabla del ${t}`;
+  const narrow = () => !!window.matchMedia?.("(max-width: 480px)").matches;
 
   mount(
     crumbs(t == null ? el("a", { href: "#/reloj" }, "← Contrarreloj") : tablaCrumb(t),
       t == null ? null : el("a", { href: `#/estudia/${t}` }, "📖 Estudia")),
     el("h1", { class: "ca-h1" }, `${title} `, infoButton("tarjetas")),
     header, stage,
-    el("p", { class: "ca-print-row no-print" }, printBtn("Imprime las tarjetas")),
+    el("p", { class: "ca-print-row no-print" }, el("button", { class: "btn print-btn ca-print", type: "button", onclick: printCards }, "🖨️ Imprime las tarjetas")),
     printSheet(t == null ? "Practica estas" : `La tabla del ${t}`, deckFacts),
     renderFooter(),
   );
 
-  function renderHeader() {
-    header.replaceChildren(
-      el("div", { class: "progress-wrap" },
-        el("div", { class: "bar-holder" },
-          el("div", { class: "progress-bar", role: "progressbar", "aria-label": "Tarjetas / Cards", "aria-valuemin": "0", "aria-valuemax": String(queue.length), "aria-valuenow": String(i) },
-            el("div", { class: "progress-fill", style: `width:${(i / queue.length) * 100}%` }))),
-        el("span", { class: "progress-text" }, `${Math.min(i + 1, queue.length)} / ${queue.length}`)),
-      el("span", { class: "ca-round-lola" }, lola.el));
-  }
+  const extraLeft = () => queue.slice(i).filter((q) => q.returns).length + later.length;
+  const renderHeader = () => progressHeader(header, lola, { label: "Tarjetas / Cards", noun: "Tarjeta", done: firstDone, total, extra: extraLeft() });
 
   function renderCard() {
-    if (i >= queue.length) return done();
+    if (i >= queue.length) return later.length ? vueltaMas() : done();
     const q = queue[i];
     const f = q.fact;
     flipped = false;
     renderHeader();
+    headerIntoView(header);
     lola.setState("is-idle");
+    const words = frase(f);
+    const hint = factHint(f);
     const front = el("div", { class: "ca-face ca-front" },
       q.returns ? el("p", { class: "ca-retry-tag" }, "↺ Otra vez ", en("Again")) : null,
       el("p", { class: "ca-card-q", lang: "es" }, promptText(f)),
       el("p", { class: "ca-say-aloud" }, `🗣️ Dilo en voz alta: ${expresion(f)} es…`, en("Say it out loud first.")));
+    // NH-13: the back is laid out from the start (hidden) so revealing it
+    // never changes the card's height; reveal = opacity/translate only
+    const tip = el("details", { class: "ca-card-tip", open: !narrow() },
+      el("summary", {}, "💡 Pista ", en("Hint")),
+      el("p", { class: "ca-card-tip-es" }, hint.es),
+      el("p", { class: "ca-card-tip-en h-en", lang: "en" }, hint.en));
+    const back = el("div", { class: "ca-face ca-back", "aria-hidden": "true" },
+      el("p", { class: "ca-card-eq" }, `${numeral(f)} =`),
+      el("p", { class: "ca-card-a" }, el("span", { class: "ca-card-num" }, String(f.answer)), el("span", { class: "ca-card-word", lang: "es" }, ` · ${palabra(f.answer)}`)),
+      el("p", { class: "ca-card-frase", lang: "es" }, words, sayBtn(words)),
+      tip);
     const flipBtn = el("button", { class: "btn primary ca-flip", type: "button", onclick: () => flip() },
       "🔄 Voltear ", en("Flip"), el("kbd", { "aria-hidden": "true" }, "Espacio"));
     const card = el("div", {
       class: "ca-card", "data-fact": factId(f), tabindex: "-1",
       role: "group", "aria-label": "Tarjeta / Flash card",
-      onclick: (e) => { if (!flipped && !e.target.closest("button")) flip(); },
-    }, front);
+      onclick: (e) => { if (!flipped && !e.target.closest("button, summary")) flip(); },
+    }, front, back);
+    for (const b of back.querySelectorAll("button, summary")) b.setAttribute("tabindex", "-1");
     const area = el("div", { class: "ca-card-actions" }, flipBtn);
     fill(stage, card, area);
     flipBtn.focus({ preventScroll: true });
@@ -707,13 +890,9 @@ function renderTarjetas(t) {
     function flip() {
       if (flipped) return;
       flipped = true;
-      const words = frase(f);
-      const back = el("div", { class: "ca-face ca-back" },
-        el("p", { class: "ca-card-a" }, el("span", { class: "ca-card-num" }, String(f.answer)), el("span", { class: "ca-card-word", lang: "es" }, ` · ${palabra(f.answer)}`)),
-        el("p", { class: "ca-card-frase", lang: "es" }, words, sayBtn(words)),
-        el("p", { class: "ca-card-tip" }, `💡 ${factTip(f).es}`));
       card.classList.add("is-flipped");
-      card.replaceChildren(front, back);
+      back.removeAttribute("aria-hidden");
+      for (const b of back.querySelectorAll("button, summary")) b.removeAttribute("tabindex");
       fill(area,
         el("p", { class: "ca-rate-q" }, "¿Cómo te fue? ", en("How did it go?")),
         el("div", { class: "ca-rates" },
@@ -731,16 +910,41 @@ function renderTarjetas(t) {
     function rate(key) {
       if (!q.rated) {
         q.rated = true;
+        firstDone++;
         counts[key]++;
         const opts = key === "se" ? { correct: true } : key === "calculo" ? { correct: true, cap: CALCULO_CAP } : { correct: false };
         store.recordFact(OP, f.a, f.b, opts, now());
       }
-      // "Todavía no" cards come back later in this session (≤ 2 returns)
-      if (key === "todavia" && q.returns < 2) queue.push({ fact: f, returns: q.returns + 1, rated: true });
+      // CW-12: "Todavía no" comes back ≥3 cards later (≤ 2 returns), or in
+      // a short "Una vuelta más" pass at the end — never immediately
+      if (key === "todavia" && q.returns < 2) {
+        const again = { fact: f, returns: q.returns + 1, rated: true };
+        if (queue.length - (i + 1) >= TODAVIA_GAP) queue.splice(i + 1 + TODAVIA_GAP, 0, again);
+        else later.push(again);
+      }
       lola.setState(key === "todavia" ? "is-curious" : "is-hop");
       i++;
       renderCard();
     }
+  }
+
+  function vueltaMas() {
+    setKeyHandler(null);
+    renderHeader();
+    const n = later.length;
+    const h = el("h2", { class: "ca-done-title", tabindex: "-1" }, "🔁 Una vuelta más ", en("One more round"));
+    const go = el("button", {
+      class: "btn primary ca-vuelta-go", type: "button",
+      onclick: () => { queue.push(...shuffle(later)); later = []; renderCard(); },
+    }, `▶️ ${n === 1 ? "Practica 1 tarjeta" : `Practica ${n} tarjetas`} `, en("Practice them"));
+    fill(stage, el("div", { class: "ca-cards-done ca-vuelta", role: "region", "aria-label": "Una vuelta más" },
+      h,
+      el("p", {}, `${n === 1 ? "Una tarjeta que todavía no sabes" : `${n} tarjetas que todavía no sabes`} — ¡una vez más!`,
+        en("Cards you don't know yet — one more time!")),
+      el("div", { class: "result-actions" }, go,
+        el("button", { class: "btn ca-vuelta-skip", type: "button", onclick: () => { later = []; done(); } }, "🏁 Terminar ", en("Finish")))));
+    h.focus({ preventScroll: true });
+    announce("Una vuelta más.");
   }
 
   function done() {
@@ -812,16 +1016,14 @@ function answerWidget(item, kind, onAnswer) {
   };
 }
 
-/** The most useful strategy for one fact: ×0, ×1, ×10 rules work either
- *  way round (3 × 1 → "por uno, el número no cambia"); else the table's. */
-const factTip = (f) => STRATEGIES[[0, 1, 10].includes(f.b) ? f.b : f.a];
-
+/** 💡 Pista: the per-fact worked hint with its LAST result hidden ("= ?"),
+ *  so it scaffolds without giving the answer away (CW-5). */
 function hintToggle(fact) {
   if (!store.getSettings().hints) return null;
-  const s = factTip(fact);
+  const h = factHint(fact, { reveal: false });
   const comm = commutativeHint(fact.a, fact.b);
   const panel = el("div", { class: "ca-hint-panel", hidden: true, id: `hint-${fact.a}-${fact.b}` },
-    el("p", {}, `💡 ${s.es}`), el("p", { class: "h-en", lang: "en" }, s.en), el("p", { class: "ca-strategy-tip" }, s.tip),
+    el("p", { class: "ca-hint-es" }, `💡 ${h.es}`), el("p", { class: "h-en", lang: "en" }, h.en),
     comm ? el("p", { class: "ca-comm" }, `🔄 ${comm.es}`) : null);
   const btn = el("button", {
     class: "hint-btn ca-hint-btn", type: "button", "aria-expanded": "false", "aria-controls": panel.id,
@@ -844,17 +1046,13 @@ function runRound({ header, stage, entries, lola, infoKey, onDone }) {
   const total = entries.length;
   let i = 0;
   let score = 0;
+  let firstDone = 0; // first attempts answered — the fixed "de 13" progress (NH-6)
   const misses = [];
 
-  function renderHeader() {
-    header.replaceChildren(
-      el("div", { class: "progress-wrap" },
-        el("div", { class: "bar-holder" },
-          el("div", { class: "progress-bar", role: "progressbar", "aria-label": "Progreso / Progress", "aria-valuemin": "0", "aria-valuemax": String(queue.length), "aria-valuenow": String(i) },
-            el("div", { class: "progress-fill", style: `width:${(i / queue.length) * 100}%` }))),
-        el("span", { class: "progress-text" }, `${Math.min(i + 1, queue.length)} / ${queue.length}`)),
-      el("span", { class: "ca-round-lola" }, lola.el));
-  }
+  const renderHeader = () => progressHeader(header, lola, {
+    label: "Progreso / Progress", noun: "Pregunta", done: firstDone, total,
+    extra: queue.slice(i).filter((q) => q.retry).length,
+  });
 
   function promptCard(item, kind, retry) {
     const card = el("div", { class: "prompt ca-prompt", "data-fact": item.id, "data-kind": kind }, infoButton(infoKey));
@@ -881,6 +1079,7 @@ function runRound({ header, stage, entries, lola, infoKey, onDone }) {
     const { item, kind } = q;
     const f = item.fact;
     renderHeader();
+    headerIntoView(header);
     lola.setState("is-idle");
     const shown = now();
     const feedback = el("div", { class: "feedback ca-feedback" });
@@ -893,9 +1092,12 @@ function runRound({ header, stage, entries, lola, infoKey, onDone }) {
         store.recordFact(OP, f.a, f.b, { correct, ms }, now());
         if (correct) score++;
         else misses.push(f);
+        firstDone++;
       }
       const requeue = !correct && !q.retry;
-      if (requeue) { queue.push({ item: makeItem(f, kind), kind, retry: true }); renderHeader(); }
+      if (requeue) queue.push({ item: makeItem(f, kind), kind, retry: true });
+      i++;
+      renderHeader();
       const echoP = say(frase(f));
       if (correct) {
         lola.setState("is-hop");
@@ -907,16 +1109,16 @@ function runRound({ header, stage, entries, lola, infoKey, onDone }) {
         lola.setState("is-curious");
         feedback.className = "feedback bad ca-feedback";
         const comm = commutativeHint(f.a, f.b);
+        const h = factHint(f);
         fill(feedback,
           el("p", { class: "ca-fb-line" }, "Casi. La respuesta es ", el("strong", { class: "ca-right" }, kind === "palabras" ? palabra(f.answer) : String(f.answer)),
             kind === "escribe" ? el("span", { class: "ca-gave" }, ` (escribiste ${given})`) : null, "."),
           echoLine(f),
-          el("p", { class: "ca-fb-tip" }, `💡 ${factTip(f).es}`),
+          el("p", { class: "ca-fb-tip" }, `💡 ${h.es}`, el("span", { class: "h-en", lang: "en" }, ` ${h.en}`)),
           comm ? el("p", { class: "ca-comm" }, `🔄 ${comm.es}`) : null,
           requeue ? el("p", { class: "ca-requeue" }, "↺ Esta vuelve al final para practicar. ", en("This one comes back at the end.")) : null);
         announce(`Casi. ${frase(f)}.`);
       }
-      i++;
       const last = i >= queue.length;
       let timer = 0;
       const cancel = () => {
@@ -1008,6 +1210,8 @@ function showRoundResults(t, act, { score, total, misses }) {
     el("div", { class: "results ca-results", role: "region", "aria-label": "Resultados" },
       h1, lola.el,
       el("div", { class: "big-stars" }, listen ? badgeRow(stars) : starRow(stars)),
+      // CW-14: the next step sits right under the stars (above the fold at 360 px)
+      el("div", { class: "result-actions ca-primary-next" }, primary),
       el("p", { class: "score-line" }, `${score} / ${total} · ${pct}%`),
       el("p", { class: "result-msg" }, msg[0], en(msg[1])),
       listen ? el("p", { class: "ca-badge-note" }, "🎧 Las insignias de escucha son aparte de las estrellas ⭐. ",
@@ -1015,7 +1219,7 @@ function showRoundResults(t, act, { score, total, misses }) {
       stars < 3 ? el("p", { class: "ca-star-hint" }, listen ? "Para 🎧🎧🎧: ¡todas bien a la primera! " : "Para ★★★: ¡todas bien a la primera! ",
         el("span", { class: "h-en", lang: "en" }, "3 = all correct on the first try.")) : null,
       missList(misses),
-      el("div", { class: "result-actions" }, primary,
+      el("div", { class: "result-actions" },
         el("a", { class: "btn ca-retry", href: `#/juego/${t}/${act}`, onclick: () => setTimeout(render, 0) }, "🔁 Otra vez ", en("Try again")),
         el("a", { class: "btn", href: `#/tabla/${t}` }, `✖️ ${tableName(t)}`))),
     renderFooter(),
@@ -1072,21 +1276,38 @@ function renderRepasa() {
 
 // ------------------------------------------------------------ Mapa
 
+const M_RANK = { new: 0, learning: 1, growing: 2, fluent: 3 };
+
 function renderMapa() {
   const facts = factsOf();
   const counts = { new: 0, learning: 0, growing: 0, fluent: 0 };
+  // NH-7 / CW-16: a × b and b × a are ONE fact to learn — a cell shows the
+  // better mastery of the pair, with 🔄 when the colour comes from the mirror
   const rows = TABLES.map((a) => el("tr", {},
     el("th", { scope: "row" }, String(a)),
     TABLES.map((b) => {
-      const m = mastery(facts[factId(OP, a, b)]);
+      const own = mastery(facts[factId(OP, a, b)]);
+      const mirror = a === b ? own : mastery(facts[factId(OP, b, a)]);
+      const fromMirror = M_RANK[mirror] > M_RANK[own];
+      const m = fromMirror ? mirror : own;
       counts[m]++;
       return el("td", {},
         el("a", {
-          class: `ca-cell ca-m-${m}`, href: `#/tabla/${a}`, "data-m": m,
-          "aria-label": `${a} por ${b} es ${a * b}: ${MASTERY[m].es}`,
+          class: `ca-cell ca-m-${m}${fromMirror ? " ca-mirror" : ""}`, href: `#/tabla/${a}`, "data-m": m,
+          "aria-label": `${a} por ${b} es ${a * b}: ${MASTERY[m].es}${fromMirror ? ` (por ${b} × ${a})` : ""}`,
         }, el("span", { class: "ca-cell-n", "aria-hidden": "true" }, String(a * b)),
-        MASTERY[m].glyph ? el("span", { class: "ca-glyph", "aria-hidden": "true" }, MASTERY[m].glyph) : null));
+        MASTERY[m].glyph ? el("span", { class: "ca-glyph", "aria-hidden": "true" }, MASTERY[m].glyph) : null,
+        fromMirror ? el("span", { class: "ca-mirror-mark", "aria-hidden": "true" }, "🔄") : null));
     })));
+  const scroll = el("div", { class: "table-scroll ca-map-scroll", tabindex: "0", role: "region", "aria-label": "Mapa 13 × 13 / Fact map" },
+    el("table", { class: "ca-map" },
+      el("caption", { class: "sr-only" }, "Tabla de multiplicar del 0 al 12, coloreada por dominio"),
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "×"), TABLES.map((b) => el("th", { scope: "col" }, String(b))))),
+      el("tbody", {}, rows)));
+  // NH-8: right-edge fade while more columns hide to the right
+  const wrap = el("div", { class: "ca-map-wrap" }, scroll);
+  const edge = () => wrap.classList.toggle("ca-more-right", scroll.scrollLeft + scroll.clientWidth < scroll.scrollWidth - 2);
+  scroll.addEventListener("scroll", edge, { passive: true });
   mount(
     crumbs(homeCrumb()),
     el("h1", { class: "ca-h1" }, "🗺️ Tu mapa de la multiplicación ", infoButton("mapa")),
@@ -1094,16 +1315,16 @@ function renderMapa() {
     el("ul", { class: "ca-legend", "aria-label": "Leyenda / Legend" },
       MASTERY_ORDER.map((k) => el("li", { class: "ca-legend-item" },
         el("span", { class: `ca-swatch ca-m-${k}`, "aria-hidden": "true" }, MASTERY[k].glyph || "·"),
-        `${MASTERY[k].es} `, el("span", { class: "h-en", lang: "en" }, `${MASTERY[k].en}`), el("strong", {}, ` ${counts[k]}`)))),
+        `${MASTERY[k].es} `, el("span", { class: "h-en", lang: "en" }, `${MASTERY[k].en}`), el("strong", {}, ` ${counts[k]}`))),
+      el("li", { class: "ca-legend-item" }, el("span", { class: "ca-swatch", "aria-hidden": "true" }, "🔄"),
+        "ya lo sabes al revés ", el("span", { class: "h-en", lang: "en" }, "known the other way round"))),
     el("p", { class: "ca-map-note" }, "🔄 3 × 4 y 4 × 3 son el mismo producto: ¡169 casillas, 91 datos para aprender! ",
       en("Order doesn't matter: 169 squares, 91 facts to learn.")),
-    el("div", { class: "table-scroll ca-map-scroll", tabindex: "0", role: "region", "aria-label": "Mapa 13 × 13 / Fact map" },
-      el("table", { class: "ca-map" },
-        el("caption", { class: "sr-only" }, "Tabla de multiplicar del 0 al 12, coloreada por dominio"),
-        el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "×"), TABLES.map((b) => el("th", { scope: "col" }, String(b))))),
-        el("tbody", {}, rows))),
+    el("p", { class: "ca-swipe-hint", "aria-hidden": "true" }, "👉 Desliza para ver más ", en("Swipe for more")),
+    wrap,
     renderFooter(),
   );
+  edge();
 }
 
 // ------------------------------------------------------------ Informe
@@ -1129,19 +1350,28 @@ function renderInforme() {
   const totalBadges = TABLES.reduce((s, t) => s + store.badges(OP, t), 0);
   const starActs = ACTIVITIES.filter((a) => a.track === "stars");
   const timed = Object.entries(store.allTimed());
+  // NH-11: no 🎧 column/totals on a voiceless device that never earned one
+  const showBadges = anyAudio() || totalBadges > 0;
+  // NH-11 / CW-10: the facts to practise — box ≤ 1 or accuracy < 60 %,
+  // in Repasa priority order, top 12
+  const trouble = repasaPriority(facts, now()).filter(({ entry }) => {
+    const acc = (Number(entry.right) || 0) / (Number(entry.seen) || 1);
+    return (Number(entry.box) || 0) <= 1 || acc < 0.6;
+  }).slice(0, 12);
   mount(
     crumbs(homeCrumb()),
     el("div", { class: "report ca-report" },
       el("h1", {}, "Informe de matemáticas ", el("span", { class: "h-en", lang: "en" }, "/ Status"), " — Calcula", infoButton("report")),
       el("p", { class: "report-fields" }, "Nombre: ", el("span", { class: "fill-line" }, ""), "  Fecha: ", el("span", { class: "fill-line short" }, today)),
-      el("p", { class: "report-total" }, `⭐ Total: ${total} / ${TOTAL_STARS} estrellas · 🎧 ${totalBadges} / ${TABLES.length * 3} insignias`),
+      el("p", { class: "report-total" }, `⭐ Total: ${total} / ${TOTAL_STARS} estrellas`,
+        showBadges ? ` · 🎧 ${totalBadges} / ${TABLES.length * 3} insignias` : null),
       el("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": "Tabla de progreso / Progress table" },
         el("table", { class: "conj-table report-table ca-report-table" },
           el("caption", { class: "sr-only" }, "Estrellas y dominio por tabla"),
           el("thead", {}, el("tr", {},
             el("th", { scope: "col" }, "Tabla"),
             starActs.map((a) => el("th", { scope: "col" }, `${a.icon} ${a.es}`)),
-            el("th", { scope: "col" }, "🎧 Escucha (insignias)"),
+            showBadges ? el("th", { scope: "col" }, "🎧 Escucha (insignias)") : null,
             el("th", { scope: "col" }, "Total ⭐"),
             el("th", { scope: "col" }, "Dominio 🌳 / 🌿 / 🌱 / nuevos"))),
           el("tbody", {}, TABLES.map((t) => {
@@ -1149,10 +1379,20 @@ function renderInforme() {
             return el("tr", { "data-table": String(t) },
               el("th", { scope: "row" }, tableName(t)),
               starActs.map((a) => el("td", {}, `${store.getBest(OP, t, a.key)?.stars ?? 0}/3`)),
-              el("td", { class: "ca-badge-cell" }, `🎧 ${store.badges(OP, t)}/3`),
+              showBadges ? el("td", { class: "ca-badge-cell" }, `🎧 ${store.badges(OP, t)}/3`) : null,
               el("td", { class: "report-row-total" }, `${store.tableStars(OP, t)}/${STARS_PER_TABLE}`),
               el("td", { class: "ca-mastery-cell" }, `${c.fluent} / ${c.growing} / ${c.learning} / ${c.new}`));
           })))),
+      el("h2", {}, "🌱 Datos difíciles ", el("span", { class: "h-en", lang: "en" }, "(trouble facts)")),
+      trouble.length
+        ? el("ul", { class: "ca-trouble" }, trouble.map(({ fact, entry }) => {
+          const wrong = Number(entry.wrong) || 0;
+          return el("li", { "data-fact": factId(fact) },
+            el("strong", {}, `${ecuacion(fact)}`),
+            ` · ${wrong} ${wrong === 1 ? "fallo" : "fallos"}`,
+            el("span", { class: "h-en", lang: "en" }, ` (${wrong} miss${wrong === 1 ? "" : "es"})`));
+        }))
+        : el("p", { class: "ca-none" }, "¡Ninguno por ahora! ", en("No trouble facts right now.")),
       el("h2", {}, "⏱️ Mejores marcas ", el("span", { class: "h-en", lang: "en" }, "(timed personal bests)")),
       timed.length
         ? el("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": "Mejores marcas / Timed bests" },
@@ -1215,6 +1455,7 @@ const ctx = {
   OP, app, now, el, en, fill, mount, announce, crumbs, homeCrumb, infoButton, renderFooter,
   render, setKeyHandler, onLeave, ssGet, ssSet, say, sayBtn, speakable, echoLine, strategyCard,
   answerWidget, promptText, frase, createLola, store, tablePlayed, fmtTime, actIcon, reducedMotion, tableName,
+  guardLeave, factHint, headerIntoView, openDialog,
 };
 
 // boot: learn whether clips exist, then paint (offline → instant fallback)

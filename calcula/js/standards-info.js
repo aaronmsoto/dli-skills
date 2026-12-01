@@ -45,7 +45,7 @@ export const STANDARDS_INFO = {
   },
   reloj: {
     kid: "Tú eliges las tablas y el tiempo. ¡Compite contra tu mejor marca!",
-    en: "Optional timed practice with anxiety guardrails: opt-in only, private, compared only with the learner's own personal best (no ranks), an untimed Modo calma and a hideable clock. Never required for stars or mastery.",
+    en: "Optional timed practice with anxiety guardrails: opt-in only, private, compared only with the learner's own personal best (no ranks), an untimed Modo calma and a hideable clock. The clock pauses while feedback (✓ or the correct answer) is on screen, so corrections never cost time. Never required for stars or mastery.",
     cites: [OA7, "NBPTS ECYA-WL Std VII (progress reflection)"],
   },
   repasa: {
@@ -60,7 +60,7 @@ export const STANDARDS_INFO = {
   },
   report: {
     kid: "Tu progreso en matemáticas, listo para compartir.",
-    en: "A printable snapshot of stars per table and activity, 🎧 badges, timed personal bests and fact mastery. No accounts, no personal data; progress lives only on this device.",
+    en: "A printable snapshot of stars per table and activity, 🎧 badges, timed personal bests, fact mastery and the trouble facts to practise next. No accounts, no personal data; progress lives only on this device. Shared station: print the report, then erase progress for the next reader.",
     cites: ["NBPTS ECYA-WL Std VII (progress over time)", "COPPA/FERPA-friendly by design"],
   },
 };

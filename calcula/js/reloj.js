@@ -11,12 +11,13 @@
  * all time is read through ctx.now() so e2e can drive the clock.
  */
 import {
-  TABLES, TIME_LIMITS, defaultSeconds, buildTimed, timedSignature, makeItem, factId,
+  TABLES, RUTA, TIME_LIMITS, defaultSeconds, buildTimed, timedSignature, makeItem, factId,
 } from "./facts.js";
+import { palabra } from "./numeros.js";
 
 const MODES = [
   { key: "escribe", label: "✏️ Teclado", en: "Keypad" },
-  { key: "elige", label: "✅ Opciones", en: "Choices" },
+  { key: "elige", label: "🔢 Opciones", en: "Choices" },
   { key: "palabras", label: "🔤 Palabras", en: "Spanish words" },
 ];
 const CLOCKS = [
@@ -30,6 +31,8 @@ const TICK_MS = 200;
 const CFG_KEY = "calcula.reloj";
 
 const timeLabel = (s) => (s == null ? "🌿 Sin reloj (Modo calma)" : `${s / 60} min`);
+/** Personal best, child-facing (NH-2): "correct within the limit" — "3 bien en 3 min". */
+const bestText = (best, seconds) => `${best.correct} bien ${seconds == null ? "en Modo calma" : `en ${seconds / 60} min`}`;
 const tablesText = (ts) => (ts.length === 13 ? "todas las tablas" : ts.length === 1 ? `la tabla del ${ts[0]}` : `las tablas del ${ts.slice(0, -1).join(", ")} y del ${ts[ts.length - 1]}`);
 
 function loadCfg(ctx) {
@@ -62,6 +65,17 @@ function choiceGroup(ctx, { label, options, value, onPick, cls }) {
 
 // ------------------------------------------------------------ setup
 
+/**
+ * NH-3: never open on an empty setup — the table last played this session,
+ * else the first played table on the Ruta sugerida, else the 2s.
+ */
+function preselect(ctx) {
+  const last = Number(ctx.ssGet("calcula.lastTable"));
+  if (ctx.ssGet("calcula.lastTable") && TABLES.includes(last)) return [last];
+  const played = RUTA.find((t) => ctx.tablePlayed(t));
+  return [played ?? 2];
+}
+
 export function renderRelojSetup(ctx) {
   const { el, en, fill, store, OP } = ctx;
   const cfg = loadCfg(ctx);
@@ -69,6 +83,10 @@ export function renderRelojSetup(ctx) {
   if (pre != null && pre !== "") {
     ctx.ssSet("calcula.reloj.pre", "");
     cfg.tables = [Number(pre)];
+    cfg.userTime = false;
+    cfg.seconds = defaultSeconds(cfg.tables);
+  } else if (!cfg.tables.length) {
+    cfg.tables = preselect(ctx);
     cfg.userTime = false;
     cfg.seconds = defaultSeconds(cfg.tables);
   }
@@ -91,14 +109,19 @@ export function renderRelojSetup(ctx) {
   const clockSection = el("section", { class: "ca-setup-sec ca-clock-sec" });
   const nudge = el("div", { class: "ca-nudge", role: "status" });
   const summary = el("p", { class: "ca-summary" });
-  const startBtn = el("button", {
-    class: "btn primary ca-start", type: "button",
-    onclick: () => {
-      if (!cfg.tables.length) return;
-      save();
-      location.hash = "#/reloj/jugar";
-    },
-  }, "▶️ ¡Empezar! ", en("Start"));
+  const pickHint = el("p", { class: "ca-pick-hint", role: "status" });
+  function start() {
+    if (!cfg.tables.length) {
+      // aria-disabled (NH-3): explain and take her to the chips instead of doing nothing
+      tableBtns[0].scrollIntoView({ block: "center", behavior: ctx.reducedMotion() ? "auto" : "smooth" });
+      tableBtns[0].focus({ preventScroll: true });
+      ctx.announce("Elige al menos una tabla. / Pick at least one table.");
+      return;
+    }
+    save();
+    location.hash = "#/reloj/jugar";
+  }
+  const startBtn = el("button", { class: "btn primary ca-start", type: "button", onclick: start }, "▶️ ¡Empezar! ", en("Start"));
 
   function paintTime() {
     fill(timeBox, choiceGroup(ctx, {
@@ -125,13 +148,15 @@ export function renderRelojSetup(ctx) {
       : null);
     nudge.hidden = !fresh.length;
     const n = cfg.tables.length * 13;
+    fill(pickHint, cfg.tables.length ? null : ["👇 Toca una tabla para empezar. ", en("Tap a table to start.")]);
+    pickHint.hidden = !!cfg.tables.length;
     if (!cfg.tables.length) fill(summary, "Elige al menos una tabla. ", en("Pick at least one table."));
     else {
       const best = store.getTimed(timedSignature(OP, cfg.tables, cfg.seconds));
-      fill(summary, `${n} preguntas · ${timeLabel(cfg.seconds)}`,
-        best ? el("span", { class: "ca-summary-best" }, ` · Tu mejor marca: ${best.correct} de ${best.total}`) : null);
+      fill(summary, `${n} preguntas · ${cfg.seconds == null ? "🌿 sin reloj" : `${cfg.seconds / 60} min`}`,
+        best ? el("span", { class: "ca-summary-best" }, ` · 🏆 ${bestText(best, cfg.seconds)}`) : null);
     }
-    startBtn.disabled = !cfg.tables.length;
+    startBtn.setAttribute("aria-disabled", String(!cfg.tables.length));
     save();
   }
 
@@ -150,6 +175,7 @@ export function renderRelojSetup(ctx) {
       en("You choose. You only race your own best. Optional — stars never depend on the clock.")),
     el("section", { class: "ca-setup-sec" },
       el("h2", {}, "1 · Tablas ", el("span", { class: "h-en", lang: "en" }, "(tables)")),
+      pickHint,
       el("div", { class: "ca-tchips", role: "group", "aria-label": "Tablas / Tables" }, tableBtns),
       el("div", { class: "ca-shortcuts", role: "group", "aria-label": "Atajos / Shortcuts" },
         shortcut("0–5", [0, 1, 2, 3, 4, 5]), shortcut("6–12", [6, 7, 8, 9, 10, 11, 12]),
@@ -165,10 +191,18 @@ export function renderRelojSetup(ctx) {
         value: cfg.mode, onPick: (v) => { cfg.mode = v; save(); },
       })),
     clockSection,
+    // CW-3: sticky summary + start bar (≤ 768 px) — always in reach
     el("div", { class: "ca-start-row" }, summary, startBtn),
     ctx.renderFooter(),
   );
   sync();
+  // Enter starts the run when focus is not on a button/link (CW-3)
+  ctx.setKeyHandler((e) => {
+    if (e.key === "Enter" && !document.activeElement?.closest?.("button, a, input, summary")) {
+      e.preventDefault();
+      start();
+    }
+  });
 }
 
 // ------------------------------------------------------------ run
@@ -190,26 +224,38 @@ export function renderRelojRun(ctx) {
   const wrong = [];
   let over = false;
   let pending = 0;
+  // NH-4: the clock stops while feedback (✓ flash, miss correction) or the
+  // leave dialog is on screen — `pausedMs` is time that never counts
+  let pausedMs = 0;
+  let pausedAt = null;
+  const pause = () => { if (pausedAt == null) pausedAt = now(); };
+  const resume = () => { if (pausedAt != null) { pausedMs += now() - pausedAt; pausedAt = null; } };
+  const elapsedNow = () => now() - start - pausedMs - (pausedAt == null ? 0 : now() - pausedAt);
 
-  // timer display — never red, no sounds; numbers only in "segundos"
+  // timer display — never red, no sounds; numbers only in "segundos".
+  // CW-2: amber/sand, ⏱️ + a visible "Tiempo / Time" label, so it can't be
+  // mistaken for a progress bar ("Pregunta 3 de 13" is the progress).
   const fillBar = el("span", { class: "ca-timefill", style: "width:100%" });
   const srTime = el("span", { class: "sr-only" });
   const secText = el("span", { class: "ca-timesecs" });
+  const timeLbl = () => el("span", { class: "ca-time-label" }, "⏱️ Tiempo ", el("span", { class: "h-en", lang: "en" }, "Time"));
   let timerBox;
   if (limitMs == null) timerBox = el("p", { class: "ca-timer ca-timer-calma" }, "🌿 Modo calma — sin reloj ", en("No clock"));
   else if (cfg.clock === "escondido") timerBox = el("p", { class: "ca-timer ca-timer-hidden" }, "🙈 Reloj escondido ", en("Clock hidden"));
-  else if (cfg.clock === "segundos") timerBox = el("div", { class: "ca-timer ca-timer-secs", role: "timer", "aria-label": "Tiempo / Time" }, "⏱️ ", secText);
+  else if (cfg.clock === "segundos") timerBox = el("div", { class: "ca-timer ca-timer-secs", role: "timer", "aria-label": "Tiempo / Time" }, timeLbl(), " ", secText);
   else timerBox = el("div", { class: "ca-timer ca-timer-bar", role: "timer", "aria-label": "Tiempo / Time" },
-    el("span", { class: "ca-timebar", "aria-hidden": "true" }, fillBar), srTime);
+    timeLbl(), el("span", { class: "ca-timebar", "aria-hidden": "true" }, fillBar), srTime);
 
   const progress = el("p", { class: "ca-run-progress" });
+  const lolaObj = ctx.createLola(44);
+  const setLola = (st) => lolaObj.setState(st);
+  const head = el("div", { class: "ca-run-head" }, timerBox, el("span", { class: "ca-round-lola" }, lolaObj.el));
   const stage = el("div", { class: "stage ca-stage ca-run-stage" });
-  const lola = ctx.createLola(44);
   ctx.mount(
     ctx.crumbs(el("a", { href: "#/reloj" }, "← Contrarreloj")),
     el("h1", { class: "ca-round-title" }, ctx.actIcon("⏱️"), " Contrarreloj ",
       el("span", { class: "ca-round-sub" }, `· ${cfg.tables.length === 13 ? "todas" : cfg.tables.join(", ")} · ${cfg.seconds == null ? "calma" : `${cfg.seconds / 60} min`}`)),
-    el("div", { class: "ca-run-head" }, timerBox, el("span", { class: "ca-round-lola" }, lola.el)),
+    head,
     progress,
     stage,
     ctx.renderFooter(),
@@ -217,8 +263,8 @@ export function renderRelojRun(ctx) {
 
   function tick() {
     if (over) return;
-    const elapsed = now() - start;
     if (limitMs != null) {
+      const elapsed = elapsedNow();
       const left = Math.max(0, limitMs - elapsed);
       fillBar.style.width = `${(left / limitMs) * 100}%`;
       const t = ctx.fmtTime(left);
@@ -229,15 +275,24 @@ export function renderRelojRun(ctx) {
   }
   const iv = setInterval(tick, TICK_MS);
   ctx.onLeave(() => { over = true; clearInterval(iv); clearTimeout(pending); });
+  // NH-5: leaving mid-run asks first; the clock waits while she decides
+  ctx.guardLeave({ pause, resume });
   tick();
   ctx.announce(limitMs == null ? `¡Empieza! Modo calma: ${total} preguntas, sin reloj.` : `¡Empieza! ${total} preguntas en ${cfg.seconds / 60} ${cfg.seconds === 60 ? "minuto" : "minutos"}.`);
 
+  const endBtn = () => el("button", {
+    class: "btn ca-end", type: "button",
+    onclick: () => { if (!over) finish(false, true); },
+  }, "🏁 Terminar ", en("Finish"));
+
   function renderItem() {
+    resume();
     if (over) return;
     if (pos >= queue.length) return finish(false);
     const f = queue[pos].fact;
     progress.textContent = `Pregunta ${answered + 1} de ${total}`;
-    lola.setState("is-idle");
+    setLola("is-idle");
+    ctx.headerIntoView(head);
     const shown = now();
     const item = makeItem(f, cfg.mode);
     const flash = el("div", { class: "ca-flash", "aria-hidden": "true" });
@@ -250,11 +305,12 @@ export function renderRelojRun(ctx) {
       store.recordFact(OP, f.a, f.b, { correct: ok, ms: now() - shown }, now());
       answered++;
       pos++;
+      pause(); // NH-4: feedback time is never clock time
       if (ok) {
         correct++;
         card.classList.add("ca-flash-ok");
         flash.textContent = "✓";
-        lola.setState("is-hop");
+        setLola("is-hop");
         pending = setTimeout(renderItem, OK_FLASH_MS);
       } else {
         wrong.push({ fact: f, given });
@@ -274,22 +330,25 @@ export function renderRelojRun(ctx) {
         renderItem();
       },
     }, "⏭️ Pasa ", en("Skip"));
-    fill(stage, card, widget.el, el("div", { class: "ca-pass-row" }, passBtn));
+    fill(stage, card, widget.el, el("div", { class: "ca-pass-row" }, passBtn, endBtn()));
     ctx.setKeyHandler((e) => { if (widget.handleKey(e)) e.preventDefault(); });
   }
 
-  function finish(expired) {
+  function finish(expired, early = false) {
     if (over) return;
+    resume();
     over = true;
     clearInterval(iv);
     clearTimeout(pending);
     ctx.setKeyHandler(null);
-    const elapsed = now() - start;
+    ctx.guardLeave(null);
+    const elapsed = elapsedNow();
     const ms = limitMs == null ? elapsed : Math.min(elapsed, limitMs);
     const unanswered = total - answered;
-    const rec = store.recordTimed(sig, { correct, total, ms }, now());
-    ctx.announce(expired ? `¡Se acabó el tiempo! ${correct} de ${total} bien.` : `¡Terminaste! ${correct} de ${total} bien.`);
-    renderResults(ctx, { cfg, sig, prev, rec, correct, total, ms, expired, unanswered, wrong, limitMs });
+    // NH-2: a run where nothing was answered is not a run — no 🏆, no history
+    const rec = answered > 0 ? store.recordTimed(sig, { correct, total, ms, answered }, now()) : null;
+    ctx.announce(expired ? `¡Se acabó el tiempo! Contestaste ${answered}: ${correct} bien.` : `¡Terminaste! ${correct} de ${answered} bien.`);
+    renderResults(ctx, { cfg, sig, prev, rec, correct, answered, total, ms, expired, early, unanswered, wrong, limitMs });
   }
 
   renderItem();
@@ -300,6 +359,11 @@ export function renderRelojRun(ctx) {
 function historyChart(ctx, history, best) {
   const { el } = ctx;
   if (!history.length) return null;
+  // NH-17: one bar is not a trend — a text line until there are 2 runs
+  if (history.length < 2) {
+    return el("p", { class: "ca-history-first" }, "📈 Juega otra vez para ver tu progreso. ",
+      el("span", { class: "h-en", lang: "en" }, "Play again to see your progress."));
+  }
   const NS = "http://www.w3.org/2000/svg";
   const s = (tag, attrs, ...kids) => {
     const n = document.createElementNS(NS, tag);
@@ -320,41 +384,64 @@ function historyChart(ctx, history, best) {
     const y = yOf(r.correct);
     const last = i === history.length - 1;
     return s("g", { class: last ? "ca-hbar ca-hbar-last" : "ca-hbar" },
-      s("title", {}, `Vuelta ${i + 1}: ${r.correct} de ${r.total}`),
+      s("title", {}, `Vuelta ${i + 1}: ${r.correct} bien`),
       s("rect", { x, y: Math.min(y, base - 2), width: bw, height: Math.max(2, base - y), rx: 4 }),
       s("text", { x: x + bw / 2, y: Math.min(y, base - 2) - 5, "text-anchor": "middle", class: "ca-hval" }, String(r.correct)),
       s("text", { x: x + bw / 2, y: base + 16, "text-anchor": "middle", class: "ca-hlab" }, last ? "hoy" : String(i + 1)));
   });
   const by = yOf(best.correct);
-  const summary = `Tus últimas ${history.length} ${history.length === 1 ? "vuelta" : "vueltas"}: ${history.map((r) => `${r.correct} de ${r.total}`).join(", ")}. Mejor marca: ${best.correct} de ${best.total}.`;
+  const summary = `Tus últimas ${history.length} vueltas: ${history.map((r) => `${r.correct} bien`).join(", ")}. Mejor marca: ${best.correct} bien.`;
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "ca-hchart", role: "img", "aria-label": summary },
     s("line", { x1: 0, x2: W, y1: base, y2: base, class: "ca-haxis" }),
     s("line", { x1: 0, x2: W, y1: by, y2: by, class: "ca-hbest" }),
     s("text", { x: W - 2, y: by - 4, "text-anchor": "end", class: "ca-hlab" }, "mejor"),
     ...bars);
   return el("figure", { class: "ca-history" },
-    el("figcaption", {}, `📈 Tus últimas vueltas (${history.length}) `, el("span", { class: "h-en", lang: "en" }, `· your last runs, correct out of ${total}`)),
+    el("figcaption", {}, `📈 Tus últimas vueltas (${history.length}) `, el("span", { class: "h-en", lang: "en" }, `· your last runs, correct answers`)),
     svg);
 }
 
 function renderResults(ctx, r) {
   const { el, en, fill, store, app } = ctx;
-  const { cfg, sig, prev, rec, correct, total, ms, expired, unanswered, wrong, limitMs } = r;
-  const pct = Math.round((correct / total) * 100);
+  const { cfg, sig, prev, rec, correct, answered, total, ms, expired, early, unanswered, wrong, limitMs } = r;
+  const pct = answered ? Math.round((correct / answered) * 100) : 0;
   const lola = ctx.createLola(110);
-  lola.setState(rec.isNewBest ? "is-spin" : "is-celebrate");
-  let best;
-  if (rec.isNewBest) {
-    best = el("p", { class: "ca-best ca-best-new" }, "🏆 ¡Tu mejor marca!",
+  const none = answered === 0;
+  lola.setState(none ? "is-idle" : rec.isNewBest ? "is-spin" : "is-celebrate");
+  const seconds = cfg.seconds;
+
+  // a re-run of the same tables with no clock (CW-4)
+  const calmaRun = () => {
+    ctx.ssSet("calcula.reloj", JSON.stringify({ ...cfg, seconds: null, userTime: true }));
+    if (location.hash === "#/reloj/jugar") setTimeout(ctx.render, 0);
+  };
+  const calmaBtn = (cls = "btn") => el("a", { class: `${cls} ca-calma-again`, href: "#/reloj/jugar", onclick: calmaRun },
+    "🌿 Prueba sin reloj ", en("Try with no clock"));
+
+  let best = null;
+  if (none) best = null;
+  else if (rec.isNewBest) {
+    best = el("p", { class: "ca-best ca-best-new" }, `🏆 ¡Tu mejor marca! ${bestText(rec.best, seconds)}`,
       !rec.isFirst && prev && correct === prev.correct ? " ¡Y más rápido!" : null, en("Your personal best!"));
   } else if (prev && correct === prev.correct) {
-    best = el("p", { class: "ca-best ca-best-tie" }, `🤝 Igualaste tu mejor marca: ${prev.correct} de ${prev.total}.`, en("You matched your best."));
+    best = el("p", { class: "ca-best ca-best-tie" }, `🤝 Igualaste tu mejor marca: ${bestText(prev, seconds)}.`, en("You matched your best."));
   } else {
-    best = el("p", { class: "ca-best ca-best-chase" }, `Tu mejor marca: ${rec.best.correct} de ${rec.best.total} — ¡a por ella!`, en("Your best — go for it!"));
+    best = el("p", { class: "ca-best ca-best-chase" }, `Tu mejor marca: ${bestText(rec.best, seconds)} — ¡a por ella!`, en("Your best — go for it!"));
   }
-  const timeLine = limitMs == null
-    ? `🌿 Modo calma · ${ctx.fmtTime(ms)}`
-    : expired ? `⏰ ¡Se acabó el tiempo! Usaste ${ctx.fmtTime(ms)}.` : `⏱️ Terminaste en ${ctx.fmtTime(ms)} de ${ctx.fmtTime(limitMs)}.`;
+  // NH-2 / CW-4: lead with what she DID; accuracy is over answered items
+  const headline = none
+    ? el("p", { class: "score-line ca-acc ca-acc-none" }, "Esta vez no contestaste ninguna. ¡No pasa nada! ",
+      el("span", { class: "h-en", lang: "en" }, "You didn't answer any this time — that's OK."))
+    : expired
+      ? el("p", { class: "score-line ca-acc" }, `¡Contestaste ${answered}! ${correct} bien ✓`, el("span", { class: "ca-acc-pct" }, ` · ${pct}%`))
+      : el("p", { class: "score-line ca-acc" }, `${correct} de ${answered} bien`, el("span", { class: "ca-acc-pct" }, ` · ${pct}%`));
+  const leftWord = expired ? "sin tiempo" : "sin responder";
+  const used = limitMs == null ? `🌿 Modo calma · ${ctx.fmtTime(ms)}` : `en ${ctx.fmtTime(ms)}`;
+  const timeLine = el("p", { class: "ca-time-line" },
+    expired ? "⏰ ¡Se acabó el tiempo! " : early ? "🏁 Terminaste antes. " : "",
+    `Respondiste ${answered} de ${total} ${used}`,
+    unanswered ? ` · ⏳ ${unanswered} ${leftWord}` : null,
+    el("span", { class: "h-en", lang: "en" }, ` You answered ${answered} of ${total}.`));
   const fix = el("div", { class: "ca-fix" });
   const practica = wrong.length
     ? el("a", {
@@ -366,31 +453,38 @@ function renderResults(ctx, r) {
     ? el("button", { class: "btn primary ca-fix-start", type: "button", onclick: () => startFix() },
       `✏️ Corrige tus errores (${wrong.length}) `, en("Fix your mistakes — no clock"))
     : null;
+  // after a stressful run (expired, or < 60 %), offer the calm path (CW-4)
+  const offerCalma = limitMs != null && !none && (expired || pct < 60);
   const h1 = el("h1", { tabindex: "-1" }, "Resultados ", el("span", { class: "h-en", lang: "en" }, "/ Results"));
   window.scrollTo(0, 0);
   app.replaceChildren(
     ctx.crumbs(el("a", { href: "#/reloj" }, "← Contrarreloj")),
     el("div", { class: "results ca-results ca-reloj-results", role: "region", "aria-label": "Resultados" },
       h1, lola.el,
-      el("p", { class: "score-line ca-acc" }, `${correct} de ${total} bien`, el("span", { class: "ca-acc-pct" }, ` · ${pct}%`)),
-      el("p", { class: "ca-time-line" }, timeLine),
-      el("ul", { class: "ca-run-counts" },
+      headline,
+      timeLine,
+      none
+        ? el("div", { class: "result-actions ca-primary-next" },
+          limitMs != null ? calmaBtn("btn primary") : null,
+          el("a", { class: `btn ${limitMs == null ? "primary" : ""} ca-again`.trim(), href: "#/reloj/jugar", onclick: () => setTimeout(ctx.render, 0) }, "🔁 Otra vez ", en("Again")))
+        : el("div", { class: "result-actions ca-primary-next" }, fixBtn, practica, offerCalma ? calmaBtn() : null),
+      none ? null : el("ul", { class: "ca-run-counts" },
         el("li", {}, `✓ ${correct} bien`),
         el("li", {}, `✗ ${wrong.length} por corregir`),
-        el("li", { class: "ca-sin-tiempo" }, `⏳ ${unanswered} sin tiempo`)),
+        el("li", { class: "ca-sin-tiempo" }, `⏳ ${unanswered} ${leftWord}`)),
       best,
-      historyChart(ctx, store.timedHistory(sig), rec.best),
-      el("div", { class: "result-actions" }, fixBtn, practica),
+      none ? null : historyChart(ctx, store.timedHistory(sig), rec.best),
       fix,
       el("div", { class: "result-actions" },
-        el("a", { class: `btn ${wrong.length ? "" : "primary"} ca-again`.trim(), href: "#/reloj/jugar", onclick: () => setTimeout(ctx.render, 0) }, "🔁 Otra vez ", en("Again")),
+        none ? null : el("a", { class: `btn ${wrong.length || offerCalma ? "" : "primary"} ca-again`.trim(), href: "#/reloj/jugar", onclick: () => setTimeout(ctx.render, 0) }, "🔁 Otra vez ", en("Again")),
         el("a", { class: "btn ca-change", href: "#/reloj" }, "⚙️ Cambiar ", en("Change settings")),
         el("a", { class: "btn", href: "#/" }, "← Inicio"))),
     ctx.renderFooter(),
   );
   h1.focus({ preventScroll: true });
 
-  // ✏️ Corrige tus errores: untimed re-answer with the strategy + Spanish echo
+  // ✏️ Corrige tus errores: untimed re-answer with the fact's own worked
+  // hint (CW-6 — never the table's rule for a ×0 fact) + "Antes escribiste"
   function startFix() {
     fixBtn.hidden = true;
     let k = 0;
@@ -402,23 +496,30 @@ function renderResults(ctx, r) {
         ctx.announce("¡Listo! Corregiste tus errores.");
         return;
       }
-      const f = wrong[k].fact;
+      const { fact: f, given } = wrong[k];
       const item = makeItem(f, cfg.mode);
+      const hint = ctx.factHint(f, { reveal: false });
       const fb = el("div", { class: "feedback ca-feedback" });
       const widget = ctx.answerWidget(item, cfg.mode, (ok) => {
         fb.className = `feedback ${ok ? "good" : "bad"} ca-feedback`;
         k++;
         const next = el("button", { class: "btn primary ca-fix-next", type: "button", onclick: step },
           k >= wrong.length ? "Terminar ▶" : "Siguiente ▶");
-        fill(fb, el("p", { class: "ca-fb-line" }, ok ? "✓ ¡Muy bien!" : `La respuesta es ${f.answer}.`), ctx.echoLine(f), next);
+        fill(fb, el("p", { class: "ca-fb-line" }, ok ? "✓ ¡Muy bien!" : `La respuesta es ${f.answer}.`), ctx.echoLine(f),
+          el("p", { class: "ca-fb-tip" }, `💡 ${ctx.factHint(f).es}`), next);
         ctx.say(ctx.frase(f));
         ctx.announce(ctx.frase(f));
         ctx.setKeyHandler(null);
         setTimeout(() => next.isConnected && next.focus({ preventScroll: true }), 120);
       });
+      const givenText = cfg.mode === "palabras" ? palabra(given) : String(given);
+      const verb = cfg.mode === "escribe" ? "escribiste" : "elegiste";
       fill(fix,
         el("h2", { class: "ca-fix-title" }, `✏️ Corrige ${k + 1} de ${wrong.length} `, el("span", { class: "h-en", lang: "en" }, "(no clock)")),
-        ctx.strategyCard(f.a, { heading: false }),
+        el("div", { class: "ca-strategy ca-fix-hint" },
+          el("p", { class: "ca-fix-gave" }, `Antes ${verb} ${givenText}. `, el("span", { class: "h-en", lang: "en" }, `You answered ${givenText}.`)),
+          el("p", { class: "ca-strategy-es" }, `💡 ${hint.es}`),
+          el("p", { class: "ca-strategy-en h-en", lang: "en" }, hint.en)),
         el("div", { class: "prompt ca-prompt ca-fix-prompt", "data-fact": item.id }, el("p", { class: "ca-q", lang: "es" }, `${ctx.promptText(f)} = ?`)),
         widget.el, fb);
       ctx.setKeyHandler((e) => { if (widget.handleKey(e)) e.preventDefault(); });
