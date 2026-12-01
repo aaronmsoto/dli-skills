@@ -262,7 +262,41 @@ test("timedSignature format", () => {
   assert.deepEqual(F.parseSignature("mul|3,10|calma"), { op: "mul", tables: [3, 10], seconds: null });
   assert.deepEqual(F.parseSignature("mul|3|60"), { op: "mul", tables: [3], seconds: 60 });
   assert.equal(F.parseSignature("bad"), null);
-  assert.deepEqual(F.TIME_LIMITS, [30, 60, 120, 180, 300, null]);
+  assert.deepEqual(F.TIME_LIMITS, [60, 120, 180, 300, null], "WWC 1–5 min + Modo calma");
+});
+
+test("defaultSeconds: 1 min per chosen table, capped at 5 min; every default is offered", () => {
+  assert.equal(F.defaultSeconds([3]), 60);
+  assert.equal(F.defaultSeconds([3, 4]), 120);
+  assert.equal(F.defaultSeconds([4, 3, 3]), 120, "duplicates ignored");
+  assert.equal(F.defaultSeconds([1, 2, 3]), 180);
+  assert.equal(F.defaultSeconds([1, 2, 3, 4]), 300, "4 min isn't offered → round up to 5");
+  assert.equal(F.defaultSeconds([1, 2, 3, 4, 5]), 300);
+  assert.equal(F.defaultSeconds(F.TABLES), 300, "capped at 5 min");
+  for (let n = 1; n <= 13; n++) assert.ok(F.TIME_LIMITS.includes(F.defaultSeconds(F.TABLES.slice(0, n))), `n=${n}`);
+});
+
+test("RUTA sugerida is a permutation of the 13 tables in the spec order", () => {
+  assert.deepEqual(F.RUTA, [0, 1, 10, 5, 2, 9, 3, 4, 6, 7, 8, 11, 12]);
+  assert.deepEqual([...F.RUTA].sort((x, y) => x - y), [...F.TABLES]);
+});
+
+test("updateFact cap: Tarjetas 'Lo calculo' is right but never above box 3", () => {
+  const NOW = 1_000_000;
+  let e = F.updateFact(null, { correct: true, cap: F.CALCULO_CAP }, NOW);
+  assert.equal(e.box, 2, "first right → 2 (under the cap)");
+  assert.equal(e.right, 1);
+  e = F.updateFact(e, { correct: true, cap: 3 }, NOW);
+  assert.equal(e.box, 3);
+  e = F.updateFact(e, { correct: true, cap: 3 }, NOW);
+  assert.equal(e.box, 3, "stays at 3");
+  e = F.updateFact(e, { correct: true }, NOW);
+  assert.equal(e.box, 4, "¡Lo sé! (no cap) reaches 4");
+  e = F.updateFact(e, { correct: true, cap: 3 }, NOW);
+  assert.equal(e.box, 3, "Lo calculo on a box-4 fact → 3");
+  e = F.updateFact(e, { correct: false, cap: 3 }, NOW);
+  assert.equal(e.box, 1, "a miss is still box 1");
+  assert.equal(F.updateFact(null, { correct: true, cap: 0 }, NOW).box, 2, "invalid cap ignored");
 });
 
 // ------------------------------------------------------------ activities

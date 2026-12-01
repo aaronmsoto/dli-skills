@@ -96,12 +96,37 @@ test("recordTimed: more correct wins; tie → less time; first run is a best", (
   assert.equal(r.best.plays, 2);
   r = store.recordTimed(sig, { correct: 20, total: 26, ms: 55000 }, NOW + 2);
   assert.equal(r.isNewBest, true, "tie on correct, faster");
-  assert.deepEqual(store.getTimed(sig), { correct: 20, total: 26, ms: 55000, at: NOW + 2, plays: 3 });
+  const { history, ...bestOnly } = store.getTimed(sig);
+  assert.deepEqual(bestOnly, { correct: 20, total: 26, ms: 55000, at: NOW + 2, plays: 3 });
+  assert.equal(history.length, 3);
   r = store.recordTimed(sig, { correct: 20, total: 26, ms: 58000 }, NOW + 3);
   assert.equal(r.isNewBest, false, "tie on correct, slower");
   assert.equal(store.getTimed("mul|3|calma"), null);
   assert.deepEqual(Object.keys(store.allTimed()), [sig]);
   assert.equal(saved().timed[sig].correct, 20);
+});
+
+test("recordTimed keeps the last 10 runs per signature (oldest first), best or not", () => {
+  const sig = timedSignature("mul", [7], 60);
+  assert.deepEqual(store.timedHistory(sig), []);
+  for (let i = 0; i < 12; i++) store.recordTimed(sig, { correct: i % 5, total: 13, ms: 60000 - i }, NOW + i);
+  const h = store.timedHistory(sig);
+  assert.equal(h.length, 10);
+  assert.deepEqual(h[0], { correct: 2, total: 13, ms: 59998, at: NOW + 2 });
+  assert.deepEqual(h[9], { correct: 1, total: 13, ms: 59989, at: NOW + 11 });
+  assert.equal(store.getTimed(sig).correct, 4, "best is still the best run");
+  assert.equal(store.getTimed(sig).plays, 12);
+  assert.equal(saved().timed[sig].history.length, 10);
+  // the copy is defensive
+  h[0].correct = 99;
+  assert.equal(store.timedHistory(sig)[0].correct, 2);
+});
+
+test("recordFact passes the Lo calculo cap through", () => {
+  for (let i = 0; i < 5; i++) store.recordFact("mul", 9, 9, { correct: true, cap: 3 }, NOW);
+  assert.equal(store.getFact("mul", 9, 9).box, 3);
+  store.recordFact("mul", 9, 9, { correct: true }, NOW);
+  assert.equal(store.getFact("mul", 9, 9).box, 4);
 });
 
 test("settings come from the shared conjuga.v1", () => {

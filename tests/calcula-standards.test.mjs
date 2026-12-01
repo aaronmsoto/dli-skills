@@ -42,3 +42,16 @@ test("reloj states the anxiety guardrails", () => {
   const en = STANDARDS_INFO.reloj.en;
   for (const re of [/opt-in/i, /private/i, /personal best/i, /untimed|calma/i]) assert.match(en, re);
 });
+
+test("every ℹ️ key is wired in the Calcula UI, and every wired key exists", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = ["app.js", "reloj.js"].map((f) => readFileSync(new URL(`../calcula/js/${f}`, import.meta.url), "utf8")).join("\n");
+  const literal = [...src.matchAll(/infoButton\("([a-z]+)"\)/g)].map((m) => m[1]);
+  for (const k of literal) assert.ok(k in STANDARDS_INFO, `infoButton("${k}") has no STANDARDS_INFO entry`);
+  // rounds pass the activity key itself (infoKey: act) for the four game acts
+  assert.ok(src.includes("infoKey: act"), "rounds must pass infoKey: act");
+  const games = /const GAME_ACTS = \[([^\]]+)\]/.exec(src)[1].match(/[a-z]+/g);
+  assert.deepEqual(games, ["elige", "escribe", "palabras", "escucha"]);
+  const wired = new Set([...literal, ...games]);
+  for (const k of KEYS) assert.ok(wired.has(k), `STANDARDS_INFO.${k} is never shown`);
+});

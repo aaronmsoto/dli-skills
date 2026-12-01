@@ -215,14 +215,17 @@ export function median(xs) {
  * { box, seen, right, wrong, at, msLog, ms }. Only CORRECT answers with a
  * positive finite `ms` enter the timing log (a fast wrong answer is not
  * fluency); `ms` = median of the last 5 logged times, or null.
+ * `cap` (optional, ≥1) caps the resulting box: 🃏 Tarjetas "Lo calculo"
+ * (worked it out with a strategy) is right but capped at box 3 — only
+ * instant recall or timed fluency reaches box 4 (§4.2).
  */
-export function updateFact(entry, { correct, ms } = {}, now) {
+export function updateFact(entry, { correct, ms, cap } = {}, now) {
   const prev = entry || {};
   const log = Array.isArray(prev.msLog) ? prev.msLog.filter((x) => Number.isFinite(x) && x > 0) : [];
   if (correct && Number.isFinite(ms) && ms > 0) log.push(Math.round(ms));
   const msLog = log.slice(-MS_WINDOW);
   return {
-    box: nextBox(prev.box, !!correct),
+    box: Number.isInteger(cap) && cap >= 1 ? Math.min(cap, nextBox(prev.box, !!correct)) : nextBox(prev.box, !!correct),
     seen: (Number(prev.seen) || 0) + 1,
     right: (Number(prev.right) || 0) + (correct ? 1 : 0),
     wrong: (Number(prev.wrong) || 0) + (correct ? 0 : 1),
@@ -287,8 +290,27 @@ export function buildRepasa(factsState, now, limit = 13, rng = Math.random) {
 
 // ------------------------------------------------------------ ⏱️ Contrarreloj (§8)
 
-/** Time limits offered on the setup screen, seconds; null = Modo calma. */
-export const TIME_LIMITS = Object.freeze([30, 60, 120, 180, 300, null]);
+/** Time limits offered on the setup screen, seconds; null = Modo calma
+ *  (WWC 1–5 min window — 30 s was dropped in the research revision). */
+export const TIME_LIMITS = Object.freeze([60, 120, 180, 300, null]);
+
+/**
+ * Default limit: 1 min per chosen table (~13 facts/min), capped at 5 min,
+ * rounded UP to an offered limit (4 tables → 5 min: never less time than
+ * the 1-min-per-table rule gives).
+ */
+export function defaultSeconds(tables) {
+  const want = Math.max(1, new Set((tables || []).map(Number)).size) * 60;
+  return TIME_LIMITS.find((s) => s != null && s >= want) ?? 300;
+}
+
+/** Ruta sugerida (§9, WWC sequencing): a suggestion, never a lock. */
+export const RUTA = Object.freeze([0, 1, 10, 5, 2, 9, 3, 4, 6, 7, 8, 11, 12]);
+
+/** Tarjetas "Lo calculo" box cap (§4.2). */
+export const CALCULO_CAP = 3;
+/** Contrarreloj history length per signature (meet-or-beat chart). */
+export const HISTORY_RUNS = 10;
 
 const cleanTables = (op, tables) => {
   const o = opOf(op);

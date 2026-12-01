@@ -2,13 +2,13 @@
  * Calcula progress (docs/CALCULA.md §4.2) — localStorage key `calcula.v1`:
  *   { best:  { "<op>.<t>.<act>": { score, total, stars, plays, at } },  // ⭐ / 🎧
  *     facts: { "<op>:<a>x<b>": { box, seen, right, wrong, at, msLog, ms } },
- *     timed: { "<signature>": { correct, total, ms, at, plays } } }     // ⏱️ bests
+ *     timed: { "<signature>": { correct, total, ms, at, plays, history } } } // ⏱️ bests + last 10 runs
  * Settings (theme, sound, hints, …) live in the SHARED conjuga.v1 via
  * ../../js/storage.js; "Borrar" here clears ONLY calcula.v1.
  * No accounts, no server.
  */
 import { starsFor, getSettings, setSetting } from "../../js/storage.js";
-import { TABLES, STAR_ACTS, LISTEN_ACT, factId, makeFact, parseFactId, updateFact, isFactDue, actMeta } from "./facts.js";
+import { TABLES, STAR_ACTS, LISTEN_ACT, HISTORY_RUNS, factId, makeFact, parseFactId, updateFact, isFactDue, actMeta } from "./facts.js";
 
 export { getSettings, setSetting, starsFor };
 
@@ -97,10 +97,10 @@ export function getFact(op, a, b) {
 }
 
 /** Apply one answer (Leitner + timing) to a fact; returns the new entry. */
-export function recordFact(op, a, b, { correct, ms } = {}, now = Date.now()) {
+export function recordFact(op, a, b, { correct, ms, cap } = {}, now = Date.now()) {
   makeFact(op, a, b); // validates the op
   const id = factId(op, a, b);
-  state.facts[id] = updateFact(state.facts[id], { correct, ms }, now);
+  state.facts[id] = updateFact(state.facts[id], { correct, ms, cap }, now);
   save();
   return state.facts[id];
 }
@@ -124,6 +124,8 @@ const better = (x, y) =>
  * Record a Contrarreloj run for a signature (timedSignature()). Best =
  * more correct; tie → less time. Returns { best, isNewBest, isFirst } —
  * the first run of a signature is a new personal best by definition.
+ * Every run (best or not) is appended to `history` — the last 10 runs
+ * { correct, total, ms, at }, oldest first — for the meet-or-beat chart.
  */
 export function recordTimed(signature, { correct, total, ms }, now = Date.now()) {
   const prev = state.timed[signature];
@@ -131,9 +133,17 @@ export function recordTimed(signature, { correct, total, ms }, now = Date.now())
   const isFirst = !prev;
   const isNewBest = isFirst || better(run, prev);
   const plays = (Number(prev?.plays) || 0) + 1;
-  state.timed[signature] = isNewBest ? { ...run, at: now, plays } : { ...prev, plays };
+  const history = [...(Array.isArray(prev?.history) ? prev.history : []), { ...run, at: now }].slice(-HISTORY_RUNS);
+  const { history: _old, ...prevBest } = prev || {};
+  state.timed[signature] = isNewBest ? { ...run, at: now, plays, history } : { ...prevBest, plays, history };
   save();
   return { best: state.timed[signature], isNewBest, isFirst };
+}
+
+/** The last ≤10 runs of a signature, oldest first ([] when never played). */
+export function timedHistory(signature) {
+  const h = state.timed[signature]?.history;
+  return Array.isArray(h) ? h.map((r) => ({ ...r })) : [];
 }
 
 export function getTimed(signature) {
