@@ -85,7 +85,7 @@ async function assertNoStrayNull(name) {
       .map((v) => `${v.id}(${v.impact}) ×${v.nodes.length} e.g. ${v.nodes[0]?.target?.join(" ")}`);
   });
 
-  // Empty storage: both cards say "¡Empieza aquí!"; plain / never redirects.
+  // Empty storage: every card says "¡Empieza aquí!"; plain / never redirects.
   const fresh = await browser.newPage({ viewport: { width: 900, height: 900 } });
   trackErrors(fresh);
   await fresh.goto(`${BASE}/`);
@@ -93,8 +93,8 @@ async function assertNoStrayNull(name) {
   if (new URL(fresh.url()).pathname !== "/") fail(`site home: plain / must not redirect (got ${fresh.url()})`);
   const cardInfo = await fresh.locator(".app-card").evaluateAll((as) =>
     as.map((a) => ({ app: a.dataset.app, href: a.getAttribute("href"), text: a.innerText, h: a.getBoundingClientRect().height })));
-  const want = { conjuga: "conjuga/", cuentos: "cuentos/" };
-  if (cardInfo.length !== 2) fail(`site home: expected 2 app cards, got ${cardInfo.length}`);
+  const want = { conjuga: "conjuga/", cuentos: "cuentos/", calcula: "calcula/" };
+  if (cardInfo.length !== 3) fail(`site home: expected 3 app cards, got ${cardInfo.length}`);
   for (const c of cardInfo) {
     if (want[c.app] !== c.href) fail(`site home: ${c.app} card href ${c.href}`);
     if (!c.text.includes("¡Empieza aquí!")) fail(`site home: ${c.app} card should say ¡Empieza aquí! when empty — "${c.text}"`);
@@ -102,6 +102,7 @@ async function assertNoStrayNull(name) {
   }
   if (!(await fresh.locator(".app-card[data-app=conjuga]").innerText()).includes("Verbos en español")) fail("site home: Conjuga card copy missing");
   if (!(await fresh.locator(".app-card[data-app=cuentos]").innerText()).includes("Lee cuentos clásicos")) fail("site home: Cuentos card copy missing");
+  if (!(await fresh.locator(".app-card[data-app=calcula]").innerText()).includes("tablas de multiplicar")) fail("site home: Calcula card copy missing");
   if ((await fresh.locator("h1").innerText()) !== "DLIskills.com") fail("site home: h1 must be DLIskills.com");
   if (!(await fresh.locator(".site-greeting").innerText()).includes("¿Qué practicamos hoy?")) fail("site home: Lola greeting missing");
   await fresh.waitForSelector(".site-lola .lola-wrap");
@@ -121,7 +122,7 @@ async function assertNoStrayNull(name) {
   await fresh.click(".menu-btn");
   await fresh.waitForSelector(".menu-panel:not([hidden])");
   const rows = await fresh.locator(".menu-panel a.menu-link").evaluateAll((as) => as.map((a) => [a.getAttribute("href"), a.textContent]));
-  for (const [href, label] of [["./", "Inicio"], ["./conjuga/", "Conjuga"], ["./cuentos/", "Cuentos"], ["./conjuga/#/informe", "Informe"]]) {
+  for (const [href, label] of [["./", "Inicio"], ["./conjuga/", "Conjuga"], ["./cuentos/", "Cuentos"], ["./calcula/", "Calcula"], ["./conjuga/#/informe", "Informe"]]) {
     if (!rows.some(([h, t]) => h === href && t.startsWith(label))) fail(`site home ☰: missing ${label} → ${href} (${JSON.stringify(rows)})`);
   }
   await fresh.addScriptTag({ content: axeSrc });
@@ -152,6 +153,9 @@ async function assertNoStrayNull(name) {
     localStorage.setItem("cuentos.v1", JSON.stringify({ best: {
       "leon-raton.1.preguntas": { stars: 3 }, "leon-raton.1.escucha": { stars: 3 },
     } }));
+    localStorage.setItem("calcula.v1", JSON.stringify({ best: {
+      "mul.3.elige": { stars: 3 }, "mul.3.escribe": { stars: 2 }, "mul.3.escucha": { stars: 3 },
+    } }));
   });
   await seeded.goto(`${BASE}/`);
   await seeded.waitForSelector(".app-card .app-progress:not(:empty)");
@@ -159,6 +163,8 @@ async function assertNoStrayNull(name) {
   const cu = await seeded.locator(".app-card[data-app=cuentos] .app-progress").innerText();
   if (!cj.startsWith("⭐ 6 estrellas")) fail(`site home: Conjuga line should read ⭐ 6 estrellas, got "${cj}"`);
   if (!cu.startsWith("⭐ 3 estrellas")) fail(`site home: Cuentos line should read ⭐ 3 estrellas, got "${cu}"`);
+  const ca = await seeded.locator(".app-card[data-app=calcula] .app-progress").innerText();
+  if (!ca.startsWith("⭐ 5 estrellas")) fail(`site home: Calcula line should read ⭐ 5 estrellas (🎧 excluded), got "${ca}"`);
   await seeded.close();
   // corrupt storage never breaks the page
   const corrupt = await browser.newPage({ viewport: { width: 900, height: 900 } });

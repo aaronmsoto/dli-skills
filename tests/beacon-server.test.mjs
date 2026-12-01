@@ -138,3 +138,13 @@ test("M31: homepage + Cuentos pages are allowlisted; Conjuga names unchanged; ro
   assert.equal(parseBeacon(JSON.stringify({ page: "cuentos", event: "view" })), null);
   assert.equal(parseBeacon(JSON.stringify({ page: "cuentos-home", event: "dl" })) !== null, true, "events stay global by design");
 });
+
+test("M32: Calcula pages are allowlisted and roll up as Calcula", () => {
+  for (const p of ["calcula-home", "calcula-tabla", "calcula-estudia", "calcula-tarjetas", "calcula-juego",
+    "calcula-repasa", "calcula-reloj", "calcula-mapa", "calcula-report"]) {
+    assert.deepEqual(parseBeacon(JSON.stringify({ page: p, event: "view" })), { page: p, event: "view" });
+    assert.equal(appOf(p), "Calcula");
+  }
+  assert.equal(parseBeacon(JSON.stringify({ page: "calcula", event: "view" })), null);
+  assert.equal(appOf("home"), "Conjuga", "Conjuga's historical names unchanged");
+});

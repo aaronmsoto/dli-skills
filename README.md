@@ -93,6 +93,18 @@ zero-setup, and usable from any browser without registration or data collection.
   ARIA live announcements, dark mode, reduced-motion support
 - **Bilingual UI** — Spanish-forward with English support, as befits DLI
 
+## 🔢 Calcula — the third app (multiplication facts in Spanish, M32)
+
+`/calcula/` teaches and practices the multiplication facts 0×0–12×12 in
+Spanish: pick a table (la tabla del 3 = 3×0 … 3×12), study it (dot
+arrays, a strategy card, a Spanish chant), then 🃏 flash cards, ✅ Elige,
+✏️ Escribe, 🔤 En palabras (choose the written Spanish answer), 🎧 Escucha,
+🔁 Repasa (per-fact spaced review), ⏱️ Contrarreloj (choose tables + a time
+limit; opt-in, personal-best only, with a no-clock Modo calma) and a 🗺️
+13×13 fluency map. Every answer is echoed in Spanish ("tres por cuatro es
+igual a doce"); the number-words engine is hand-verified 0–144. Designed
+so ÷ División can follow as fact families. Spec: `docs/CALCULA.md`.
+
 ## 📚 Cuentos — the second app (reading comprehension, M31)
 
 `/cuentos/` is a sibling app on the same site: five public-domain stories

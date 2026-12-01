@@ -8,6 +8,9 @@ time, in present / preterite / imperfect. Deployed to GitHub Pages from `main`.
 **Since M31 (2026-10-30) the site hosts a second app, 📚 Cuentos**
 (`/cuentos/` — Spanish reading comprehension; binding spec docs/CUENTOS.md).
 Every rule in this file applies to both apps unless CUENTOS.md says otherwise.
+**Since M32 (2026-12-01) a third app, 🔢 Calcula** (`/calcula/` —
+multiplication facts 0–12 in Spanish; binding spec docs/CALCULA.md),
+follows the same rules unless CALCULA.md says otherwise.
 **Site layout (M31 B/C, 2026-10-30):** `/` is a static app-chooser
 homepage (root `index.html` + `js/home.js` + `css/home.css`; SPEC §4.7);
 Conjuga lives at `/conjuga/` (`conjuga/index.html` loads `../js/app.js`);
@@ -190,6 +193,18 @@ never become an app dependency.
   = the homepage) and keeps `id: "./"` so existing installs keep identity.
   Station QR SVGs (qr/) encode `https://dliskills.com/conjuga/#/set/N`
   (`node tools/generate-qr.mjs`, vendored encoder).
+- **🔢 Calcula (M32)** lives under `calcula/` (own `index.html`,
+  `calcula/js/{app,numeros,facts,strategies,storage,standards-info}.js`,
+  `calcula/css/calcula.css`). `numeros.js` is a LINGUISTIC engine (Spanish
+  cardinal words) — golden rule 1 applies: changes need hand-verified
+  tests (`tests/calcula-numeros.test.mjs` + the independent RAE fixture
+  `tests/fixtures/numeros-es-0-144.json`). `facts.js` holds a
+  division-ready op registry (`OPS`; only `mul` active), per-fact Leitner
+  memory and the timed-test sampler. Progress key `calcula.v1` (`best`,
+  `facts`, `timed`); ⭐ = Elige/Escribe/En palabras (9 per table, 117
+  total); 🎧 Escucha badges; ⏱️ Contrarreloj personal bests are their own
+  track and NEVER stars (speed is opt-in — every star is reachable
+  untimed). Own 100 KB gzip budget; e2e `tests/e2e/calcula.mjs`.
 - Persons are always indexed 0-5 (yo, tú, él/ella/Ud., nosotros, vosotros,
   ellos/Uds.); vosotros (index 4) is filtered at the UI layer per user setting,
   never removed from data.
@@ -236,6 +251,8 @@ workflows or settings, and never weaken tests to get green.
   making pedagogy-affecting changes)
 - `docs/CUENTOS.md` — binding spec for the 📚 Cuentos app (schema, routes,
   scoring, chrome, owner decisions of 2026-10-30)
+- `docs/CALCULA.md` — binding spec for the 🔢 Calcula app (math facts in
+  Spanish; research grounding, timed-test guardrails, division-ready model)
 - `about.html` — learner/parent-facing standards & privacy page (keep in sync
   with docs/STANDARDS.md)
 - `docs/index.html` + `docs/usability.html` — PUBLIC pages (the repo's docs/
