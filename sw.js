@@ -14,7 +14,7 @@
  */
 
 // Bump on any shell-file change that must invalidate old caches.
-const VERSION = "shell-v7";
+const VERSION = "shell-v8";
 const AUDIO_PREFIX = "audio-g";
 
 const SHELL = [
@@ -61,6 +61,18 @@ const SHELL = [
   "cuentos/js/data/pobre-viejecita.js",
   "cuentos/js/data/tortuga-gigante.js",
   "cuentos/js/data/muneca-negra.js",
+  // 🔢 Calcula shell (M32) — list every file explicitly (no build step)
+  "calcula/",
+  "calcula/index.html",
+  "calcula/css/calcula.css",
+  "calcula/js/app.js",
+  "calcula/js/reloj.js",
+  "calcula/js/keypad.js",
+  "calcula/js/numeros.js",
+  "calcula/js/facts.js",
+  "calcula/js/strategies.js",
+  "calcula/js/storage.js",
+  "calcula/js/standards-info.js",
 ];
 
 self.addEventListener("install", (event) => {
@@ -109,6 +121,7 @@ async function navigate(req) {
     const path = new URL(req.url).pathname;
     const shell = path.includes("/conjuga/") ? "conjuga/index.html"
       : path.includes("/cuentos/") ? "cuentos/index.html"
+      : path.includes("/calcula/") ? "calcula/index.html"
       : "index.html";
     return (await cache.match(req, { ignoreSearch: true }))
       || (await cache.match(shell))

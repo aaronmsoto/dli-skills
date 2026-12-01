@@ -25,6 +25,7 @@ if (slot) {
     extraLinks: [
       { href: `${root}/conjuga/`, label: "Conjuga / Verbos" },
       { href: `${root}/cuentos/`, label: "Cuentos / Cuentos" },
+      { href: `${root}/calcula/`, label: "Calcula / Matemáticas" },
     ],
   }));
 }

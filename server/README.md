@@ -1,6 +1,10 @@
 # server/ — Cloudflare setup runbook (owner actions)
 
-> **REDEPLOY NEEDED (M31, 2026-10-30):** `server/worker.js` now
+> **REDEPLOY NEEDED (M31 2026-10-30, M32 2026-12-01):** the Worker also
+> allowlists the 🔢 Calcula pages (`calcula-*`) and adds a Calcula column
+> to the per-app rollup. One `npx wrangler deploy` covers both.
+>
+> M31 note: `server/worker.js` now
 > allowlists the site homepage (`site`) and Cuentos (`cuentos-*`) page
 > names and adds a per-app rollup to the dashboard. Until the owner runs
 > `npx wrangler deploy` from this directory, those beacons are silently
