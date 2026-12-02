@@ -17,7 +17,7 @@ import * as store from "./storage.js";
 import { STANDARDS_INFO } from "./standards-info.js";
 import { createReader, passagePanel, markedSentence, stopReading, closeBubble, reducedMotion } from "./reader.js";
 import { el, createMenuButton } from "../../js/menu.js";
-import { speak, ttsAvailable, hasClip, initClips } from "../../js/audio.js";
+import { speak, ttsAvailable, hasClip, initClips, voicesSettled, onVoicesChange } from "../../js/audio.js";
 import { createLola } from "../../js/mascot.js";
 import { pageView } from "../../js/beacon.js";
 
@@ -1198,4 +1198,6 @@ function renderFooter() {
 }
 
 // boot: learn whether clips exist, then paint (offline → instant fallback)
-initClips("../audio/").finally(render);
+// Same voice race as Calcula: wait for the voice list, re-render on change.
+Promise.all([initClips("../audio/"), voicesSettled()]).finally(render);
+onVoicesChange(() => { if (!["juego", "lee"].includes(parseRoute().screen)) render(); });

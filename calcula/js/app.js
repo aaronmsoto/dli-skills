@@ -28,7 +28,7 @@ import { STANDARDS_INFO } from "./standards-info.js";
 import { createKeypad } from "./keypad.js";
 import { renderRelojSetup, renderRelojRun } from "./reloj.js";
 import { el, createMenuButton } from "../../js/menu.js";
-import { speak, ttsAvailable, hasClip, initClips } from "../../js/audio.js";
+import { speak, ttsAvailable, hasClip, initClips, voicesSettled, onVoicesChange } from "../../js/audio.js";
 import { createLola } from "../../js/mascot.js";
 import { pageView } from "../../js/beacon.js";
 
@@ -1459,4 +1459,8 @@ const ctx = {
 };
 
 // boot: learn whether clips exist, then paint (offline → instant fallback)
-initClips("../audio/").finally(render);
+// Wait for clips AND the browser's voice list before the first paint
+// (Chrome reports voices asynchronously), then re-render if a voice turns
+// up later — otherwise every 🔊 / chant / 🎧 stays hidden (2026-12-02).
+Promise.all([initClips("../audio/"), voicesSettled()]).finally(render);
+onVoicesChange(() => { if (!LIVE_SCREENS.includes(parseRoute().screen)) render(); });

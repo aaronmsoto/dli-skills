@@ -25,9 +25,17 @@ function pickVoice() {
   return es.sort((a, b) => rank(b) - rank(a))[0];
 }
 
+// Apps that gate UI on a voice (Cuentos, Calcula — no clips yet) subscribe
+// here so they can re-render when a voice turns up after first paint.
+const voiceListeners = new Set();
+
 function refreshVoice() {
+  const had = cachedVoice !== null;
   cachedVoice = pickVoice();
   voicesReady = true;
+  if (had !== (cachedVoice !== null)) {
+    for (const cb of voiceListeners) { try { cb(); } catch { /* never break audio */ } }
+  }
 }
 
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -38,8 +46,34 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 
 export function ttsAvailable() {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
-  if (!voicesReady) refreshVoice();
+  // Re-poll until a voice is found: Chrome returns [] on first call and
+  // some browsers never fire voiceschanged (2026-12-02 audio fix).
+  if (!voicesReady || cachedVoice === null) refreshVoice();
   return cachedVoice !== null;
+}
+
+/** Subscribe to the local-voice backend appearing/disappearing. */
+export function onVoicesChange(cb) {
+  voiceListeners.add(cb);
+  return () => voiceListeners.delete(cb);
+}
+
+/** Resolves once the browser has reported its voices (or after timeoutMs) —
+ *  await at boot so the first render already knows whether TTS exists. */
+export function voicesSettled(timeoutMs = 1200) {
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+  if (!synth) return Promise.resolve();
+  if ((synth.getVoices?.() ?? []).length) { refreshVoice(); return Promise.resolve(); }
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      synth.removeEventListener?.("voiceschanged", done);
+      refreshVoice();
+      resolve();
+    };
+    const timer = setTimeout(done, timeoutMs);
+    synth.addEventListener?.("voiceschanged", done);
+  });
 }
 
 // ---------------- clip backend (M12) ----------------
@@ -78,13 +112,20 @@ export function audioAvailable() {
 }
 
 let pendingResolve = null;
+// Chrome bug: an utterance with no live JS reference can be garbage-
+// collected mid-speech and never fire "end" — hold the current one.
+let currentUtterance = null;
 
 /** Speak Spanish text: clip first, Web Speech fallback. Returns a Promise
  *  that resolves when playback finishes (or immediately if no audio). */
 export function speak(text, rate = 0.85) {
   if (pendingResolve) { pendingResolve(); pendingResolve = null; }
   currentClip?.pause();
-  window.speechSynthesis?.cancel?.();
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+  // Cancel only when something is queued or playing (or to stop): an
+  // unconditional cancel() right before speak() can make Chrome drop the
+  // next utterance. speak("") still stops everything.
+  if (synth && (!text || synth.speaking || synth.pending)) synth.cancel?.();
 
   if (!text) return Promise.resolve();
   // dual-generated speeds (owner, 2026-07-08): 🐢 plays a REAL slower
@@ -106,12 +147,22 @@ export function speak(text, rate = 0.85) {
   u.voice = cachedVoice;
   u.lang = cachedVoice.lang;
   u.rate = rate;
+  currentUtterance = u;
   return new Promise(resolve => {
     pendingResolve = resolve;
-    const done = () => { if (pendingResolve === resolve) pendingResolve = null; resolve(); };
+    // Watchdog: if "end" never arrives (Chrome/Safari quirks), resolve
+    // anyway so sequences like the Calcula chant never stall.
+    const watchdog = setTimeout(() => done(), Math.max(4000, (text.length * 160) / Math.max(rate, 0.3)));
+    const done = () => {
+      clearTimeout(watchdog);
+      if (currentUtterance === u) currentUtterance = null;
+      if (pendingResolve === resolve) pendingResolve = null;
+      resolve();
+    };
     u.addEventListener("end", done, { once: true });
     u.addEventListener("error", done, { once: true });
-    window.speechSynthesis.speak(u);
+    synth.resume?.(); // Chrome can be left in a paused state
+    synth.speak(u);
   });
 }
 
