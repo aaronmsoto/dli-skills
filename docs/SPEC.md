@@ -374,6 +374,22 @@ Analytics: the homepage sends page `site`, Cuentos sends `cuentos-*` pages;
 Conjuga's names are unchanged; the Worker allowlist/dashboard update needs
 an owner redeploy (server/README.md).
 
+### 4.8 🔢 Calcula — multiplication facts in Spanish (M32, 2026-12-01)
+
+Binding spec: [docs/CALCULA.md](CALCULA.md). Third app at `/calcula/`,
+sharing the site chrome, Lola, audio, tokens and settings like Cuentos;
+progress in `calcula.v1`. Learners pick a table (0–12); activities:
+📖 Estudia (13-row table with Spanish phrases, dot arrays, strategy card,
+chant), 🃏 Tarjetas (Leitner, Dilo en voz alta, 3-way self-rating),
+✅ Elige / ✏️ Escribe / 🔤 En palabras (⭐, 9 per table), 🎧 Escucha
+(badges), 🔁 Repasa (due facts), ⏱️ Contrarreloj (multi-table, 1–5 min or
+Modo calma, accuracy-first meet-or-beat results, Corrige tus errores —
+never stars), 🗺️ Mapa (13×13 fluency chart), Informe. A pure Spanish
+number-words engine (`numeros.js`, hand-verified 0–144) and a
+division-ready operation registry (`facts.js`). Homepage card, ☰ rows in
+every app, about.html section, beacon pages `calcula-*` (Worker redeploy
+needed, as for M31 F).
+
 ## 5. Technical design
 
 ### 5.1 Conjugation engine (js/conjugator.js)

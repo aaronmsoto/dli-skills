@@ -1,7 +1,7 @@
 /**
  * 🏠 Site homepage module (M31 B/C — docs/SPEC.md §4.7). The root of
- * dliskills.com is an app chooser: Lola greets, two cards link 🦉 Conjuga
- * (conjuga/) and 📚 Cuentos (cuentos/). This module only mounts Lola and
+ * dliskills.com is an app chooser: Lola greets, three cards link 🦉 Conjuga
+ * (conjuga/), 📚 Cuentos (cuentos/) and 🔢 Calcula (calcula/, M32). This module only mounts Lola and
  * fills each card's progress line from the apps' OWN localStorage keys
  * (read-only — conjuga.v1 / cuentos.v1 are never written here). 🎧 badge
  * keys (Conjuga `.listen`, Cuentos `.escucha`) are a parallel track and
@@ -60,6 +60,7 @@ if (typeof document !== "undefined") {
   const apps = [
     ["conjuga", "conjuga.v1", ".listen"],
     ["cuentos", "cuentos.v1", ".escucha"],
+    ["calcula", "calcula.v1", ".escucha"], // M32: keys "mul.<t>.<act>"; 🎧 = .escucha
   ];
   for (const [app, key, badge] of apps) {
     try {

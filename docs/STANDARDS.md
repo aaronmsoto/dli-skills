@@ -209,3 +209,123 @@ hearing (the M19 accessibility guarantee carries over).
 Copy lives in `cuentos/js/standards-info.js` (unit-tested shape); keys:
 lee · preguntas · verdad · ordena · palabras · mapa · escucha · report ·
 creditos. Home (Biblioteca) and the story screen carry no ℹ️ (rule 5).
+
+## 6. 🔢 Calcula — multiplication facts in Spanish (M32, proposed 2026-12-01)
+
+Calcula is the third DLIskills.com app: multiplication-fact fluency for
+0×0–12×12, learned and practiced **in Spanish**, for grades 3–4 DLI
+classes where math is often taught in the partner language. Design spec:
+docs/CALCULA.md. Status: **proposed** — the framework addition in 6.1 is
+pending owner confirmation.
+
+### 6.1 Frameworks
+
+NBPTS ECYA-WL and NCSSFL-ACTFL apply unchanged (the Spanish layer is
+language content). **[OWNER?]** As with Cuentos' RL.3 exception, Calcula
+proposes citing the grade-3 Common Core **Mathematics** standards, for
+Calcula only (English source: https://www.thecorestandards.org/Math/Content/3/OA/;
+quoted verbatim, retrieved 2026-12-01):
+- **3.OA.A.1** — "Interpret products of whole numbers, e.g., interpret 5 × 7
+  as the total number of objects in 5 groups of 7 objects each. For example,
+  describe a context in which a total number of objects can be expressed as
+  5 × 7."
+- **3.OA.B.5** — "Apply properties of operations as strategies to multiply
+  and divide." (Examples: commutative, associative, distributive; footnote:
+  "Students need not use formal terms for these properties.")
+- **3.OA.C.7** — "Fluently multiply and divide within 100, using strategies
+  such as the relationship between multiplication and division (e.g.,
+  knowing that 8 × 5 = 40, one knows 40 ÷ 5 = 8) or properties of
+  operations. By the end of Grade 3, know from memory all products of two
+  one-digit numbers."
+- Also relevant: **3.OA.D.9** (patterns in the multiplication table).
+
+Spanish edition: SDCOE's *Estándares Estatales Comunes de Matemáticas,
+Tercer grado* (English/Spanish, 2012), linked from
+https://www.sdcoe.net/common-core-espanol/ccss-en-espanol — e.g. 3.OA.C.7
+"Multiplican y dividen hasta el número 100 con facilidad… Al final del
+Tercer grado, saben de memoria todos los productos de dos números de un
+sólo dígito." Tables 10–12 go beyond 3.OA.C.7 (common US practice); facts
+×10 also touch 3.NBT.A.3. The Conjuga footer order is unchanged; if
+approved, the Calcula footer lists CCSS Matemáticas third.
+
+### 6.2 NCSSFL-ACTFL — where the Spanish tasks sit
+
+The **2026** Can-Do revision (ACTFL, *Can-Do Novice*, ©2026) organizes
+Interpretive by text type (informational · fictional · conversations)
+rather than Listening/Reading; we keep this doc's mode names and cite the
+2026 indicators.
+
+| Calcula task | Can-Do band | Why |
+|---|---|---|
+| Hear/read a number word 0–20 (*doce*, *dieciséis*) | Interpretive, **Novice Low** — "identify memorized or familiar words" | the 2026 NL spoken example is literally "I can understand a cell phone number" |
+| Read/hear number words 21–144 (*cincuenta y seis*, *ciento cuarenta y cuatro*) | Interpretive, **Novice Mid** — "memorized or familiar words and phrases" | multi-word compounds; the veinti-/ciento spellings are a known hurdle |
+| Hear the whole fact (*¿Cuánto es siete por ocho?* → *…es igual a cincuenta y seis*) | Interpretive, **Novice Mid → High** — familiar questions and statements in simple sentences | one practiced sentence frame, recycled 169 times |
+| Model for oral rehearsal | (Interpersonal NM example: "respond to a math question reciting a simple mathematical operation (e.g., 2 times 3 is 6)") | **not claimed** — Calcula has no two-way exchange; it supplies the model sentence a teacher can elicit |
+
+**Honest framing:** Calcula's ⭐ measure *math facts*, accessed through
+Spanish; they are not a Spanish proficiency score. Number-word recognition
+is Novice Low–Mid content; the app does not claim Presentational writing
+of number words (typing *cincuenta y seis* is deferred — 6.4, CALCULA.md §3.2).
+
+### 6.3 Feature → standard mapping
+
+| Calcula feature | CCSS Math (grade 3) **[OWNER?]** | NCSSFL-ACTFL | NBPTS ECYA-WL |
+|---|---|---|---|
+| 📖 Estudia — dot arrays, strategy card, commutative hints, Spanish skip-count chant | **3.OA.A.1** (arrays), **3.OA.B.5** (properties as strategies), 3.OA.D.9 (patterns) | Interpretive Listening/Reading NL–NM (chant with read-along) | Std IV (comprehensible input before practice), Std II (math register) |
+| 🃏 Tarjetas — Leitner flash cards, self-rated, due first | 3.OA.C.7 ("know from memory") | Interpretive Reading NM (back of card: *doce* + phrase) | Std VII (self-assessment), Std IV (exposure over time) |
+| ✅ Elige — 4 numeric options, plausible distractors | 3.OA.C.7 | — (numerals) + Spanish answer echo: Interpretive NM | Std VII (informative feedback) |
+| ✏️ Escribe — keypad production | **3.OA.C.7** | — (numerals) + echo | Std IV (recognition before production) |
+| 🔤 En palabras — pick the written Spanish answer | 3.OA.C.7 | **Interpretive Reading NL–NM** (number words to 144) | Std II, Std IV |
+| 🎧 Escucha — hear *¿Cuánto es…?*, answer | 3.OA.C.7 | **Interpretive Listening NM–NH** | Std V (badges never gate ⭐ — progress never requires hearing) |
+| ⏱️ Contrarreloj — opt-in, private, personal-best only | 3.OA.C.7 (efficiency) | — | Std V (low-anxiety, learner choice), Std VII |
+| 🔁 Repasa — Leitner due facts, mixed tables | 3.OA.C.7 | Interpretive NM (echo) | Std IV (spaced exposure) |
+| 🗺️ Mapa — 13×13 chart fills in by mastery | **3.OA.D.9**, 3.OA.B.5 (commutative pairs) | — | Std VII (progress reflection) |
+| 🖨️ Informe — printable ⭐, bests, mastery counts | — | — | Std VII, Std IV; no data collection |
+
+### 6.4 Practices the design encodes
+
+- **Fluency = accuracy + efficiency + flexibility.** NCTM's *Procedural
+  Fluency in Mathematics* position (2014; rev. 2023): "the ability to apply
+  procedures accurately, efficiently, and flexibly"; practice "should be
+  brief, engaging, purposeful, and distributed." → ⭐ reward accuracy
+  untimed; speed is tracked privately (`ms` median, ⏱️ bests); Estudia
+  teaches flexible routes. (The 2023 revision also says timed tests "should
+  be avoided"; we read that as against *graded* tests — see below.)
+- **Phases of fact mastery** — counting → reasoning strategies → mastery
+  (Baroody, 2006, *Teaching Children Mathematics* 13(1), 22–31). → Every
+  table opens with arrays/skip counting (phase 1) and a strategy card
+  (phase 2) before retrieval rounds (phase 3).
+- **Strategy instruction + brief timed practice beats drill alone** —
+  Woodward (2006), *Learning Disability Quarterly* 29(4), 269–289 (grade 4,
+  multiplication). → strategy cards per table, and the ☰ Pistas hint button
+  surfaces the table's strategy during rounds.
+- **Retrieval practice and spacing** — testing beats restudy at delays of
+  2 days–1 week (Roediger & Karpicke, 2006, *Psychological Science* 17(3));
+  distributed beats massed practice (Cepeda et al., 2006, *Psychological
+  Bulletin* 132(3), 354–380). → per-fact Leitner boxes, 🔁 Repasa, misses
+  re-queued once after correction.
+- **Timed tests and anxiety — the evidence is contested.** Boaler,
+  Williams & Confer's *Fluency Without Fear* (youcubed, 2015) argues
+  timed tests trigger math anxiety; anxiety does depress achievement
+  as early as grades 1–2, especially for high-working-memory children
+  (Ramirez et al., 2013, *J. Cognition & Development* 14, 187–202).
+  Against that, the WWC
+  practice guide *Assisting Students Struggling with Mathematics* (Fuchs et
+  al., 2021, Rec. 6, **strong** evidence, 27 studies) recommends brief
+  (1–5 min) timed activities on already-taught facts, with strategy
+  reminders, immediate correction, and private "meet or beat" goals; and
+  Maki et al. (2024, *J. School Psychology* 106) found overt vs. covert
+  timing did not differ in reported anxiety — task difficulty did.
+  → ⏱️ is opt-in, private, self-referenced, post-instruction, 1–5 min,
+  with *Modo calma* and a hideable clock, and never feeds ⭐.
+- **Bilingual math** — focus on reasoning, not correctness of language, and
+  treat students' languages as resources (Moschkovich, 2012, *Mathematics,
+  the Common Core, and Language*, Understanding Language/Stanford). → Spanish
+  is the medium (echo, chant, 🔤), but a miss on 🔤 is a math miss with the
+  word shown, never a "language error"; English support lines stay short.
+
+### 6.5 Per-screen ℹ️ panels (Calcula)
+
+Copy lives in `calcula/js/standards-info.js` (unit-tested shape); keys:
+estudia · tarjetas · elige · escribe · palabras · escucha · reloj · repasa
+· mapa · report. Home and the Tabla screen carry no ℹ️ (rule 5).

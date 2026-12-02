@@ -246,6 +246,7 @@ function menuButton() {
       { href: "#/creditos", label: "Créditos / Story credits" },
       { href: "../", label: "DLIskills · Inicio / Site home" },
       { href: "../conjuga/", label: "Conjuga / Verbos" },
+      { href: "../calcula/", label: "Calcula / Matemáticas" },
     ],
     switches: ["hints", "sound"],
     switchNotes: { hints: "Muestra 📖 Ver el cuento en 🧩 Ordena y 🗺️ Mapa. / Shows the story during Order & Map." },

@@ -37,12 +37,15 @@ Can-Do Statements (docs/STANDARDS.md; national-only per owner
 
 ## Milestones
 
-**Queue (2026-10-30): ACTIVE — M31 📚 Cuentos, phase A (the app at
-/cuentos/) is being built in an owner-attended session (not a loop
-milestone until the owner says so). Phases B (site homepage) and C
-(Conjuga → /conjuga/ with redirects) were owner-approved and built the
-same day (PR from the -site branch); phase F (Worker redeploy) is an
-owner action. Previous queue (2026-07-19, post-M30): NO ACTIVE loop
+**Queue (2026-12-01): ACTIVE — M32 🔢 Calcula (multiplication facts
+0–12 with Spanish; spec docs/CALCULA.md) is being designed and built in
+an owner-attended session (not a loop milestone until the owner says
+so). M31 📚 Cuentos SHIPPED 2026-10-30 (PRs #131/#132, release #133):
+Cuentos at /cuentos/, the site homepage at /, Conjuga at /conjuga/ with
+legacy-link + QR redirects. Still open from M31 (owner): F — redeploy
+the beacon Worker (`npx wrangler deploy` from server/; until then
+homepage/Cuentos views are dropped), A.1 SME read of the 15 texts, D
+story audio, E more stories. Previous queue (2026-07-19, post-M30): NO ACTIVE loop
 milestone — next work awaits owner direction. History: M25, M26, M28, M29, M30 all shipped
 2026-07-19; the beacon is LIVE at api.dliskills.com (dashboard at the
 root URL); the M26 star-grid question is DECIDED (stretch stays
@@ -69,6 +72,30 @@ The queue line here — not milestone numbering or file position — sets loop
 priority. (Historical per-milestone narratives live in each entry and in
 journal/.)
 
+- [ ] **M32 — 🔢 Calcula: multiplication facts 0–12 in Spanish (owner-directed
+  2026-12-01; spec docs/CALCULA.md)**
+  Third DLIskills.com app at `/calcula/`. Owner asks: × facts 0–12 with a
+  Spanish component; learning + practice methods incl. flash cards;
+  focus on one table (3×0 … 3×12); answers repeated in Spanish; quizzes
+  choosing the written Spanish answer; learner-selectable timed test
+  (one or more tables + a time limit); fits a future ÷ / other ops.
+  - [ ] **A — the app** (session build): Inicio with table picker,
+        📖 Estudia (arrays, strategies, Spanish chant), 🃏 Tarjetas
+        (Leitner), ✅ Elige / ✏️ Escribe / 🔤 En palabras (⭐), 🎧 Escucha
+        (badges), ⏱️ Contrarreloj (multi-table, time limits, Modo calma,
+        personal bests), 🔁 Repasa, 🗺️ Mapa 13×13, Informe; numeros.js
+        Spanish number-words engine (hand-verified 0–144); site
+        integration (homepage card, ☰ rows, about, beacon names); tests.
+  - [x] **B — UX evaluation + fixes** (Nielsen + cognitive walkthrough;
+        2026-12-01, docs/audits/2026-12-01-calcula-*.md, all items applied).
+  - [ ] **[OWNER] decisions to confirm:** name/URL "Calcula" `/calcula/`;
+        117 ⭐ (3 star activities × 3 × 13 tables); ⏱️ personal bests as
+        their own track (never stars); CCSS Math 3.OA cites for Calcula.
+  - [ ] **C [owner]** — Worker redeploy (calcula-* page names) and
+        ElevenLabs clips for the 169 fact phrases.
+  - [ ] **D — ÷ División** as fact families (+ missing-factor items).
+  - [ ] **E — Spanish word problems** (SME-written) and a Lola reward flight.
+
 - [ ] **M31 — 📚 Cuentos: Spanish reading-comprehension app (owner-directed
   2026-10-30; spec docs/CUENTOS.md)**
   DLIskills.com grows from one app into a family: **Cuentos** (reading
@@ -82,7 +109,7 @@ journal/.)
   tap-word English glossary; **45 ⭐ per story** (5 activities × 3 levels)
   plus a 🎧 badge track; **150 KB gzip budget** for `cuentos/`; standards
   framing adds **Common Core en Español RL.3** for Cuentos only.
-  - [ ] **A — the app** (session build): shelf, story screen, 📖 Lee reader
+  - [x] **A — the app** (shipped 2026-10-30, PR #131 → release #133): shelf, story screen, 📖 Lee reader
         (glossary, read-along, prediction stops), ❓ ✅ 🧩 🔤 🗺️ star
         activities, 🎧 Escucha badges, informe, créditos; shared ☰/Lola/
         audio/tokens; `cuentos.v1` storage; data validator + unit + e2e +

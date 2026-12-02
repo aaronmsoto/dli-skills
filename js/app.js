@@ -162,6 +162,7 @@ function menuButton() {
     extraLinks: [
       { href: "../", label: "DLIskills · Inicio / Site home" },
       { href: "../cuentos/", label: "Cuentos / Stories" },
+      { href: "../calcula/", label: "Calcula / Matemáticas" },
     ],
   });
 }

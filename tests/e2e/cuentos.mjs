@@ -610,7 +610,7 @@ await page.click(".menu-btn");
 await page.waitForSelector(".menu-panel:not([hidden])");
 {
   const rows = await page.locator(".menu-panel > .menu-link").allInnerTexts();
-  const want = ["Inicio", "Informe", "Créditos", "DLIskills", "Conjuga", "Acerca de", "Documentación", "Ajustes"];
+  const want = ["Inicio", "Informe", "Créditos", "DLIskills", "Conjuga", "Calcula", "Acerca de", "Documentación", "Ajustes"];
   const got = want.map((w) => rows.findIndex((r) => r.startsWith(w)));
   if (got.includes(-1) || got.some((v, i) => i && v < got[i - 1])) fail(`menu: rows/order wrong: ${JSON.stringify(rows)}`);
   if (rows.some((r) => /Descargas|Instalar/.test(r))) fail("menu: no Descargas/Install rows in Cuentos v1");
