@@ -82,7 +82,15 @@ async function screenChecks(name, p = page) {
 }
 const store = (p = page) => p.evaluate(() => JSON.parse(localStorage.getItem("calcula.v1") || "{}"));
 // storage is read at module load → reload after any direct storage write
-const seed = async (data, p = page) => { await p.evaluate((d) => localStorage.setItem("calcula.v1", JSON.stringify(d)), data); await p.reload(); };
+// Seed from the neutral home route: reloading an activity route would re-run
+// that screen on boot (e.g. Tarjetas records a visit) and overwrite the seed.
+const seed = async (data, p = page) => {
+  await p.evaluate(() => { location.hash = "#/"; });
+  await p.waitForFunction(() => location.hash === "#/");
+  await p.evaluate((d) => localStorage.setItem("calcula.v1", JSON.stringify(d)), data);
+  await p.reload();
+  await p.waitForSelector(".site-footer");
+};
 const echoText = (loc) => loc.evaluate((e) => e.textContent.replace(/\s+/g, " ").trim());
 const currentFact = async (p = page, sel = ".ca-prompt") => parseFactId(await p.locator(sel).first().getAttribute("data-fact"));
 

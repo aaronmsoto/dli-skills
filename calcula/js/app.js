@@ -362,7 +362,12 @@ document.addEventListener("keydown", (e) => {
 });
 const setKeyHandler = (fn) => { keyHandler = fn; };
 
+// Set by the first render: the boot render (after clips + voices settle)
+// must not repaint a screen a hashchange already drew — that would restart a
+// round or re-record a visit (2026-12-02).
+let painted = false;
 function render() {
+  painted = true;
   const route = parseRoute();
   for (const fn of cleanup.splice(0)) { try { fn(); } catch { /* best effort */ } }
   keyHandler = null;
@@ -1462,5 +1467,5 @@ const ctx = {
 // Wait for clips AND the browser's voice list before the first paint
 // (Chrome reports voices asynchronously), then re-render if a voice turns
 // up later — otherwise every 🔊 / chant / 🎧 stays hidden (2026-12-02).
-Promise.all([initClips("../audio/"), voicesSettled()]).finally(render);
+Promise.all([initClips("../audio/"), voicesSettled()]).finally(() => { if (!painted) render(); });
 onVoicesChange(() => { if (!LIVE_SCREENS.includes(parseRoute().screen)) render(); });
