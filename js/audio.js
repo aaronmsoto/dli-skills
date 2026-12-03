@@ -12,17 +12,25 @@
 let cachedVoice = null;
 let voicesReady = false;
 
-function pickVoice() {
-  const voices = window.speechSynthesis?.getVoices?.() ?? [];
-  if (!voices.length) return null;
-  const es = voices.filter((v) => v.lang?.toLowerCase().startsWith("es"));
+// Latin American Spanish first (owner, 2026-12-03 — US DLI classrooms use
+// Latin American pronunciation; a Spain voice says "doce" with a "th").
+// Tier 3: Mexico / US / Latin America (es-419); tier 2: any other Latin
+// American country; tier 0: Spain or a bare "es". Being installed on the
+// device (localService) only breaks ties WITHIN a tier.
+const LATAM_PRIMARY = /^es[-_](mx|us|419)\b/i;
+const LATAM_OTHER = /^es[-_](ar|bo|cl|co|cr|cu|do|ec|gt|hn|ni|pa|pe|pr|py|sv|uy|ve)\b/i;
+
+/** Pure (unit-tested): pick the best Spanish voice from a voice list. */
+export function chooseSpanishVoice(voices) {
+  const es = (voices ?? []).filter((v) => v?.lang?.toLowerCase().startsWith("es"));
   if (!es.length) return null;
-  // Prefer local voices, and Latin-American Spanish where present (typical
-  // for US DLI programs), then any Spanish.
-  const rank = (v) =>
-    (v.localService ? 2 : 0) +
-    (/es[-_](mx|us|419)/i.test(v.lang) ? 1 : 0);
-  return es.sort((a, b) => rank(b) - rank(a))[0];
+  const tier = (v) => (LATAM_PRIMARY.test(v.lang) ? 3 : LATAM_OTHER.test(v.lang) ? 2 : 0);
+  const rank = (v) => tier(v) * 2 + (v.localService ? 1 : 0);
+  return [...es].sort((a, b) => rank(b) - rank(a))[0];
+}
+
+function pickVoice() {
+  return chooseSpanishVoice(window.speechSynthesis?.getVoices?.() ?? []);
 }
 
 // Apps that gate UI on a voice (Cuentos, Calcula — no clips yet) subscribe
