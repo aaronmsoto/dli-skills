@@ -12,22 +12,38 @@
 let cachedVoice = null;
 let voicesReady = false;
 
-function pickVoice() {
-  const voices = window.speechSynthesis?.getVoices?.() ?? [];
-  if (!voices.length) return null;
-  const es = voices.filter((v) => v.lang?.toLowerCase().startsWith("es"));
+// Latin American Spanish first (owner, 2026-12-03 — US DLI classrooms use
+// Latin American pronunciation; a Spain voice says "doce" with a "th").
+// Tier 3: Mexico / US / Latin America (es-419); tier 2: any other Latin
+// American country; tier 0: Spain or a bare "es". Being installed on the
+// device (localService) only breaks ties WITHIN a tier.
+const LATAM_PRIMARY = /^es[-_](mx|us|419)\b/i;
+const LATAM_OTHER = /^es[-_](ar|bo|cl|co|cr|cu|do|ec|gt|hn|ni|pa|pe|pr|py|sv|uy|ve)\b/i;
+
+/** Pure (unit-tested): pick the best Spanish voice from a voice list. */
+export function chooseSpanishVoice(voices) {
+  const es = (voices ?? []).filter((v) => v?.lang?.toLowerCase().startsWith("es"));
   if (!es.length) return null;
-  // Prefer local voices, and Latin-American Spanish where present (typical
-  // for US DLI programs), then any Spanish.
-  const rank = (v) =>
-    (v.localService ? 2 : 0) +
-    (/es[-_](mx|us|419)/i.test(v.lang) ? 1 : 0);
-  return es.sort((a, b) => rank(b) - rank(a))[0];
+  const tier = (v) => (LATAM_PRIMARY.test(v.lang) ? 3 : LATAM_OTHER.test(v.lang) ? 2 : 0);
+  const rank = (v) => tier(v) * 2 + (v.localService ? 1 : 0);
+  return [...es].sort((a, b) => rank(b) - rank(a))[0];
 }
 
+function pickVoice() {
+  return chooseSpanishVoice(window.speechSynthesis?.getVoices?.() ?? []);
+}
+
+// Apps that gate UI on a voice (Cuentos, Calcula — no clips yet) subscribe
+// here so they can re-render when a voice turns up after first paint.
+const voiceListeners = new Set();
+
 function refreshVoice() {
+  const had = cachedVoice !== null;
   cachedVoice = pickVoice();
   voicesReady = true;
+  if (had !== (cachedVoice !== null)) {
+    for (const cb of voiceListeners) { try { cb(); } catch { /* never break audio */ } }
+  }
 }
 
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -38,8 +54,34 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 
 export function ttsAvailable() {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
-  if (!voicesReady) refreshVoice();
+  // Re-poll until a voice is found: Chrome returns [] on first call and
+  // some browsers never fire voiceschanged (2026-12-02 audio fix).
+  if (!voicesReady || cachedVoice === null) refreshVoice();
   return cachedVoice !== null;
+}
+
+/** Subscribe to the local-voice backend appearing/disappearing. */
+export function onVoicesChange(cb) {
+  voiceListeners.add(cb);
+  return () => voiceListeners.delete(cb);
+}
+
+/** Resolves once the browser has reported its voices (or after timeoutMs) —
+ *  await at boot so the first render already knows whether TTS exists. */
+export function voicesSettled(timeoutMs = 1200) {
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+  if (!synth) return Promise.resolve();
+  if ((synth.getVoices?.() ?? []).length) { refreshVoice(); return Promise.resolve(); }
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      synth.removeEventListener?.("voiceschanged", done);
+      refreshVoice();
+      resolve();
+    };
+    const timer = setTimeout(done, timeoutMs);
+    synth.addEventListener?.("voiceschanged", done);
+  });
 }
 
 // ---------------- clip backend (M12) ----------------
@@ -78,13 +120,20 @@ export function audioAvailable() {
 }
 
 let pendingResolve = null;
+// Chrome bug: an utterance with no live JS reference can be garbage-
+// collected mid-speech and never fire "end" — hold the current one.
+let currentUtterance = null;
 
 /** Speak Spanish text: clip first, Web Speech fallback. Returns a Promise
  *  that resolves when playback finishes (or immediately if no audio). */
 export function speak(text, rate = 0.85) {
   if (pendingResolve) { pendingResolve(); pendingResolve = null; }
   currentClip?.pause();
-  window.speechSynthesis?.cancel?.();
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+  // Cancel only when something is queued or playing (or to stop): an
+  // unconditional cancel() right before speak() can make Chrome drop the
+  // next utterance. speak("") still stops everything.
+  if (synth && (!text || synth.speaking || synth.pending)) synth.cancel?.();
 
   if (!text) return Promise.resolve();
   // dual-generated speeds (owner, 2026-07-08): 🐢 plays a REAL slower
@@ -106,12 +155,22 @@ export function speak(text, rate = 0.85) {
   u.voice = cachedVoice;
   u.lang = cachedVoice.lang;
   u.rate = rate;
+  currentUtterance = u;
   return new Promise(resolve => {
     pendingResolve = resolve;
-    const done = () => { if (pendingResolve === resolve) pendingResolve = null; resolve(); };
+    // Watchdog: if "end" never arrives (Chrome/Safari quirks), resolve
+    // anyway so sequences like the Calcula chant never stall.
+    const watchdog = setTimeout(() => done(), Math.max(4000, (text.length * 160) / Math.max(rate, 0.3)));
+    const done = () => {
+      clearTimeout(watchdog);
+      if (currentUtterance === u) currentUtterance = null;
+      if (pendingResolve === resolve) pendingResolve = null;
+      resolve();
+    };
     u.addEventListener("end", done, { once: true });
     u.addEventListener("error", done, { once: true });
-    window.speechSynthesis.speak(u);
+    synth.resume?.(); // Chrome can be left in a paused state
+    synth.speak(u);
   });
 }
 
