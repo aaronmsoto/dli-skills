@@ -149,7 +149,10 @@ journal/.)
         (tests/audio-texts.test.mjs). **🦁 leon-raton rendered** (176
         clips, all 3 levels: paragraphs 🔊+🐢, sentences/read-along,
         glossary words, key words, vocab, 🎧 Escucha 🔊+🐢; ≈ 9.9k credits).
-        Remaining 4 stories ≈ 40.7k credits (≈ 9.3k–10.7k each).
+        **🐢 liebre-tortuga + 👵 pobre-viejecita rendered** the same day
+        (370 clips, ≈ 20.0k credits). Remaining: tortuga-gigante ≈ 10.1k,
+        muneca-negra ≈ 10.5k (≈ 20.6k; exceeds the plan's balance until
+        the next monthly reset).
   - [ ] **E — more stories**: Pombo (Rin Rin Renacuajo), Martí (Nené
         traviesa), Quiroga (Las medias de los flamencos), Calleja, and CC BY
         titles (StoryWeaver, Global Storybooks) — each through the validator

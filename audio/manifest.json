@@ -20576,5 +20576,989 @@
  },
  "Y desde entonces, el león y el ratón fueron inseparables.": {
   "n": "clips/y-desde-entonces-el-leon-y-el-raton-fueron-inseparables-13s2ktm-n.mp3"
+ },
+ "la liebre": {
+  "n": "clips/la-liebre-ixisuw-n.mp3"
+ },
+ "la carrera": {
+  "n": "clips/la-carrera-p009u3-n.mp3"
+ },
+ "la tortuga": {
+  "n": "clips/la-tortuga-1w238sn-n.mp3"
+ },
+ "la meta": {
+  "n": "clips/la-meta-1wzbz68-n.mp3"
+ },
+ "dormir": {
+  "n": "clips/dormir-1d3mh7z-n.mp3"
+ },
+ "sin parar": {
+  "n": "clips/sin-parar-cr8rbe-n.mp3"
+ },
+ "Una liebre corre muy rápido.": {
+  "n": "clips/una-liebre-corre-muy-rapido-bdv4yy-n.mp3",
+  "s": "clips/una-liebre-corre-muy-rapido-bdv4yy-s.mp3"
+ },
+ "Una liebre corre muy rápido. Una tortuga camina muy despacio. La liebre se ríe de la tortuga. —¡Eres muy lenta! —dice la liebre.": {
+  "n": "clips/una-liebre-corre-muy-rapido-una-tortuga-camina-muy-despacio-1jnd67-n.mp3",
+  "s": "clips/una-liebre-corre-muy-rapido-una-tortuga-camina-muy-despacio-1jnd67-s.mp3"
+ },
+ "liebre": {
+  "n": "clips/liebre-1gsg619-n.mp3"
+ },
+ "rápido": {
+  "n": "clips/rapido-1lgwdbn-n.mp3"
+ },
+ "Una tortuga camina muy despacio.": {
+  "n": "clips/una-tortuga-camina-muy-despacio-1k9qy6k-n.mp3",
+  "s": "clips/una-tortuga-camina-muy-despacio-1k9qy6k-s.mp3"
+ },
+ "tortuga": {
+  "n": "clips/tortuga-1g84rn6-n.mp3"
+ },
+ "despacio": {
+  "n": "clips/despacio-h127om-n.mp3"
+ },
+ "camina": {
+  "n": "clips/camina-1cesgq5-n.mp3"
+ },
+ "La liebre se ríe de la tortuga.": {
+  "n": "clips/la-liebre-se-rie-de-la-tortuga-13kio2s-n.mp3"
+ },
+ "se ríe de": {
+  "n": "clips/se-rie-de-v5syt-n.mp3"
+ },
+ "—¡Eres muy lenta! —dice la liebre.": {
+  "n": "clips/eres-muy-lenta-dice-la-liebre-1s2slsl-n.mp3"
+ },
+ "lenta": {
+  "n": "clips/lenta-1p8m6a-n.mp3"
+ },
+ "—Vamos a hacer una carrera —dice la tortuga.": {
+  "n": "clips/vamos-a-hacer-una-carrera-dice-la-tortuga-1031ex6-n.mp3"
+ },
+ "—Vamos a hacer una carrera —dice la tortuga. Los animales del bosque vienen a mirar. El búho dice: —¡Uno, dos, tres, ya!": {
+  "n": "clips/vamos-a-hacer-una-carrera-dice-la-tortuga-los-animales-del-b-tmig86-n.mp3",
+  "s": "clips/vamos-a-hacer-una-carrera-dice-la-tortuga-los-animales-del-b-tmig86-s.mp3"
+ },
+ "carrera": {
+  "n": "clips/carrera-961som-n.mp3"
+ },
+ "Los animales del bosque vienen a mirar.": {
+  "n": "clips/los-animales-del-bosque-vienen-a-mirar-x5tyd3-n.mp3",
+  "s": "clips/los-animales-del-bosque-vienen-a-mirar-x5tyd3-s.mp3"
+ },
+ "vienen a mirar": {
+  "n": "clips/vienen-a-mirar-lm0ejx-n.mp3"
+ },
+ "búho": {
+  "n": "clips/buho-1vsnz-n.mp3"
+ },
+ "El búho dice: —¡Uno, dos, tres, ya!": {
+  "n": "clips/el-buho-dice-uno-dos-tres-ya-fsxf1h-n.mp3"
+ },
+ "ya": {
+  "n": "clips/ya-2yw-n.mp3"
+ },
+ "La liebre corre y corre.": {
+  "n": "clips/la-liebre-corre-y-corre-slrknf-n.mp3"
+ },
+ "La liebre corre y corre. «¡Tengo mucho tiempo!», piensa la liebre. La liebre duerme bajo un árbol.": {
+  "n": "clips/la-liebre-corre-y-corre-tengo-mucho-tiempo-piensa-la-liebre-17bgjd1-n.mp3",
+  "s": "clips/la-liebre-corre-y-corre-tengo-mucho-tiempo-piensa-la-liebre-17bgjd1-s.mp3"
+ },
+ "«¡Tengo mucho tiempo!», piensa la liebre.": {
+  "n": "clips/tengo-mucho-tiempo-piensa-la-liebre-1cgrdzh-n.mp3"
+ },
+ "La liebre duerme bajo un árbol.": {
+  "n": "clips/la-liebre-duerme-bajo-un-arbol-462zal-n.mp3",
+  "s": "clips/la-liebre-duerme-bajo-un-arbol-462zal-s.mp3"
+ },
+ "bajo": {
+  "n": "clips/bajo-1sn9g-n.mp3"
+ },
+ "La tortuga camina despacio, pero no para. ¡La tortuga llega primero a la meta!": {
+  "n": "clips/la-tortuga-camina-despacio-pero-no-para-la-tortuga-llega-pri-vysdvo-n.mp3",
+  "s": "clips/la-tortuga-camina-despacio-pero-no-para-la-tortuga-llega-pri-vysdvo-s.mp3"
+ },
+ "La tortuga camina despacio, pero no para.": {
+  "n": "clips/la-tortuga-camina-despacio-pero-no-para-10soull-n.mp3"
+ },
+ "no para": {
+  "n": "clips/no-para-xxp13z-n.mp3"
+ },
+ "¡La tortuga llega primero a la meta!": {
+  "n": "clips/la-tortuga-llega-primero-a-la-meta-5g02ul-n.mp3",
+  "s": "clips/la-tortuga-llega-primero-a-la-meta-5g02ul-s.mp3"
+ },
+ "meta": {
+  "n": "clips/meta-1zrb9-n.mp3"
+ },
+ "La liebre despierta, pero es muy tarde.": {
+  "n": "clips/la-liebre-despierta-pero-es-muy-tarde-3qxzl8-n.mp3"
+ },
+ "La liebre despierta, pero es muy tarde. —Despacio, pero sin parar —dice la tortuga. Ahora la liebre y la tortuga son amigas.": {
+  "n": "clips/la-liebre-despierta-pero-es-muy-tarde-despacio-pero-sin-para-zsho3v-n.mp3",
+  "s": "clips/la-liebre-despierta-pero-es-muy-tarde-despacio-pero-sin-para-zsho3v-s.mp3"
+ },
+ "tarde": {
+  "n": "clips/tarde-1tkhk6-n.mp3"
+ },
+ "—Despacio, pero sin parar —dice la tortuga.": {
+  "n": "clips/despacio-pero-sin-parar-dice-la-tortuga-95jkrw-n.mp3"
+ },
+ "Despacio": {
+  "n": "clips/despacio-i3jreu-n.mp3"
+ },
+ "Ahora la liebre y la tortuga son amigas.": {
+  "n": "clips/ahora-la-liebre-y-la-tortuga-son-amigas-y17joj-n.mp3"
+ },
+ "Había una vez una liebre que corría más rápido que todos los animales del bosque.": {
+  "n": "clips/habia-una-vez-una-liebre-que-corria-mas-rapido-que-todos-los-glzm9s-n.mp3"
+ },
+ "Había una vez una liebre que corría más rápido que todos los animales del bosque. Un día vio a una tortuga que caminaba muy despacio. —¡Qué lenta eres, tortuga! —dijo la liebre, y se rió.": {
+  "n": "clips/habia-una-vez-una-liebre-que-corria-mas-rapido-que-todos-los-1qje91j-n.mp3",
+  "s": "clips/habia-una-vez-una-liebre-que-corria-mas-rapido-que-todos-los-1qje91j-s.mp3"
+ },
+ "más rápido que": {
+  "n": "clips/mas-rapido-que-1krmv79-n.mp3"
+ },
+ "Un día vio a una tortuga que caminaba muy despacio.": {
+  "n": "clips/un-dia-vio-a-una-tortuga-que-caminaba-muy-despacio-j7iq7w-n.mp3"
+ },
+ "caminaba": {
+  "n": "clips/caminaba-1wm6obw-n.mp3"
+ },
+ "—¡Qué lenta eres, tortuga! —dijo la liebre, y se rió.": {
+  "n": "clips/que-lenta-eres-tortuga-dijo-la-liebre-y-se-rio-ptjop7-n.mp3"
+ },
+ "La tortuga no se enojó.": {
+  "n": "clips/la-tortuga-no-se-enojo-1g2i2uf-n.mp3",
+  "s": "clips/la-tortuga-no-se-enojo-1g2i2uf-s.mp3"
+ },
+ "La tortuga no se enojó. —Es verdad, soy lenta —dijo—, pero te invito a una carrera. La liebre aceptó porque estaba segura de que iba a ganar.": {
+  "n": "clips/la-tortuga-no-se-enojo-es-verdad-soy-lenta-dijo-pero-te-invi-hudhf2-n.mp3",
+  "s": "clips/la-tortuga-no-se-enojo-es-verdad-soy-lenta-dijo-pero-te-invi-hudhf2-s.mp3"
+ },
+ "se enojó": {
+  "n": "clips/se-enojo-1irb8bl-n.mp3"
+ },
+ "te invito": {
+  "n": "clips/te-invito-zt9qjm-n.mp3"
+ },
+ "—Es verdad, soy lenta —dijo—, pero te invito a una carrera.": {
+  "n": "clips/es-verdad-soy-lenta-dijo-pero-te-invito-a-una-carrera-50tha2-n.mp3"
+ },
+ "La liebre aceptó porque estaba segura de que iba a ganar.": {
+  "n": "clips/la-liebre-acepto-porque-estaba-segura-de-que-iba-a-ganar-8arkct-n.mp3",
+  "s": "clips/la-liebre-acepto-porque-estaba-segura-de-que-iba-a-ganar-8arkct-s.mp3"
+ },
+ "estaba segura": {
+  "n": "clips/estaba-segura-7k2fg5-n.mp3"
+ },
+ "iba a ganar": {
+  "n": "clips/iba-a-ganar-24r0lq-n.mp3"
+ },
+ "Todos los animales vinieron a mirar.": {
+  "n": "clips/todos-los-animales-vinieron-a-mirar-1otdj89-n.mp3",
+  "s": "clips/todos-los-animales-vinieron-a-mirar-1otdj89-s.mp3"
+ },
+ "Todos los animales vinieron a mirar. El zorro fue el juez de la carrera. Primero, la liebre salió corriendo y pronto no veía a la tortuga.": {
+  "n": "clips/todos-los-animales-vinieron-a-mirar-el-zorro-fue-el-juez-de-1mlvqk9-n.mp3",
+  "s": "clips/todos-los-animales-vinieron-a-mirar-el-zorro-fue-el-juez-de-1mlvqk9-s.mp3"
+ },
+ "vinieron a mirar": {
+  "n": "clips/vinieron-a-mirar-1v1krqa-n.mp3"
+ },
+ "El zorro fue el juez de la carrera.": {
+  "n": "clips/el-zorro-fue-el-juez-de-la-carrera-uh6chg-n.mp3"
+ },
+ "zorro": {
+  "n": "clips/zorro-1x47a2-n.mp3"
+ },
+ "juez": {
+  "n": "clips/juez-1y5vk-n.mp3"
+ },
+ "salió corriendo": {
+  "n": "clips/salio-corriendo-m8dti1-n.mp3"
+ },
+ "Primero, la liebre salió corriendo y pronto no veía a la tortuga.": {
+  "n": "clips/primero-la-liebre-salio-corriendo-y-pronto-no-veia-a-la-tort-14ue8do-n.mp3"
+ },
+ "pronto": {
+  "n": "clips/pronto-1itrfrw-n.mp3"
+ },
+ "Después, la liebre pensó: «Tengo mucho tiempo. Voy a descansar un poco».": {
+  "n": "clips/despues-la-liebre-penso-tengo-mucho-tiempo-voy-a-descansar-u-79fm4c-n.mp3"
+ },
+ "descansar": {
+  "n": "clips/descansar-ojqd9i-n.mp3"
+ },
+ "Después, la liebre pensó: «Tengo mucho tiempo. Voy a descansar un poco». Se acostó bajo un árbol y se quedó dormida. Mientras tanto, la tortuga caminaba paso a paso, sin parar. Pasó al lado de la liebre dormida y siguió adelante.": {
+  "n": "clips/despues-la-liebre-penso-tengo-mucho-tiempo-voy-a-descansar-u-a4re9m-n.mp3",
+  "s": "clips/despues-la-liebre-penso-tengo-mucho-tiempo-voy-a-descansar-u-a4re9m-s.mp3"
+ },
+ "Se acostó bajo un árbol y se quedó dormida.": {
+  "n": "clips/se-acosto-bajo-un-arbol-y-se-quedo-dormida-1709yt7-n.mp3",
+  "s": "clips/se-acosto-bajo-un-arbol-y-se-quedo-dormida-1709yt7-s.mp3"
+ },
+ "Se acostó": {
+  "n": "clips/se-acosto-nuupv7-n.mp3"
+ },
+ "se quedó dormida": {
+  "n": "clips/se-quedo-dormida-9ch9mq-n.mp3"
+ },
+ "Mientras tanto": {
+  "n": "clips/mientras-tanto-1ow99u9-n.mp3"
+ },
+ "paso a paso": {
+  "n": "clips/paso-a-paso-17pi5zz-n.mp3"
+ },
+ "Mientras tanto, la tortuga caminaba paso a paso, sin parar.": {
+  "n": "clips/mientras-tanto-la-tortuga-caminaba-paso-a-paso-sin-parar-u4zavr-n.mp3"
+ },
+ "Pasó al lado de la liebre dormida y siguió adelante.": {
+  "n": "clips/paso-al-lado-de-la-liebre-dormida-y-siguio-adelante-92002w-n.mp3"
+ },
+ "dormida": {
+  "n": "clips/dormida-ugzo4g-n.mp3"
+ },
+ "siguió adelante": {
+  "n": "clips/siguio-adelante-1d6d3a2-n.mp3"
+ },
+ "Al final, la liebre despertó y corrió a toda velocidad.": {
+  "n": "clips/al-final-la-liebre-desperto-y-corrio-a-toda-velocidad-vt3n1a-n.mp3"
+ },
+ "Al final, la liebre despertó y corrió a toda velocidad. ¡Pero era tarde! La tortuga ya estaba en la meta. Todos los animales aplaudían.": {
+  "n": "clips/al-final-la-liebre-desperto-y-corrio-a-toda-velocidad-pero-e-15y2v82-n.mp3",
+  "s": "clips/al-final-la-liebre-desperto-y-corrio-a-toda-velocidad-pero-e-15y2v82-s.mp3"
+ },
+ "a toda velocidad": {
+  "n": "clips/a-toda-velocidad-1mrmgh2-n.mp3"
+ },
+ "¡Pero era tarde! La tortuga ya estaba en la meta.": {
+  "n": "clips/pero-era-tarde-la-tortuga-ya-estaba-en-la-meta-192vviy-n.mp3"
+ },
+ "aplaudían": {
+  "n": "clips/aplaudian-17ri7if-n.mp3"
+ },
+ "Todos los animales aplaudían.": {
+  "n": "clips/todos-los-animales-aplaudian-t3m93u-n.mp3"
+ },
+ "—Felicidades, amiga —dijo la liebre—. Aprendí que no debo burlarme de nadie.": {
+  "n": "clips/felicidades-amiga-dijo-la-liebre-aprendi-que-no-debo-burlarm-1oyy0ov-n.mp3"
+ },
+ "—Felicidades, amiga —dijo la liebre—. Aprendí que no debo burlarme de nadie. Desde ese día, la liebre y la tortuga fueron buenas amigas.": {
+  "n": "clips/felicidades-amiga-dijo-la-liebre-aprendi-que-no-debo-burlarm-1m5d5u8-n.mp3",
+  "s": "clips/felicidades-amiga-dijo-la-liebre-aprendi-que-no-debo-burlarm-1m5d5u8-s.mp3"
+ },
+ "Felicidades": {
+  "n": "clips/felicidades-uf2b3n-n.mp3"
+ },
+ "burlarme de": {
+  "n": "clips/burlarme-de-mwexaj-n.mp3"
+ },
+ "Desde ese día, la liebre y la tortuga fueron buenas amigas.": {
+  "n": "clips/desde-ese-dia-la-liebre-y-la-tortuga-fueron-buenas-amigas-1f7dppt-n.mp3",
+  "s": "clips/desde-ese-dia-la-liebre-y-la-tortuga-fueron-buenas-amigas-1f7dppt-s.mp3"
+ },
+ "En un bosque verde y tranquilo vivía una liebre que estaba muy orgullosa de sus patas largas y veloces.": {
+  "n": "clips/en-un-bosque-verde-y-tranquilo-vivia-una-liebre-que-estaba-m-yrrmfo-n.mp3"
+ },
+ "En un bosque verde y tranquilo vivía una liebre que estaba muy orgullosa de sus patas largas y veloces. Siempre decía: —¡Nadie es más rápido que yo! Una tarde encontró a una tortuga que avanzaba lentamente por el camino.": {
+  "n": "clips/en-un-bosque-verde-y-tranquilo-vivia-una-liebre-que-estaba-m-383wwt-n.mp3",
+  "s": "clips/en-un-bosque-verde-y-tranquilo-vivia-una-liebre-que-estaba-m-383wwt-s.mp3"
+ },
+ "orgullosa": {
+  "n": "clips/orgullosa-191wkr0-n.mp3"
+ },
+ "veloces": {
+  "n": "clips/veloces-5pyqan-n.mp3"
+ },
+ "Siempre decía: —¡Nadie es más rápido que yo!": {
+  "n": "clips/siempre-decia-nadie-es-mas-rapido-que-yo-oh0klt-n.mp3"
+ },
+ "Una tarde encontró a una tortuga que avanzaba lentamente por el camino.": {
+  "n": "clips/una-tarde-encontro-a-una-tortuga-que-avanzaba-lentamente-por-1cqu2g0-n.mp3"
+ },
+ "avanzaba": {
+  "n": "clips/avanzaba-th8n2g-n.mp3"
+ },
+ "lentamente": {
+  "n": "clips/lentamente-1n1b2yt-n.mp3"
+ },
+ "camino": {
+  "n": "clips/camino-1cesgqj-n.mp3"
+ },
+ "—¡Ay, tortuga! —se rió la liebre—. Vas a tardar un año en cruzar el bosque.": {
+  "n": "clips/ay-tortuga-se-rio-la-liebre-vas-a-tardar-un-ano-en-cruzar-el-16um41d-n.mp3"
+ },
+ "tardar": {
+  "n": "clips/tardar-1kgn4cw-n.mp3"
+ },
+ "—¡Ay, tortuga! —se rió la liebre—. Vas a tardar un año en cruzar el bosque. La tortuga la miró con calma. —Tal vez soy lenta, pero soy constante —respondió—. ¿Quieres hacer una carrera conmigo? La liebre aceptó enseguida, segura de que iba a ganar sin ningún esfuerzo.": {
+  "n": "clips/ay-tortuga-se-rio-la-liebre-vas-a-tardar-un-ano-en-cruzar-el-106zjuw-n.mp3",
+  "s": "clips/ay-tortuga-se-rio-la-liebre-vas-a-tardar-un-ano-en-cruzar-el-106zjuw-s.mp3"
+ },
+ "cruzar": {
+  "n": "clips/cruzar-1coaf0l-n.mp3"
+ },
+ "con calma": {
+  "n": "clips/con-calma-ohm0n8-n.mp3"
+ },
+ "La tortuga la miró con calma. —Tal vez soy lenta, pero soy constante —respondió—. ¿Quieres hacer una carrera conmigo?": {
+  "n": "clips/la-tortuga-la-miro-con-calma-tal-vez-soy-lenta-pero-soy-cons-9vn9d6-n.mp3"
+ },
+ "Tal vez": {
+  "n": "clips/tal-vez-1yox3e-n.mp3"
+ },
+ "constante": {
+  "n": "clips/constante-1s1p741-n.mp3"
+ },
+ "conmigo": {
+  "n": "clips/conmigo-fqe7ly-n.mp3"
+ },
+ "enseguida": {
+  "n": "clips/enseguida-160epzx-n.mp3"
+ },
+ "esfuerzo": {
+  "n": "clips/esfuerzo-w6599b-n.mp3"
+ },
+ "La liebre aceptó enseguida, segura de que iba a ganar sin ningún esfuerzo.": {
+  "n": "clips/la-liebre-acepto-enseguida-segura-de-que-iba-a-ganar-sin-nin-1s2pf7n-n.mp3"
+ },
+ "La noticia voló por el bosque, y todos los animales vinieron a mirar.": {
+  "n": "clips/la-noticia-volo-por-el-bosque-y-todos-los-animales-vinieron-1ht96ip-n.mp3"
+ },
+ "La noticia voló": {
+  "n": "clips/la-noticia-volo-1wn9xly-n.mp3"
+ },
+ "La noticia voló por el bosque, y todos los animales vinieron a mirar. El búho, sabio y serio, fue el juez. Marcó la meta al lado de un gran roble y gritó: —¡En sus marcas, listos, fuera! La liebre salió disparada y en pocos segundos desapareció entre los árboles.": {
+  "n": "clips/la-noticia-volo-por-el-bosque-y-todos-los-animales-vinieron-5lqivj-n.mp3",
+  "s": "clips/la-noticia-volo-por-el-bosque-y-todos-los-animales-vinieron-5lqivj-s.mp3"
+ },
+ "El búho, sabio y serio, fue el juez.": {
+  "n": "clips/el-buho-sabio-y-serio-fue-el-juez-qaeshs-n.mp3",
+  "s": "clips/el-buho-sabio-y-serio-fue-el-juez-qaeshs-s.mp3"
+ },
+ "sabio": {
+  "n": "clips/sabio-1t0d8a-n.mp3"
+ },
+ "roble": {
+  "n": "clips/roble-1spiim-n.mp3"
+ },
+ "En sus marcas, listos, fuera": {
+  "n": "clips/en-sus-marcas-listos-fuera-t2q24e-n.mp3"
+ },
+ "Marcó la meta al lado de un gran roble y gritó: —¡En sus marcas, listos, fuera!": {
+  "n": "clips/marco-la-meta-al-lado-de-un-gran-roble-y-grito-en-sus-marcas-jtpupb-n.mp3"
+ },
+ "salió disparada": {
+  "n": "clips/salio-disparada-1a3zu4z-n.mp3"
+ },
+ "La liebre salió disparada y en pocos segundos desapareció entre los árboles.": {
+  "n": "clips/la-liebre-salio-disparada-y-en-pocos-segundos-desaparecio-en-10uzv99-n.mp3",
+  "s": "clips/la-liebre-salio-disparada-y-en-pocos-segundos-desaparecio-en-10uzv99-s.mp3"
+ },
+ "desapareció": {
+  "n": "clips/desaparecio-mrwhve-n.mp3"
+ },
+ "A mitad del camino, la liebre miró hacia atrás y no vio a nadie.": {
+  "n": "clips/a-mitad-del-camino-la-liebre-miro-hacia-atras-y-no-vio-a-nad-1w0o6d8-n.mp3"
+ },
+ "A mitad del camino": {
+  "n": "clips/a-mitad-del-camino-izlvlg-n.mp3"
+ },
+ "«Esa tortuga tardará horas en llegar», pensó, confiada.": {
+  "n": "clips/esa-tortuga-tardara-horas-en-llegar-penso-confiada-19ptsp1-n.mp3"
+ },
+ "A mitad del camino, la liebre miró hacia atrás y no vio a nadie. «Esa tortuga tardará horas en llegar», pensó, confiada. Como hacía calor, se acostó a la sombra de un árbol y pronto se quedó dormida. Mientras tanto, la tortuga seguía adelante, paso a paso, sin detenerse nunca. Estaba cansada, pero no se rindió.": {
+  "n": "clips/a-mitad-del-camino-la-liebre-miro-hacia-atras-y-no-vio-a-nad-84tp9w-n.mp3",
+  "s": "clips/a-mitad-del-camino-la-liebre-miro-hacia-atras-y-no-vio-a-nad-84tp9w-s.mp3"
+ },
+ "tardará": {
+  "n": "clips/tardara-19l7fv5-n.mp3"
+ },
+ "confiada": {
+  "n": "clips/confiada-1pfpj95-n.mp3"
+ },
+ "sin detenerse": {
+  "n": "clips/sin-detenerse-r3gc4z-n.mp3"
+ },
+ "Como hacía calor, se acostó a la sombra de un árbol y pronto se quedó dormida.": {
+  "n": "clips/como-hacia-calor-se-acosto-a-la-sombra-de-un-arbol-y-pronto-1xmknp7-n.mp3"
+ },
+ "Mientras tanto, la tortuga seguía adelante, paso a paso, sin detenerse nunca.": {
+  "n": "clips/mientras-tanto-la-tortuga-seguia-adelante-paso-a-paso-sin-de-1yqo62d-n.mp3"
+ },
+ "Estaba cansada, pero no se rindió.": {
+  "n": "clips/estaba-cansada-pero-no-se-rindio-1qev74z-n.mp3",
+  "s": "clips/estaba-cansada-pero-no-se-rindio-1qev74z-s.mp3"
+ },
+ "no se rindió": {
+  "n": "clips/no-se-rindio-rcdaiu-n.mp3"
+ },
+ "Cuando el sol empezaba a bajar, la tortuga pasó en silencio junto a la liebre dormida.": {
+  "n": "clips/cuando-el-sol-empezaba-a-bajar-la-tortuga-paso-en-silencio-j-1ivgvwz-n.mp3"
+ },
+ "Los animales la animaban: —¡Vamos, tortuga, ya casi llegas!": {
+  "n": "clips/los-animales-la-animaban-vamos-tortuga-ya-casi-llegas-zwav92-n.mp3",
+  "s": "clips/los-animales-la-animaban-vamos-tortuga-ya-casi-llegas-zwav92-s.mp3"
+ },
+ "Cuando el sol empezaba a bajar, la tortuga pasó en silencio junto a la liebre dormida. Los animales la animaban: —¡Vamos, tortuga, ya casi llegas! Los gritos despertaron a la liebre, que corrió a toda velocidad, pero era demasiado tarde. La tortuga cruzó la meta entre aplausos.": {
+  "n": "clips/cuando-el-sol-empezaba-a-bajar-la-tortuga-paso-en-silencio-j-1se6aop-n.mp3",
+  "s": "clips/cuando-el-sol-empezaba-a-bajar-la-tortuga-paso-en-silencio-j-1se6aop-s.mp3"
+ },
+ "animaban": {
+  "n": "clips/animaban-1lvnpun-n.mp3"
+ },
+ "ya casi llegas": {
+  "n": "clips/ya-casi-llegas-1ky7vvs-n.mp3"
+ },
+ "demasiado tarde": {
+  "n": "clips/demasiado-tarde-1deje1z-n.mp3"
+ },
+ "Los gritos despertaron a la liebre, que corrió a toda velocidad, pero era demasiado tarde.": {
+  "n": "clips/los-gritos-despertaron-a-la-liebre-que-corrio-a-toda-velocid-nm31jg-n.mp3"
+ },
+ "La tortuga cruzó la meta entre aplausos.": {
+  "n": "clips/la-tortuga-cruzo-la-meta-entre-aplausos-1tloynw-n.mp3"
+ },
+ "cruzó": {
+  "n": "clips/cruzo-1kix3z-n.mp3"
+ },
+ "aplausos": {
+  "n": "clips/aplausos-hg8p2e-n.mp3"
+ },
+ "La liebre llegó sin aliento y con las orejas caídas.": {
+  "n": "clips/la-liebre-llego-sin-aliento-y-con-las-orejas-caidas-1cmtulh-n.mp3",
+  "s": "clips/la-liebre-llego-sin-aliento-y-con-las-orejas-caidas-1cmtulh-s.mp3"
+ },
+ "La liebre llegó sin aliento y con las orejas caídas. —Me burlé de ti y perdí —dijo, avergonzada—. Lo siento. La tortuga sonrió con cariño: —No gana siempre el más veloz, sino el que no se rinde. Desde ese día, la liebre y la tortuga fueron grandes amigas.": {
+  "n": "clips/la-liebre-llego-sin-aliento-y-con-las-orejas-caidas-me-burle-68csjz-n.mp3",
+  "s": "clips/la-liebre-llego-sin-aliento-y-con-las-orejas-caidas-me-burle-68csjz-s.mp3"
+ },
+ "sin aliento": {
+  "n": "clips/sin-aliento-13xfwoq-n.mp3"
+ },
+ "orejas caídas": {
+  "n": "clips/orejas-caidas-1q6p499-n.mp3"
+ },
+ "Me burlé de ti": {
+  "n": "clips/me-burle-de-ti-1q5sa7c-n.mp3"
+ },
+ "—Me burlé de ti y perdí —dijo, avergonzada—. Lo siento.": {
+  "n": "clips/me-burle-de-ti-y-perdi-dijo-avergonzada-lo-siento-1l3zuv6-n.mp3"
+ },
+ "avergonzada": {
+  "n": "clips/avergonzada-1manvk8-n.mp3"
+ },
+ "Lo siento": {
+  "n": "clips/lo-siento-wq0p5j-n.mp3"
+ },
+ "con cariño": {
+  "n": "clips/con-carino-1cuxuq9-n.mp3"
+ },
+ "La tortuga sonrió con cariño: —No gana siempre el más veloz, sino el que no se rinde.": {
+  "n": "clips/la-tortuga-sonrio-con-carino-no-gana-siempre-el-mas-veloz-si-5qz5np-n.mp3"
+ },
+ "se rinde": {
+  "n": "clips/se-rinde-1iydc3u-n.mp3"
+ },
+ "Desde ese día, la liebre y la tortuga fueron grandes amigas.": {
+  "n": "clips/desde-ese-dia-la-liebre-y-la-tortuga-fueron-grandes-amigas-pd092z-n.mp3"
+ },
+ "pobre": {
+  "n": "clips/pobre-1rlxh2-n.mp3"
+ },
+ "la comida": {
+  "n": "clips/la-comida-erk7m8-n.mp3"
+ },
+ "la viejecita": {
+  "n": "clips/la-viejecita-1h17tmd-n.mp3"
+ },
+ "las joyas": {
+  "n": "clips/las-joyas-1spyux0-n.mp3"
+ },
+ "los sirvientes": {
+  "n": "clips/los-sirvientes-1cvm5x6-n.mp3"
+ },
+ "quejarse": {
+  "n": "clips/quejarse-1flpbik-n.mp3"
+ },
+ "Hay una viejecita muy pobre. Bueno, ella dice que es pobre.": {
+  "n": "clips/hay-una-viejecita-muy-pobre-bueno-ella-dice-que-es-pobre-6o8d9s-n.mp3",
+  "s": "clips/hay-una-viejecita-muy-pobre-bueno-ella-dice-que-es-pobre-6o8d9s-s.mp3"
+ },
+ "Hay una viejecita muy pobre.": {
+  "n": "clips/hay-una-viejecita-muy-pobre-1igbmwv-n.mp3",
+  "s": "clips/hay-una-viejecita-muy-pobre-1igbmwv-s.mp3"
+ },
+ "Hay": {
+  "n": "clips/hay-1jsw-n.mp3"
+ },
+ "viejecita": {
+  "n": "clips/viejecita-12xzp9c-n.mp3"
+ },
+ "Bueno": {
+  "n": "clips/bueno-12fa8j-n.mp3"
+ },
+ "Bueno, ella dice que es pobre.": {
+  "n": "clips/bueno-ella-dice-que-es-pobre-1uejr1r-n.mp3"
+ },
+ "No tiene nada que comer.": {
+  "n": "clips/no-tiene-nada-que-comer-1pqg6c7-n.mp3",
+  "s": "clips/no-tiene-nada-que-comer-1pqg6c7-s.mp3"
+ },
+ "No tiene nada que comer. Solo tiene carne, pan, huevos y fruta. ¡Y también tiene dulces y chocolate!": {
+  "n": "clips/no-tiene-nada-que-comer-solo-tiene-carne-pan-huevos-y-fruta-1dyabxj-n.mp3",
+  "s": "clips/no-tiene-nada-que-comer-solo-tiene-carne-pan-huevos-y-fruta-1dyabxj-s.mp3"
+ },
+ "nada que comer": {
+  "n": "clips/nada-que-comer-t8o1en-n.mp3"
+ },
+ "Solo": {
+  "n": "clips/solo-1jcvz-n.mp3"
+ },
+ "carne": {
+  "n": "clips/carne-1k7zpn-n.mp3"
+ },
+ "Solo tiene carne, pan, huevos y fruta.": {
+  "n": "clips/solo-tiene-carne-pan-huevos-y-fruta-14s0enl-n.mp3"
+ },
+ "huevos": {
+  "n": "clips/huevos-1f2vmci-n.mp3"
+ },
+ "dulces": {
+  "n": "clips/dulces-1d6t7cm-n.mp3"
+ },
+ "¡Y también tiene dulces y chocolate!": {
+  "n": "clips/y-tambien-tiene-dulces-y-chocolate-1t0kvkx-n.mp3"
+ },
+ "Nadie la cuida.": {
+  "n": "clips/nadie-la-cuida-1iwl6ia-n.mp3"
+ },
+ "Nadie la cuida": {
+  "n": "clips/nadie-la-cuida-k3nsl8-n.mp3"
+ },
+ "Nadie la cuida. Bueno, solo la cuidan sus muchos sirvientes. Vive en una casa grande con un jardín. Tiene un coche y joyas muy bonitas.": {
+  "n": "clips/nadie-la-cuida-bueno-solo-la-cuidan-sus-muchos-sirvientes-vi-d76u36-n.mp3",
+  "s": "clips/nadie-la-cuida-bueno-solo-la-cuidan-sus-muchos-sirvientes-vi-d76u36-s.mp3"
+ },
+ "solo": {
+  "n": "clips/solo-23sgv-n.mp3"
+ },
+ "la cuidan": {
+  "n": "clips/la-cuidan-eusbgl-n.mp3"
+ },
+ "Bueno, solo la cuidan sus muchos sirvientes.": {
+  "n": "clips/bueno-solo-la-cuidan-sus-muchos-sirvientes-1i01v3t-n.mp3"
+ },
+ "sirvientes": {
+  "n": "clips/sirvientes-1t1a6cq-n.mp3"
+ },
+ "Vive en una casa grande con un jardín.": {
+  "s": "clips/vive-en-una-casa-grande-con-un-jardin-1co5ktb-s.mp3",
+  "n": "clips/vive-en-una-casa-grande-con-un-jardin-1co5ktb-n.mp3"
+ },
+ "jardín": {
+  "n": "clips/jardin-1fq6zre-n.mp3"
+ },
+ "Tiene un coche y joyas muy bonitas.": {
+  "n": "clips/tiene-un-coche-y-joyas-muy-bonitas-s6tgje-n.mp3",
+  "s": "clips/tiene-un-coche-y-joyas-muy-bonitas-s6tgje-s.mp3"
+ },
+ "coche": {
+  "n": "clips/coche-1kgm9g-n.mp3"
+ },
+ "joyas": {
+  "n": "clips/joyas-1obmkm-n.mp3"
+ },
+ "Pero la viejecita siempre se queja. —¡Ay, qué pobre soy! —dice todos los días.": {
+  "n": "clips/pero-la-viejecita-siempre-se-queja-ay-que-pobre-soy-dice-tod-166l081-n.mp3",
+  "s": "clips/pero-la-viejecita-siempre-se-queja-ay-que-pobre-soy-dice-tod-166l081-s.mp3"
+ },
+ "Pero la viejecita siempre se queja.": {
+  "n": "clips/pero-la-viejecita-siempre-se-queja-7duzw-n.mp3",
+  "s": "clips/pero-la-viejecita-siempre-se-queja-7duzw-s.mp3"
+ },
+ "se queja": {
+  "n": "clips/se-queja-1iy10tm-n.mp3"
+ },
+ "—¡Ay, qué pobre soy! —dice todos los días.": {
+  "n": "clips/ay-que-pobre-soy-dice-todos-los-dias-1te53hp-n.mp3"
+ },
+ "todos los días": {
+  "n": "clips/todos-los-dias-9jv25a-n.mp3"
+ },
+ "Y así vive muchos, muchos años, siempre quejándose. ¡Pero tiene muchas cosas! ¿Es pobre de verdad?": {
+  "n": "clips/y-asi-vive-muchos-muchos-anos-siempre-quejandose-pero-tiene-f7us7q-n.mp3",
+  "s": "clips/y-asi-vive-muchos-muchos-anos-siempre-quejandose-pero-tiene-f7us7q-s.mp3"
+ },
+ "Y así vive muchos, muchos años, siempre quejándose.": {
+  "n": "clips/y-asi-vive-muchos-muchos-anos-siempre-quejandose-fn72io-n.mp3"
+ },
+ "así": {
+  "n": "clips/asi-22uz-n.mp3"
+ },
+ "quejándose": {
+  "n": "clips/quejandose-ah74j-n.mp3"
+ },
+ "¡Pero tiene muchas cosas!": {
+  "n": "clips/pero-tiene-muchas-cosas-1i34l4z-n.mp3"
+ },
+ "de verdad": {
+  "n": "clips/de-verdad-mvtz0j-n.mp3"
+ },
+ "¿Es pobre de verdad?": {
+  "n": "clips/es-pobre-de-verdad-16h28c9-n.mp3"
+ },
+ "Había una vez una pobre viejecita.": {
+  "n": "clips/habia-una-vez-una-pobre-viejecita-158a9z4-n.mp3",
+  "s": "clips/habia-una-vez-una-pobre-viejecita-158a9z4-s.mp3"
+ },
+ "Había una vez una pobre viejecita. Ella decía que no tenía nada que comer. Bueno, eso decía ella.": {
+  "n": "clips/habia-una-vez-una-pobre-viejecita-ella-decia-que-no-tenia-na-69zpbo-n.mp3",
+  "s": "clips/habia-una-vez-una-pobre-viejecita-ella-decia-que-no-tenia-na-69zpbo-s.mp3"
+ },
+ "Ella decía que no tenía nada que comer.": {
+  "n": "clips/ella-decia-que-no-tenia-nada-que-comer-r75ksu-n.mp3"
+ },
+ "Bueno, eso decía ella.": {
+  "n": "clips/bueno-eso-decia-ella-7thm9u-n.mp3"
+ },
+ "eso decía ella": {
+  "n": "clips/eso-decia-ella-1tkwdr9-n.mp3"
+ },
+ "Primero, por la mañana, comía pan, huevos y chocolate caliente.": {
+  "n": "clips/primero-por-la-manana-comia-pan-huevos-y-chocolate-caliente-1x6ii4d-n.mp3"
+ },
+ "por la mañana": {
+  "n": "clips/por-la-manana-1kmuvrp-n.mp3"
+ },
+ "Primero, por la mañana, comía pan, huevos y chocolate caliente. Después, al mediodía, comía carne, arroz, frijoles y sopa. Por la tarde comía frutas, dulces y pasteles. ¡Pero ella decía que no tenía nada!": {
+  "n": "clips/primero-por-la-manana-comia-pan-huevos-y-chocolate-caliente-an0vpk-n.mp3",
+  "s": "clips/primero-por-la-manana-comia-pan-huevos-y-chocolate-caliente-an0vpk-s.mp3"
+ },
+ "caliente": {
+  "n": "clips/caliente-1w4zl4l-n.mp3"
+ },
+ "Después, al mediodía, comía carne, arroz, frijoles y sopa.": {
+  "n": "clips/despues-al-mediodia-comia-carne-arroz-frijoles-y-sopa-13o4ye0-n.mp3"
+ },
+ "mediodía": {
+  "n": "clips/mediodia-1k52gxy-n.mp3"
+ },
+ "frijoles": {
+  "n": "clips/frijoles-1bkmto8-n.mp3"
+ },
+ "Por la tarde comía frutas, dulces y pasteles.": {
+  "n": "clips/por-la-tarde-comia-frutas-dulces-y-pasteles-osg59m-n.mp3",
+  "s": "clips/por-la-tarde-comia-frutas-dulces-y-pasteles-osg59m-s.mp3"
+ },
+ "Por la tarde": {
+  "n": "clips/por-la-tarde-rk93uw-n.mp3"
+ },
+ "pasteles": {
+  "n": "clips/pasteles-k4sgiv-n.mp3"
+ },
+ "¡Pero ella decía que no tenía nada!": {
+  "n": "clips/pero-ella-decia-que-no-tenia-nada-1dabair-n.mp3"
+ },
+ "La viejecita vivía en una casa enorme con un jardín lleno de flores.": {
+  "n": "clips/la-viejecita-vivia-en-una-casa-enorme-con-un-jardin-lleno-de-p87m02-n.mp3"
+ },
+ "La viejecita vivía en una casa enorme con un jardín lleno de flores. Tenía un coche con dos caballos y una caja llena de joyas. Nadie la cuidaba, solo sus muchos sirvientes. Ellos le traían todo lo que quería.": {
+  "n": "clips/la-viejecita-vivia-en-una-casa-enorme-con-un-jardin-lleno-de-12npxh6-n.mp3",
+  "s": "clips/la-viejecita-vivia-en-una-casa-enorme-con-un-jardin-lleno-de-12npxh6-s.mp3"
+ },
+ "lleno de": {
+  "n": "clips/lleno-de-1nkv14r-n.mp3"
+ },
+ "Tenía un coche con dos caballos y una caja llena de joyas.": {
+  "n": "clips/tenia-un-coche-con-dos-caballos-y-una-caja-llena-de-joyas-rik8rc-n.mp3"
+ },
+ "caballos": {
+  "n": "clips/caballos-1ra9fr5-n.mp3"
+ },
+ "caja": {
+  "n": "clips/caja-1ta8l-n.mp3"
+ },
+ "llena de": {
+  "n": "clips/llena-de-1nkm3bd-n.mp3"
+ },
+ "Nadie la cuidaba, solo sus muchos sirvientes.": {
+  "n": "clips/nadie-la-cuidaba-solo-sus-muchos-sirvientes-1nqqqvq-n.mp3",
+  "s": "clips/nadie-la-cuidaba-solo-sus-muchos-sirvientes-1nqqqvq-s.mp3"
+ },
+ "Nadie la cuidaba": {
+  "n": "clips/nadie-la-cuidaba-1wcndmj-n.mp3"
+ },
+ "Ellos le traían todo lo que quería.": {
+  "n": "clips/ellos-le-traian-todo-lo-que-queria-15dhrda-n.mp3"
+ },
+ "le traían": {
+  "n": "clips/le-traian-1v482ce-n.mp3"
+ },
+ "Pero la viejecita nunca estaba contenta.": {
+  "n": "clips/pero-la-viejecita-nunca-estaba-contenta-15fnrp4-n.mp3",
+  "s": "clips/pero-la-viejecita-nunca-estaba-contenta-15fnrp4-s.mp3"
+ },
+ "Pero la viejecita nunca estaba contenta. —¡Ay, qué pobre soy! ¡Nadie me quiere! —se quejaba todo el día. Si hacía sol, tenía calor; si llovía, tenía frío.": {
+  "n": "clips/pero-la-viejecita-nunca-estaba-contenta-ay-que-pobre-soy-nad-1pguucb-n.mp3",
+  "s": "clips/pero-la-viejecita-nunca-estaba-contenta-ay-que-pobre-soy-nad-1pguucb-s.mp3"
+ },
+ "nunca": {
+  "n": "clips/nunca-1qmeqt-n.mp3"
+ },
+ "Nadie me quiere": {
+  "n": "clips/nadie-me-quiere-4vdoq0-n.mp3"
+ },
+ "contenta": {
+  "n": "clips/contenta-1pncdmw-n.mp3"
+ },
+ "—¡Ay, qué pobre soy! ¡Nadie me quiere! —se quejaba todo el día.": {
+  "n": "clips/ay-que-pobre-soy-nadie-me-quiere-se-quejaba-todo-el-dia-10j0q9o-n.mp3"
+ },
+ "se quejaba": {
+  "n": "clips/se-quejaba-qem97t-n.mp3"
+ },
+ "hacía sol": {
+  "n": "clips/hacia-sol-1aby7wu-n.mp3"
+ },
+ "Si hacía sol, tenía calor; si llovía, tenía frío.": {
+  "n": "clips/si-hacia-sol-tenia-calor-si-llovia-tenia-frio-1ao3uxz-n.mp3"
+ },
+ "tenía calor": {
+  "n": "clips/tenia-calor-9ets2-n.mp3"
+ },
+ "tenía frío": {
+  "n": "clips/tenia-frio-w36zel-n.mp3"
+ },
+ "llovía": {
+  "n": "clips/llovia-1guafgb-n.mp3"
+ },
+ "Al final, la viejecita vivió muchos, muchos años, siempre quejándose. Y tú, ¿qué piensas? ¿Era pobre de verdad?": {
+  "n": "clips/al-final-la-viejecita-vivio-muchos-muchos-anos-siempre-queja-kk5ekd-n.mp3",
+  "s": "clips/al-final-la-viejecita-vivio-muchos-muchos-anos-siempre-queja-kk5ekd-s.mp3"
+ },
+ "Al final, la viejecita vivió muchos, muchos años, siempre quejándose.": {
+  "n": "clips/al-final-la-viejecita-vivio-muchos-muchos-anos-siempre-queja-1keoy5z-n.mp3",
+  "s": "clips/al-final-la-viejecita-vivio-muchos-muchos-anos-siempre-queja-1keoy5z-s.mp3"
+ },
+ "Y tú, ¿qué piensas?": {
+  "n": "clips/y-tu-que-piensas-1ddqr11-n.mp3"
+ },
+ "¿Era pobre de verdad?": {
+  "n": "clips/era-pobre-de-verdad-1usyjch-n.mp3"
+ },
+ "Había una vez una viejecita que, según ella, era la persona más pobre del mundo.": {
+  "n": "clips/habia-una-vez-una-viejecita-que-segun-ella-era-la-persona-ma-1pyirlo-n.mp3"
+ },
+ "según ella": {
+  "n": "clips/segun-ella-ujjk9f-n.mp3"
+ },
+ "Había una vez una viejecita que, según ella, era la persona más pobre del mundo. Un poeta de Colombia la describió así: «Érase una viejecita sin nadita que comer, sino carnes, frutas, dulces, tortas, huevos, pan y pez».": {
+  "n": "clips/habia-una-vez-una-viejecita-que-segun-ella-era-la-persona-ma-155rjlb-n.mp3",
+  "s": "clips/habia-una-vez-una-viejecita-que-segun-ella-era-la-persona-ma-155rjlb-s.mp3"
+ },
+ "poeta": {
+  "n": "clips/poeta-1rlzqr-n.mp3"
+ },
+ "la describió así": {
+  "n": "clips/la-describio-asi-19c0bck-n.mp3"
+ },
+ "Érase una viejecita": {
+  "n": "clips/erase-una-viejecita-sy3g0i-n.mp3"
+ },
+ "Un poeta de Colombia la describió así: «Érase una viejecita sin nadita que comer, sino carnes, frutas, dulces, tortas, huevos, pan y pez».": {
+  "n": "clips/un-poeta-de-colombia-la-describio-asi-erase-una-viejecita-si-itahl7-n.mp3"
+ },
+ "sin nadita que comer": {
+  "n": "clips/sin-nadita-que-comer-vz1zmk-n.mp3"
+ },
+ "sino": {
+  "n": "clips/sino-23o2f-n.mp3"
+ },
+ "pez": {
+  "n": "clips/pez-2dk5-n.mp3"
+ },
+ "tortas": {
+  "n": "clips/tortas-1kockj3-n.mp3"
+ },
+ "Cada mañana, sus sirvientes le llevaban a la cama chocolate espumoso y pan recién horneado.": {
+  "n": "clips/cada-manana-sus-sirvientes-le-llevaban-a-la-cama-chocolate-e-feve84-n.mp3"
+ },
+ "le llevaban": {
+  "n": "clips/le-llevaban-149ybnq-n.mp3"
+ },
+ "Cada mañana, sus sirvientes le llevaban a la cama chocolate espumoso y pan recién horneado. Al mediodía, la mesa se llenaba de sopas, carnes asadas, arroz y verduras. Por la tarde había pasteles, galletas y frutas dulces. Sin embargo, ella suspiraba: —No tengo nada que comer.": {
+  "n": "clips/cada-manana-sus-sirvientes-le-llevaban-a-la-cama-chocolate-e-cbipol-n.mp3",
+  "s": "clips/cada-manana-sus-sirvientes-le-llevaban-a-la-cama-chocolate-e-cbipol-s.mp3"
+ },
+ "espumoso": {
+  "n": "clips/espumoso-10wqipd-n.mp3"
+ },
+ "recién horneado": {
+  "n": "clips/recien-horneado-whicb0-n.mp3"
+ },
+ "Al mediodía, la mesa se llenaba de sopas, carnes asadas, arroz y verduras.": {
+  "n": "clips/al-mediodia-la-mesa-se-llenaba-de-sopas-carnes-asadas-arroz-a41cdg-n.mp3"
+ },
+ "se llenaba de": {
+  "n": "clips/se-llenaba-de-1jk760o-n.mp3"
+ },
+ "asadas": {
+  "n": "clips/asadas-1bqdqrr-n.mp3"
+ },
+ "verduras": {
+  "n": "clips/verduras-11z8a40-n.mp3"
+ },
+ "Por la tarde había pasteles, galletas y frutas dulces.": {
+  "n": "clips/por-la-tarde-habia-pasteles-galletas-y-frutas-dulces-t7mai3-n.mp3",
+  "s": "clips/por-la-tarde-habia-pasteles-galletas-y-frutas-dulces-t7mai3-s.mp3"
+ },
+ "galletas": {
+  "n": "clips/galletas-15ewv7f-n.mp3"
+ },
+ "Sin embargo, ella suspiraba: —No tengo nada que comer.": {
+  "n": "clips/sin-embargo-ella-suspiraba-no-tengo-nada-que-comer-s0jaog-n.mp3",
+  "s": "clips/sin-embargo-ella-suspiraba-no-tengo-nada-que-comer-s0jaog-s.mp3"
+ },
+ "Sin embargo": {
+  "n": "clips/sin-embargo-1jk1s8b-n.mp3"
+ },
+ "suspiraba": {
+  "n": "clips/suspiraba-17m38vs-n.mp3"
+ },
+ "Su casa tenía tantos cuartos que a veces ella se perdía en los pasillos.": {
+  "n": "clips/su-casa-tenia-tantos-cuartos-que-a-veces-ella-se-perdia-en-l-1vbvr1o-n.mp3"
+ },
+ "tantos": {
+  "n": "clips/tantos-1kgkwlz-n.mp3"
+ },
+ "Su casa tenía tantos cuartos que a veces ella se perdía en los pasillos. Afuera había un jardín con fuentes y un coche elegante tirado por caballos; adentro, un cofre repleto de joyas. Nadie la cuidaba, excepto sus doce sirvientes, que corrían a atenderla día y noche.": {
+  "n": "clips/su-casa-tenia-tantos-cuartos-que-a-veces-ella-se-perdia-en-l-7qzlgb-n.mp3",
+  "s": "clips/su-casa-tenia-tantos-cuartos-que-a-veces-ella-se-perdia-en-l-7qzlgb-s.mp3"
+ },
+ "cuartos": {
+  "n": "clips/cuartos-idm1jp-n.mp3"
+ },
+ "a veces": {
+  "n": "clips/a-veces-k4eocj-n.mp3"
+ },
+ "se perdía": {
+  "n": "clips/se-perdia-1wvodzd-n.mp3"
+ },
+ "pasillos": {
+  "n": "clips/pasillos-jyv757-n.mp3"
+ },
+ "Afuera": {
+  "n": "clips/afuera-we5bb8-n.mp3"
+ },
+ "fuentes": {
+  "n": "clips/fuentes-1qgxiei-n.mp3"
+ },
+ "Afuera había un jardín con fuentes y un coche elegante tirado por caballos; adentro, un cofre repleto de joyas.": {
+  "n": "clips/afuera-habia-un-jardin-con-fuentes-y-un-coche-elegante-tirad-3dyjnm-n.mp3"
+ },
+ "tirado por caballos": {
+  "n": "clips/tirado-por-caballos-dfra2n-n.mp3"
+ },
+ "adentro": {
+  "n": "clips/adentro-1g2akv9-n.mp3"
+ },
+ "cofre": {
+  "n": "clips/cofre-1kgoq5-n.mp3"
+ },
+ "repleto de": {
+  "n": "clips/repleto-de-1gsntww-n.mp3"
+ },
+ "excepto": {
+  "n": "clips/excepto-1d6eoom-n.mp3"
+ },
+ "atenderla": {
+  "n": "clips/atenderla-1q7et9m-n.mp3"
+ },
+ "Nadie la cuidaba, excepto sus doce sirvientes, que corrían a atenderla día y noche.": {
+  "n": "clips/nadie-la-cuidaba-excepto-sus-doce-sirvientes-que-corrian-a-a-1v1gq5-n.mp3"
+ },
+ "Aun así, la viejecita nunca encontraba un motivo para sonreír.": {
+  "n": "clips/aun-asi-la-viejecita-nunca-encontraba-un-motivo-para-sonreir-1hpwndt-n.mp3",
+  "s": "clips/aun-asi-la-viejecita-nunca-encontraba-un-motivo-para-sonreir-1hpwndt-s.mp3"
+ },
+ "Aun así, la viejecita nunca encontraba un motivo para sonreír. Si hacía sol, se quejaba del calor; si llovía, se quejaba del frío. Si la sopa estaba caliente, la quería fría, y si estaba fría, la quería caliente. —¡Ay, pobre de mí! —repetía con la mano en la frente—. ¡Nadie piensa en mí!": {
+  "n": "clips/aun-asi-la-viejecita-nunca-encontraba-un-motivo-para-sonreir-17ks3a0-n.mp3",
+  "s": "clips/aun-asi-la-viejecita-nunca-encontraba-un-motivo-para-sonreir-17ks3a0-s.mp3"
+ },
+ "Aun así": {
+  "n": "clips/aun-asi-gplcol-n.mp3"
+ },
+ "motivo": {
+  "n": "clips/motivo-1hd2a34-n.mp3"
+ },
+ "sonreír": {
+  "n": "clips/sonreir-11hhsfe-n.mp3"
+ },
+ "Si hacía sol, se quejaba del calor; si llovía, se quejaba del frío.": {
+  "n": "clips/si-hacia-sol-se-quejaba-del-calor-si-llovia-se-quejaba-del-f-18w2jhn-n.mp3"
+ },
+ "Si la sopa estaba caliente, la quería fría, y si estaba fría, la quería caliente.": {
+  "n": "clips/si-la-sopa-estaba-caliente-la-queria-fria-y-si-estaba-fria-l-1h1pfyp-n.mp3"
+ },
+ "—¡Ay, pobre de mí! —repetía con la mano en la frente—. ¡Nadie piensa en mí!": {
+  "n": "clips/ay-pobre-de-mi-repetia-con-la-mano-en-la-frente-nadie-piensa-1jjfo0r-n.mp3"
+ },
+ "pobre de mí": {
+  "n": "clips/pobre-de-mi-d6f12t-n.mp3"
+ },
+ "frente": {
+  "n": "clips/frente-1e34tye-n.mp3"
+ },
+ "Así pasaron los años, uno tras otro, entre quejas y suspiros. La viejecita vivió muchos, muchos años, siempre quejándose de su mala suerte.": {
+  "n": "clips/asi-pasaron-los-anos-uno-tras-otro-entre-quejas-y-suspiros-l-183lum5-n.mp3",
+  "s": "clips/asi-pasaron-los-anos-uno-tras-otro-entre-quejas-y-suspiros-l-183lum5-s.mp3"
+ },
+ "Así pasaron los años, uno tras otro, entre quejas y suspiros.": {
+  "n": "clips/asi-pasaron-los-anos-uno-tras-otro-entre-quejas-y-suspiros-cc55ux-n.mp3",
+  "s": "clips/asi-pasaron-los-anos-uno-tras-otro-entre-quejas-y-suspiros-cc55ux-s.mp3"
+ },
+ "uno tras otro": {
+  "n": "clips/uno-tras-otro-1biviug-n.mp3"
+ },
+ "quejas": {
+  "n": "clips/quejas-1jc9ynv-n.mp3"
+ },
+ "suspiros": {
+  "n": "clips/suspiros-18xwsjw-n.mp3"
+ },
+ "La viejecita vivió muchos, muchos años, siempre quejándose de su mala suerte.": {
+  "n": "clips/la-viejecita-vivio-muchos-muchos-anos-siempre-quejandose-de-x69dtg-n.mp3",
+  "s": "clips/la-viejecita-vivio-muchos-muchos-anos-siempre-quejandose-de-x69dtg-s.mp3"
+ },
+ "mala suerte": {
+  "n": "clips/mala-suerte-jflhkn-n.mp3"
+ },
+ "Ahora piensa tú: ¿era pobre de verdad, o simplemente no sabía ver todo lo que tenía?": {
+  "n": "clips/ahora-piensa-tu-era-pobre-de-verdad-o-simplemente-no-sabia-v-1ftllyr-n.mp3"
+ },
+ "Ahora piensa tú: ¿era pobre de verdad, o simplemente no sabía ver todo lo que tenía? A veces, la persona más rica no es la que tiene más cosas, sino la que sabe dar las gracias.": {
+  "n": "clips/ahora-piensa-tu-era-pobre-de-verdad-o-simplemente-no-sabia-v-744vt6-n.mp3",
+  "s": "clips/ahora-piensa-tu-era-pobre-de-verdad-o-simplemente-no-sabia-v-744vt6-s.mp3"
+ },
+ "simplemente": {
+  "n": "clips/simplemente-1brsv9x-n.mp3"
+ },
+ "A veces": {
+  "n": "clips/a-veces-1bnhz1f-n.mp3"
+ },
+ "rica": {
+  "n": "clips/rica-230t1-n.mp3"
+ },
+ "A veces, la persona más rica no es la que tiene más cosas, sino la que sabe dar las gracias.": {
+  "n": "clips/a-veces-la-persona-mas-rica-no-es-la-que-tiene-mas-cosas-sin-106k3gd-n.mp3"
+ },
+ "dar las gracias": {
+  "n": "clips/dar-las-gracias-1r19vfl-n.mp3"
  }
 }
