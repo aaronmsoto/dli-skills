@@ -370,6 +370,6 @@ Binding changes:
 - **B:** UX evaluation + fixes (same method as Cuentos).
 - **C [owner]:** Worker redeploy (calcula-* pages); ElevenLabs clips for
   the 169 fact phrases + number words (`tools/generate-audio.mjs --calcula`;
-  built 2026-12-09, `--dry-run` shows ≈ 19.2k credits for 736 clips).
+  rendered 2026-12-09: 737 clips, 🐢 slow clip only for 🎧 Escucha).
 - **D:** ÷ División as fact families (+ missing-factor items).
 - **E:** Spanish word problems (SME-written), Lola flight reward.

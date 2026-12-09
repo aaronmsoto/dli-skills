@@ -141,8 +141,9 @@ journal/.)
         `--both-speeds`; texts in tools/audio-texts.mjs, guarded by
         tests/audio-texts.test.mjs). Dry run: Cuentos 906 clips ≈ 50.5k
         credits (🐢 only where offered) or ≈ 65.3k with both speeds;
-        Calcula 736 clips ≈ 19.2k (≈ 29.9k both speeds). Run awaits the
-        owner's credit go-ahead.
+        Calcula 736 clips ≈ 19.2k (≈ 29.9k both speeds). **Calcula clips
+        rendered 2026-12-09** (owner: 30k-credit plan, minimum set — 🐢
+        only for Escucha). Cuentos run deferred by the owner (≈ 50.5k).
   - [ ] **E — more stories**: Pombo (Rin Rin Renacuajo), Martí (Nené
         traviesa), Quiroga (Las medias de los flamencos), Calleja, and CC BY
         titles (StoryWeaver, Global Storybooks) — each through the validator
