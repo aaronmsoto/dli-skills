@@ -18238,5 +18238,791 @@
  "ellos están decidiendo": {
   "n": "clips/ellos-estan-decidiendo-shw7vo-n.mp3",
   "s": "clips/ellos-estan-decidiendo-shw7vo-s.mp3"
+ },
+ "cero": {
+  "n": "clips/cero-1tden-n.mp3"
+ },
+ "cero por cero es igual a cero": {
+  "n": "clips/cero-por-cero-es-igual-a-cero-1ppv7a3-n.mp3"
+ },
+ "cero por cero, cero": {
+  "n": "clips/cero-por-cero-cero-1jg1eo0-n.mp3"
+ },
+ "¿Cuánto es cero por cero?": {
+  "s": "clips/cuanto-es-cero-por-cero-1rju4ql-s.mp3",
+  "n": "clips/cuanto-es-cero-por-cero-1rju4ql-n.mp3"
+ },
+ "cero por uno, cero": {
+  "n": "clips/cero-por-uno-cero-19x7cjf-n.mp3"
+ },
+ "cero por uno es igual a cero": {
+  "n": "clips/cero-por-uno-es-igual-a-cero-53pndi-n.mp3"
+ },
+ "¿Cuánto es cero por uno?": {
+  "n": "clips/cuanto-es-cero-por-uno-1l1tq0c-n.mp3",
+  "s": "clips/cuanto-es-cero-por-uno-1l1tq0c-s.mp3"
+ },
+ "cero por dos es igual a cero": {
+  "n": "clips/cero-por-dos-es-igual-a-cero-vfqkmg-n.mp3"
+ },
+ "cero por dos, cero": {
+  "n": "clips/cero-por-dos-cero-2cau4t-n.mp3"
+ },
+ "¿Cuánto es cero por dos?": {
+  "n": "clips/cuanto-es-cero-por-dos-1l1iw2i-n.mp3",
+  "s": "clips/cuanto-es-cero-por-dos-1l1iw2i-s.mp3"
+ },
+ "cero por tres es igual a cero": {
+  "n": "clips/cero-por-tres-es-igual-a-cero-1x40obs-n.mp3"
+ },
+ "cero por tres, cero": {
+  "n": "clips/cero-por-tres-cero-5x77t9-n.mp3"
+ },
+ "¿Cuánto es cero por tres?": {
+  "n": "clips/cuanto-es-cero-por-tres-1rteo40-n.mp3",
+  "s": "clips/cuanto-es-cero-por-tres-1rteo40-s.mp3"
+ },
+ "cero por cuatro es igual a cero": {
+  "n": "clips/cero-por-cuatro-es-igual-a-cero-7dmza6-n.mp3"
+ },
+ "cero por cuatro, cero": {
+  "n": "clips/cero-por-cuatro-cero-x734qr-n.mp3"
+ },
+ "¿Cuánto es cero por cuatro?": {
+  "n": "clips/cuanto-es-cero-por-cuatro-1sb34ii-n.mp3",
+  "s": "clips/cuanto-es-cero-por-cuatro-1sb34ii-s.mp3"
+ },
+ "cero por cinco es igual a cero": {
+  "n": "clips/cero-por-cinco-es-igual-a-cero-1xsjhhw-n.mp3"
+ },
+ "cero por cinco, cero": {
+  "n": "clips/cero-por-cinco-cero-1gil189-n.mp3"
+ },
+ "¿Cuánto es cero por cinco?": {
+  "n": "clips/cuanto-es-cero-por-cinco-1gb10a6-n.mp3",
+  "s": "clips/cuanto-es-cero-por-cinco-1gb10a6-s.mp3"
+ },
+ "cero por seis, cero": {
+  "n": "clips/cero-por-seis-cero-fucza5-n.mp3"
+ },
+ "cero por seis es igual a cero": {
+  "n": "clips/cero-por-seis-es-igual-a-cero-1derq0o-n.mp3"
+ },
+ "¿Cuánto es cero por seis?": {
+  "n": "clips/cuanto-es-cero-por-seis-1rsmnnk-n.mp3",
+  "s": "clips/cuanto-es-cero-por-seis-1rsmnnk-s.mp3"
+ },
+ "cero por siete es igual a cero": {
+  "n": "clips/cero-por-siete-es-igual-a-cero-vebmao-n.mp3"
+ },
+ "cero por siete, cero": {
+  "n": "clips/cero-por-siete-cero-1b79vid-n.mp3"
+ },
+ "¿Cuánto es cero por siete?": {
+  "n": "clips/cuanto-es-cero-por-siete-1nvlk2q-n.mp3",
+  "s": "clips/cuanto-es-cero-por-siete-1nvlk2q-s.mp3"
+ },
+ "cero por ocho es igual a cero": {
+  "n": "clips/cero-por-ocho-es-igual-a-cero-vcnyon-n.mp3"
+ },
+ "cero por ocho, cero": {
+  "n": "clips/cero-por-ocho-cero-13da2k-n.mp3"
+ },
+ "¿Cuánto es cero por ocho?": {
+  "n": "clips/cuanto-es-cero-por-ocho-1rqe6gx-n.mp3",
+  "s": "clips/cuanto-es-cero-por-ocho-1rqe6gx-s.mp3"
+ },
+ "cero por nueve es igual a cero": {
+  "n": "clips/cero-por-nueve-es-igual-a-cero-15va3t9-n.mp3"
+ },
+ "cero por nueve, cero": {
+  "n": "clips/cero-por-nueve-cero-1chkxe-n.mp3"
+ },
+ "¿Cuánto es cero por nueve?": {
+  "n": "clips/cuanto-es-cero-por-nueve-1loz0ph-n.mp3",
+  "s": "clips/cuanto-es-cero-por-nueve-1loz0ph-s.mp3"
+ },
+ "cero por diez es igual a cero": {
+  "n": "clips/cero-por-diez-es-igual-a-cero-xgv88m-n.mp3"
+ },
+ "cero por diez, cero": {
+  "n": "clips/cero-por-diez-cero-3iaja3-n.mp3"
+ },
+ "¿Cuánto es cero por diez?": {
+  "n": "clips/cuanto-es-cero-por-diez-1rkg7wi-n.mp3",
+  "s": "clips/cuanto-es-cero-por-diez-1rkg7wi-s.mp3"
+ },
+ "cero por once es igual a cero": {
+  "n": "clips/cero-por-once-es-igual-a-cero-khgykd-n.mp3"
+ },
+ "cero por once, cero": {
+  "n": "clips/cero-por-once-cero-ko2bmq-n.mp3"
+ },
+ "¿Cuánto es cero por once?": {
+  "n": "clips/cuanto-es-cero-por-once-1rql3dn-n.mp3",
+  "s": "clips/cuanto-es-cero-por-once-1rql3dn-s.mp3"
+ },
+ "cero por doce es igual a cero": {
+  "n": "clips/cero-por-doce-es-igual-a-cero-9v0omh-n.mp3"
+ },
+ "cero por doce, cero": {
+  "n": "clips/cero-por-doce-cero-qixxji-n.mp3"
+ },
+ "¿Cuánto es cero por doce?": {
+  "n": "clips/cuanto-es-cero-por-doce-1rkjzu7-n.mp3",
+  "s": "clips/cuanto-es-cero-por-doce-1rkjzu7-s.mp3"
+ },
+ "uno por cero es igual a cero": {
+  "n": "clips/uno-por-cero-es-igual-a-cero-3f9484-n.mp3"
+ },
+ "uno por cero, cero": {
+  "n": "clips/uno-por-cero-cero-j98vyh-n.mp3"
+ },
+ "¿Cuánto es uno por cero?": {
+  "n": "clips/cuanto-es-uno-por-cero-1fsjqfy-n.mp3",
+  "s": "clips/cuanto-es-uno-por-cero-1fsjqfy-s.mp3"
+ },
+ "uno por uno es igual a uno": {
+  "n": "clips/uno-por-uno-es-igual-a-uno-aaye3s-n.mp3"
+ },
+ "uno": {
+  "n": "clips/uno-2hh2-n.mp3"
+ },
+ "uno por uno, uno": {
+  "n": "clips/uno-por-uno-uno-1a5tjoj-n.mp3"
+ },
+ "¿Cuánto es uno por uno?": {
+  "n": "clips/cuanto-es-uno-por-uno-olcgiz-n.mp3",
+  "s": "clips/cuanto-es-uno-por-uno-olcgiz-s.mp3"
+ },
+ "uno por dos es igual a dos": {
+  "n": "clips/uno-por-dos-es-igual-a-dos-1u586g8-n.mp3"
+ },
+ "uno por dos, dos": {
+  "n": "clips/uno-por-dos-dos-1xykaoz-n.mp3"
+ },
+ "dos": {
+  "n": "clips/dos-24w8-n.mp3"
+ },
+ "¿Cuánto es uno por dos?": {
+  "n": "clips/cuanto-es-uno-por-dos-ol1ml5-n.mp3",
+  "s": "clips/cuanto-es-uno-por-dos-ol1ml5-s.mp3"
+ },
+ "uno por tres es igual a tres": {
+  "n": "clips/uno-por-tres-es-igual-a-tres-atppdq-n.mp3"
+ },
+ "uno por tres, tres": {
+  "n": "clips/uno-por-tres-tres-14rtv6r-n.mp3"
+ },
+ "¿Cuánto es uno por tres?": {
+  "n": "clips/cuanto-es-uno-por-tres-1g249td-n.mp3",
+  "s": "clips/cuanto-es-uno-por-tres-1g249td-s.mp3"
+ },
+ "uno por cuatro es igual a cuatro": {
+  "n": "clips/uno-por-cuatro-es-igual-a-cuatro-p3ocmi-n.mp3"
+ },
+ "uno por cuatro, cuatro": {
+  "n": "clips/uno-por-cuatro-cuatro-1adwjgv-n.mp3"
+ },
+ "cuatro": {
+  "n": "clips/cuatro-1cpkx0i-n.mp3"
+ },
+ "¿Cuánto es uno por cuatro?": {
+  "n": "clips/cuanto-es-uno-por-cuatro-1mrg8l7-n.mp3",
+  "s": "clips/cuanto-es-uno-por-cuatro-1mrg8l7-s.mp3"
+ },
+ "uno por cinco es igual a cinco": {
+  "n": "clips/uno-por-cinco-es-igual-a-cinco-1ipsmso-n.mp3"
+ },
+ "uno por cinco, cinco": {
+  "n": "clips/uno-por-cinco-cinco-m4gpwj-n.mp3"
+ },
+ "cinco": {
+  "n": "clips/cinco-1kd0dw-n.mp3"
+ },
+ "¿Cuánto es uno por cinco?": {
+  "n": "clips/cuanto-es-uno-por-cinco-16ymyzx-n.mp3",
+  "s": "clips/cuanto-es-uno-por-cinco-16ymyzx-s.mp3"
+ },
+ "uno por seis es igual a seis": {
+  "n": "clips/uno-por-seis-es-igual-a-seis-1q5jwim-n.mp3"
+ },
+ "uno por seis, seis": {
+  "n": "clips/uno-por-seis-seis-1eoyq4j-n.mp3"
+ },
+ "seis": {
+  "n": "clips/seis-23kzg-n.mp3"
+ },
+ "¿Cuánto es uno por seis?": {
+  "n": "clips/cuanto-es-uno-por-seis-1g1c9cx-n.mp3",
+  "s": "clips/cuanto-es-uno-por-seis-1g1c9cx-s.mp3"
+ },
+ "uno por siete es igual a siete": {
+  "n": "clips/uno-por-siete-es-igual-a-siete-17m6eg-n.mp3"
+ },
+ "uno por siete, siete": {
+  "n": "clips/uno-por-siete-siete-1ypzhr7-n.mp3"
+ },
+ "siete": {
+  "n": "clips/siete-1t5jls-n.mp3"
+ },
+ "¿Cuánto es uno por siete?": {
+  "n": "clips/cuanto-es-uno-por-siete-1ej7ish-n.mp3",
+  "s": "clips/cuanto-es-uno-por-siete-1ej7ish-s.mp3"
+ },
+ "uno por ocho es igual a ocho": {
+  "n": "clips/uno-por-ocho-es-igual-a-ocho-183djq4-n.mp3"
+ },
+ "uno por ocho, ocho": {
+  "n": "clips/uno-por-ocho-ocho-zxwfgh-n.mp3"
+ },
+ "ocho": {
+  "n": "clips/ocho-20ziz-n.mp3"
+ },
+ "¿Cuánto es uno por ocho?": {
+  "n": "clips/cuanto-es-uno-por-ocho-1fz3s6a-n.mp3",
+  "s": "clips/cuanto-es-uno-por-ocho-1fz3s6a-s.mp3"
+ },
+ "uno por nueve es igual a nueve": {
+  "n": "clips/uno-por-nueve-es-igual-a-nueve-15mbqfc-n.mp3"
+ },
+ "tres": {
+  "n": "clips/tres-24hik-n.mp3"
+ },
+ "nueve": {
+  "n": "clips/nueve-1qm8j1-n.mp3"
+ },
+ "¿Cuánto es uno por nueve?": {
+  "s": "clips/cuanto-es-uno-por-nueve-1cckzf8-s.mp3",
+  "n": "clips/cuanto-es-uno-por-nueve-1cckzf8-n.mp3"
+ },
+ "uno por diez es igual a diez": {
+  "n": "clips/uno-por-diez-es-igual-a-diez-1a7dwt6-n.mp3"
+ },
+ "diez": {
+  "n": "clips/diez-1u322-n.mp3"
+ },
+ "uno por diez, diez": {
+  "n": "clips/uno-por-diez-diez-12cms73-n.mp3"
+ },
+ "¿Cuánto es uno por diez?": {
+  "n": "clips/cuanto-es-uno-por-diez-1ft5tlv-n.mp3",
+  "s": "clips/cuanto-es-uno-por-diez-1ft5tlv-s.mp3"
+ },
+ "uno por once es igual a once": {
+  "n": "clips/uno-por-once-es-igual-a-once-x86rmw-n.mp3"
+ },
+ "uno por nueve, nueve": {
+  "n": "clips/uno-por-nueve-nueve-1xrc64j-n.mp3"
+ },
+ "uno por once, once": {
+  "n": "clips/uno-por-once-once-1jilp1p-n.mp3"
+ },
+ "once": {
+  "n": "clips/once-217k1-n.mp3"
+ },
+ "¿Cuánto es uno por once?": {
+  "s": "clips/cuanto-es-uno-por-once-1fzap30-s.mp3",
+  "n": "clips/cuanto-es-uno-por-once-1fzap30-n.mp3"
+ },
+ "uno por doce, doce": {
+  "n": "clips/uno-por-doce-doce-1pdaaud-n.mp3"
+ },
+ "uno por doce es igual a doce": {
+  "n": "clips/uno-por-doce-es-igual-a-doce-mljhkw-n.mp3"
+ },
+ "doce": {
+  "n": "clips/doce-1u7fx-n.mp3"
+ },
+ "¿Cuánto es uno por doce?": {
+  "n": "clips/cuanto-es-uno-por-doce-1ft9ljk-n.mp3",
+  "s": "clips/cuanto-es-uno-por-doce-1ft9ljk-s.mp3"
+ },
+ "dos por cero es igual a cero": {
+  "n": "clips/dos-por-cero-es-igual-a-cero-lytc42-n.mp3"
+ },
+ "dos por cero, cero": {
+  "n": "clips/dos-por-cero-cero-42eywn-n.mp3"
+ },
+ "¿Cuánto es dos por cero?": {
+  "n": "clips/cuanto-es-dos-por-cero-hjlrow-n.mp3",
+  "s": "clips/cuanto-es-dos-por-cero-hjlrow-s.mp3"
+ },
+ "dos por uno es igual a dos": {
+  "n": "clips/dos-por-uno-es-igual-a-dos-xtsvxk-n.mp3"
+ },
+ "¿Cuánto es dos por uno?": {
+  "n": "clips/cuanto-es-dos-por-uno-gm4049-n.mp3",
+  "s": "clips/cuanto-es-dos-por-uno-gm4049-s.mp3"
+ },
+ "dos por dos es igual a cuatro": {
+  "n": "clips/dos-por-dos-es-igual-a-cuatro-1xhee8k-n.mp3"
+ },
+ "dos por dos, cuatro": {
+  "n": "clips/dos-por-dos-cuatro-ilgd6h-n.mp3"
+ },
+ "¿Cuánto es dos por dos?": {
+  "n": "clips/cuanto-es-dos-por-dos-glt66f-n.mp3",
+  "s": "clips/cuanto-es-dos-por-dos-glt66f-s.mp3"
+ },
+ "dos por tres es igual a seis": {
+  "n": "clips/dos-por-tres-es-igual-a-seis-td90qk-n.mp3"
+ },
+ "dos por uno, dos": {
+  "n": "clips/dos-por-uno-dos-134gh7n-n.mp3"
+ },
+ "dos por tres, seis": {
+  "n": "clips/dos-por-tres-seis-pkz1lt-n.mp3"
+ },
+ "¿Cuánto es dos por tres?": {
+  "s": "clips/cuanto-es-dos-por-tres-ht6b2b-s.mp3",
+  "n": "clips/cuanto-es-dos-por-tres-ht6b2b-n.mp3"
+ },
+ "dos por cuatro es igual a ocho": {
+  "n": "clips/dos-por-cuatro-es-igual-a-ocho-kvn47l-n.mp3"
+ },
+ "dos por cuatro, ocho": {
+  "n": "clips/dos-por-cuatro-ocho-p0m6ba-n.mp3"
+ },
+ "¿Cuánto es dos por cuatro?": {
+  "n": "clips/cuanto-es-dos-por-cuatro-xbwyx9-n.mp3",
+  "s": "clips/cuanto-es-dos-por-cuatro-xbwyx9-s.mp3"
+ },
+ "dos por cinco es igual a diez": {
+  "n": "clips/dos-por-cinco-es-igual-a-diez-190vajc-n.mp3"
+ },
+ "dos por cinco, diez": {
+  "n": "clips/dos-por-cinco-diez-mgrdrx-n.mp3"
+ },
+ "¿Cuánto es dos por cinco?": {
+  "n": "clips/cuanto-es-dos-por-cinco-1aq2vbv-n.mp3",
+  "s": "clips/cuanto-es-dos-por-cinco-1aq2vbv-s.mp3"
+ },
+ "dos por seis es igual a doce": {
+  "n": "clips/dos-por-seis-es-igual-a-doce-9nqovx-n.mp3"
+ },
+ "dos por seis, doce": {
+  "n": "clips/dos-por-seis-doce-zhvfj6-n.mp3"
+ },
+ "¿Cuánto es dos por seis?": {
+  "n": "clips/cuanto-es-dos-por-seis-hsealv-n.mp3",
+  "s": "clips/cuanto-es-dos-por-seis-hsealv-s.mp3"
+ },
+ "dos por siete es igual a catorce": {
+  "n": "clips/dos-por-siete-es-igual-a-catorce-5xwtkh-n.mp3"
+ },
+ "dos por siete, catorce": {
+  "n": "clips/dos-por-siete-catorce-e0t7ak-n.mp3"
+ },
+ "catorce": {
+  "n": "clips/catorce-973q6z-n.mp3"
+ },
+ "¿Cuánto es dos por siete?": {
+  "n": "clips/cuanto-es-dos-por-siete-1ianf4f-n.mp3",
+  "s": "clips/cuanto-es-dos-por-siete-1ianf4f-s.mp3"
+ },
+ "dos por ocho es igual a dieciséis": {
+  "n": "clips/dos-por-ocho-es-igual-a-dieciseis-e057yv-n.mp3"
+ },
+ "dos por ocho, dieciséis": {
+  "n": "clips/dos-por-ocho-dieciseis-1ylxdzm-n.mp3"
+ },
+ "dieciséis": {
+  "n": "clips/dieciseis-5icbqe-n.mp3"
+ },
+ "¿Cuánto es dos por ocho?": {
+  "n": "clips/cuanto-es-dos-por-ocho-hq5tf8-n.mp3",
+  "s": "clips/cuanto-es-dos-por-ocho-hq5tf8-s.mp3"
+ },
+ "dos por nueve es igual a dieciocho": {
+  "n": "clips/dos-por-nueve-es-igual-a-dieciocho-1j1q4cq-n.mp3"
+ },
+ "dos por nueve, dieciocho": {
+  "n": "clips/dos-por-nueve-dieciocho-22gqv9-n.mp3"
+ },
+ "dieciocho": {
+  "n": "clips/dieciocho-5i70e9-n.mp3"
+ },
+ "¿Cuánto es dos por nueve?": {
+  "n": "clips/cuanto-es-dos-por-nueve-1g40vr6-n.mp3",
+  "s": "clips/cuanto-es-dos-por-nueve-1g40vr6-s.mp3"
+ },
+ "dos por diez es igual a veinte": {
+  "n": "clips/dos-por-diez-es-igual-a-veinte-8r3qkz-n.mp3"
+ },
+ "dos por diez, veinte": {
+  "n": "clips/dos-por-diez-veinte-xnyni0-n.mp3"
+ },
+ "veinte": {
+  "n": "clips/veinte-1lgs0hx-n.mp3"
+ },
+ "¿Cuánto es dos por diez?": {
+  "n": "clips/cuanto-es-dos-por-diez-hk7uut-n.mp3",
+  "s": "clips/cuanto-es-dos-por-diez-hk7uut-s.mp3"
+ },
+ "veintidós": {
+  "n": "clips/veintidos-1jiq7mj-n.mp3"
+ },
+ "dos por once es igual a veintidós": {
+  "n": "clips/dos-por-once-es-igual-a-veintidos-1tswo6-n.mp3"
+ },
+ "dos por once, veintidós": {
+  "n": "clips/dos-por-once-veintidos-vk8yg1-n.mp3"
+ },
+ "¿Cuánto es dos por once?": {
+  "n": "clips/cuanto-es-dos-por-once-hqcqby-n.mp3",
+  "s": "clips/cuanto-es-dos-por-once-hqcqby-s.mp3"
+ },
+ "dos por doce es igual a veinticuatro": {
+  "n": "clips/dos-por-doce-es-igual-a-veinticuatro-wxn3ak-n.mp3"
+ },
+ "dos por doce, veinticuatro": {
+  "n": "clips/dos-por-doce-veinticuatro-tlt85t-n.mp3"
+ },
+ "veinticuatro": {
+  "n": "clips/veinticuatro-19yq67f-n.mp3"
+ },
+ "¿Cuánto es dos por doce?": {
+  "n": "clips/cuanto-es-dos-por-doce-hkbmsi-n.mp3",
+  "s": "clips/cuanto-es-dos-por-doce-hkbmsi-s.mp3"
+ },
+ "tres por cero es igual a cero": {
+  "n": "clips/tres-por-cero-es-igual-a-cero-1w5lhv2-n.mp3"
+ },
+ "tres por cero, cero": {
+  "n": "clips/tres-por-cero-cero-1o9ll5f-n.mp3"
+ },
+ "¿Cuánto es tres por cero?": {
+  "n": "clips/cuanto-es-tres-por-cero-1uv1jgq-n.mp3",
+  "s": "clips/cuanto-es-tres-por-cero-1uv1jgq-s.mp3"
+ },
+ "tres por uno es igual a tres": {
+  "n": "clips/tres-por-uno-es-igual-a-tres-1v6nq28-n.mp3"
+ },
+ "tres por uno, tres": {
+  "n": "clips/tres-por-uno-tres-1gyko0l-n.mp3"
+ },
+ "¿Cuánto es tres por uno?": {
+  "n": "clips/cuanto-es-tres-por-uno-khvcov-n.mp3",
+  "s": "clips/cuanto-es-tres-por-uno-khvcov-s.mp3"
+ },
+ "tres por dos es igual a seis": {
+  "n": "clips/tres-por-dos-es-igual-a-seis-mhjosy-n.mp3"
+ },
+ "tres por dos, seis": {
+  "n": "clips/tres-por-dos-seis-9dn92v-n.mp3"
+ },
+ "¿Cuánto es tres por dos?": {
+  "n": "clips/cuanto-es-tres-por-dos-khkir1-n.mp3",
+  "s": "clips/cuanto-es-tres-por-dos-khkir1-s.mp3"
+ },
+ "tres por tres es igual a nueve": {
+  "n": "clips/tres-por-tres-es-igual-a-nueve-1x6xzwx-n.mp3"
+ },
+ "¿Cuánto es tres por tres?": {
+  "n": "clips/cuanto-es-tres-por-tres-1v4m2u5-n.mp3",
+  "s": "clips/cuanto-es-tres-por-tres-1v4m2u5-s.mp3"
+ },
+ "tres por cuatro es igual a doce": {
+  "n": "clips/tres-por-cuatro-es-igual-a-doce-dlrjb3-n.mp3"
+ },
+ "tres por cuatro, doce": {
+  "n": "clips/tres-por-cuatro-doce-1dahhb8-n.mp3"
+ },
+ "¿Cuánto es tres por cuatro?": {
+  "n": "clips/cuanto-es-tres-por-cuatro-1e1srdz-n.mp3",
+  "s": "clips/cuanto-es-tres-por-cuatro-1e1srdz-s.mp3"
+ },
+ "tres por cinco es igual a quince": {
+  "n": "clips/tres-por-cinco-es-igual-a-quince-4gz7fx-n.mp3"
+ },
+ "quince": {
+  "n": "clips/quince-1jcclm3-n.mp3"
+ },
+ "tres por cinco, quince": {
+  "n": "clips/tres-por-cinco-quince-18pn5aq-n.mp3"
+ },
+ "¿Cuánto es tres por cinco?": {
+  "s": "clips/cuanto-es-tres-por-cinco-cw6ku9-s.mp3",
+  "n": "clips/cuanto-es-tres-por-cinco-cw6ku9-n.mp3"
+ },
+ "tres por seis es igual a dieciocho": {
+  "n": "clips/tres-por-seis-es-igual-a-dieciocho-1qnlcyd-n.mp3"
+ },
+ "tres por seis, dieciocho": {
+  "n": "clips/tres-por-seis-dieciocho-eqhekw-n.mp3"
+ },
+ "¿Cuánto es tres por seis?": {
+  "n": "clips/cuanto-es-tres-por-seis-1v3u2dp-n.mp3",
+  "s": "clips/cuanto-es-tres-por-seis-1v3u2dp-s.mp3"
+ },
+ "tres por siete es igual a veintiuno": {
+  "n": "clips/tres-por-siete-es-igual-a-veintiuno-1ilhqrj-n.mp3"
+ },
+ "veintiuno": {
+  "n": "clips/veintiuno-1jiqh1p-n.mp3"
+ },
+ "tres por siete, veintiuno": {
+  "n": "clips/tres-por-siete-veintiuno-1o0fcsa-n.mp3"
+ },
+ "¿Cuánto es tres por siete?": {
+  "s": "clips/cuanto-es-tres-por-siete-kgr4mt-s.mp3",
+  "n": "clips/cuanto-es-tres-por-siete-kgr4mt-n.mp3"
+ },
+ "tres por ocho es igual a veinticuatro": {
+  "n": "clips/tres-por-ocho-es-igual-a-veinticuatro-14itz5i-n.mp3"
+ },
+ "¿Cuánto es tres por ocho?": {
+  "n": "clips/cuanto-es-tres-por-ocho-1v1ll72-n.mp3",
+  "s": "clips/cuanto-es-tres-por-ocho-1v1ll72-s.mp3"
+ },
+ "tres por ocho, veinticuatro": {
+  "n": "clips/tres-por-ocho-veinticuatro-1seypjv-n.mp3"
+ },
+ "veintisiete": {
+  "n": "clips/veintisiete-avwy3b-n.mp3"
+ },
+ "tres por nueve es igual a veintisiete": {
+  "n": "clips/tres-por-nueve-es-igual-a-veintisiete-1c18hto-n.mp3"
+ },
+ "tres por nueve, veintisiete": {
+  "n": "clips/tres-por-nueve-veintisiete-13znsaf-n.mp3"
+ },
+ "¿Cuánto es tres por nueve?": {
+  "s": "clips/cuanto-es-tres-por-nueve-ia4l9k-s.mp3",
+  "n": "clips/cuanto-es-tres-por-nueve-ia4l9k-n.mp3"
+ },
+ "tres por diez es igual a treinta": {
+  "n": "clips/tres-por-diez-es-igual-a-treinta-mqd427-n.mp3"
+ },
+ "treinta": {
+  "n": "clips/treinta-1hfx5dl-n.mp3"
+ },
+ "tres por diez, treinta": {
+  "n": "clips/tres-por-diez-treinta-1wafm16-n.mp3"
+ },
+ "¿Cuánto es tres por diez?": {
+  "n": "clips/cuanto-es-tres-por-diez-1uvnmmn-n.mp3",
+  "s": "clips/cuanto-es-tres-por-diez-1uvnmmn-s.mp3"
+ },
+ "tres por once, treinta y tres": {
+  "n": "clips/tres-por-once-treinta-y-tres-5jbnyo-n.mp3"
+ },
+ "tres por once es igual a treinta y tres": {
+  "n": "clips/tres-por-once-es-igual-a-treinta-y-tres-1lsz8yz-n.mp3"
+ },
+ "treinta y tres": {
+  "n": "clips/treinta-y-tres-16orypm-n.mp3"
+ },
+ "¿Cuánto es tres por once?": {
+  "n": "clips/cuanto-es-tres-por-once-1v1si3s-n.mp3",
+  "s": "clips/cuanto-es-tres-por-once-1v1si3s-s.mp3"
+ },
+ "tres por doce, treinta y seis": {
+  "n": "clips/tres-por-doce-treinta-y-seis-1txyjgs-n.mp3"
+ },
+ "tres por doce es igual a treinta y seis": {
+  "n": "clips/tres-por-doce-es-igual-a-treinta-y-seis-1v7hxrb-n.mp3"
+ },
+ "treinta y seis": {
+  "n": "clips/treinta-y-seis-16or26i-n.mp3"
+ },
+ "¿Cuánto es tres por doce?": {
+  "n": "clips/cuanto-es-tres-por-doce-1uvrekc-n.mp3",
+  "s": "clips/cuanto-es-tres-por-doce-1uvrekc-s.mp3"
+ },
+ "cuatro por cero es igual a cero": {
+  "n": "clips/cuatro-por-cero-es-igual-a-cero-3lu2ns-n.mp3"
+ },
+ "cuatro por cero, cero": {
+  "n": "clips/cuatro-por-cero-cero-uaebdp-n.mp3"
+ },
+ "¿Cuánto es cuatro por cero?": {
+  "n": "clips/cuanto-es-cuatro-por-cero-7t2vwg-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-cero-7t2vwg-s.mp3"
+ },
+ "cuatro por uno, cuatro": {
+  "n": "clips/cuatro-por-uno-cuatro-mw2gqp-n.mp3"
+ },
+ "cuatro por uno es igual a cuatro": {
+  "n": "clips/cuatro-por-uno-es-igual-a-cuatro-1cjdogs-n.mp3"
+ },
+ "¿Cuánto es cuatro por uno?": {
+  "n": "clips/cuanto-es-cuatro-por-uno-1gylqtl-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-uno-1gylqtl-s.mp3"
+ },
+ "cuatro por dos es igual a ocho": {
+  "n": "clips/cuatro-por-dos-es-igual-a-ocho-4d3oh3-n.mp3"
+ },
+ "cuatro por dos, ocho": {
+  "n": "clips/cuatro-por-dos-ocho-1kizxxo-n.mp3"
+ },
+ "¿Cuánto es cuatro por dos?": {
+  "n": "clips/cuanto-es-cuatro-por-dos-1gyawvr-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-dos-1gyawvr-s.mp3"
+ },
+ "cuatro por tres es igual a doce": {
+  "n": "clips/cuatro-por-tres-es-igual-a-doce-b00dqr-n.mp3"
+ },
+ "cuatro por tres, doce": {
+  "n": "clips/cuatro-por-tres-doce-1fsp0jc-n.mp3"
+ },
+ "¿Cuánto es cuatro por tres?": {
+  "n": "clips/cuanto-es-cuatro-por-tres-82nf9v-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-tres-82nf9v-s.mp3"
+ },
+ "cuatro por cuatro, dieciséis": {
+  "n": "clips/cuatro-por-cuatro-dieciseis-1b5i0w5-n.mp3"
+ },
+ "cuatro por cuatro es igual a dieciséis": {
+  "n": "clips/cuatro-por-cuatro-es-igual-a-dieciseis-1dgzphm-n.mp3"
+ },
+ "¿Cuánto es cuatro por cuatro?": {
+  "n": "clips/cuanto-es-cuatro-por-cuatro-1gcplct-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-cuatro-1gcplct-s.mp3"
+ },
+ "cuatro por cinco es igual a veinte": {
+  "n": "clips/cuatro-por-cinco-es-igual-a-veinte-1cy2wal-n.mp3"
+ },
+ "cuatro por cinco, veinte": {
+  "n": "clips/cuatro-por-cinco-veinte-1csyftu-n.mp3"
+ },
+ "¿Cuánto es cuatro por cinco?": {
+  "n": "clips/cuanto-es-cuatro-por-cinco-t09pqj-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-cinco-t09pqj-s.mp3"
+ },
+ "cuatro por seis es igual a veinticuatro": {
+  "n": "clips/cuatro-por-seis-es-igual-a-veinticuatro-1jk17kx-n.mp3"
+ },
+ "cuatro por seis, veinticuatro": {
+  "n": "clips/cuatro-por-seis-veinticuatro-x3o0sm-n.mp3"
+ },
+ "¿Cuánto es cuatro por seis?": {
+  "n": "clips/cuanto-es-cuatro-por-seis-81vetf-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-seis-81vetf-s.mp3"
+ },
+ "cuatro por siete, veintiocho": {
+  "n": "clips/cuatro-por-siete-veintiocho-3eyl71-n.mp3"
+ },
+ "cuatro por siete es igual a veintiocho": {
+  "n": "clips/cuatro-por-siete-es-igual-a-veintiocho-1i1p3fs-n.mp3"
+ },
+ "veintiocho": {
+  "n": "clips/veintiocho-gdzaw4-n.mp3"
+ },
+ "¿Cuánto es cuatro por siete?": {
+  "n": "clips/cuanto-es-cuatro-por-siete-10ku9j3-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-siete-10ku9j3-s.mp3"
+ },
+ "cuatro por ocho es igual a treinta y dos": {
+  "n": "clips/cuatro-por-ocho-es-igual-a-treinta-y-dos-1smcvyd-n.mp3"
+ },
+ "treinta y dos": {
+  "n": "clips/treinta-y-dos-zqvkca-n.mp3"
+ },
+ "cuatro por ocho, treinta y dos": {
+  "n": "clips/cuatro-por-ocho-treinta-y-dos-lcydds-n.mp3"
+ },
+ "¿Cuánto es cuatro por ocho?": {
+  "n": "clips/cuanto-es-cuatro-por-ocho-7zmxms-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-ocho-7zmxms-s.mp3"
+ },
+ "cuatro por nueve, treinta y seis": {
+  "n": "clips/cuatro-por-nueve-treinta-y-seis-1ttc28w-n.mp3"
+ },
+ "cuatro por nueve es igual a treinta y seis": {
+  "n": "clips/cuatro-por-nueve-es-igual-a-treinta-y-seis-160na0r-n.mp3"
+ },
+ "¿Cuánto es cuatro por nueve?": {
+  "n": "clips/cuanto-es-cuatro-por-nueve-ye7q5u-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-nueve-ye7q5u-s.mp3"
+ },
+ "tres por tres, nueve": {
+  "n": "clips/tres-por-tres-nueve-1d3gs7g-n.mp3"
+ },
+ "cuatro por diez es igual a cuarenta": {
+  "n": "clips/cuatro-por-diez-es-igual-a-cuarenta-77wh0t-n.mp3"
+ },
+ "cuatro por diez, cuarenta": {
+  "n": "clips/cuatro-por-diez-cuarenta-pkdi8i-n.mp3"
+ },
+ "cuarenta": {
+  "n": "clips/cuarenta-1gtapl-n.mp3"
+ },
+ "¿Cuánto es cuatro por diez?": {
+  "n": "clips/cuanto-es-cuatro-por-diez-7toz2d-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-diez-7toz2d-s.mp3"
+ },
+ "cuatro por once es igual a cuarenta y cuatro": {
+  "n": "clips/cuatro-por-once-es-igual-a-cuarenta-y-cuatro-py07bp-n.mp3"
+ },
+ "cuatro por once, cuarenta y cuatro": {
+  "n": "clips/cuatro-por-once-cuarenta-y-cuatro-flxac0-n.mp3"
+ },
+ "cuarenta y cuatro": {
+  "n": "clips/cuarenta-y-cuatro-jzsqcw-n.mp3"
+ },
+ "¿Cuánto es cuatro por once?": {
+  "n": "clips/cuanto-es-cuatro-por-once-7ztuji-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-once-7ztuji-s.mp3"
+ },
+ "cuatro por doce es igual a cuarenta y ocho": {
+  "n": "clips/cuatro-por-doce-es-igual-a-cuarenta-y-ocho-240ehu-n.mp3"
+ },
+ "cuatro por doce, cuarenta y ocho": {
+  "n": "clips/cuatro-por-doce-cuarenta-y-ocho-v0lhul-n.mp3"
+ },
+ "cuarenta y ocho": {
+  "n": "clips/cuarenta-y-ocho-wjqppl-n.mp3"
+ },
+ "¿Cuánto es cuatro por doce?": {
+  "n": "clips/cuanto-es-cuatro-por-doce-7tsr02-n.mp3",
+  "s": "clips/cuanto-es-cuatro-por-doce-7tsr02-s.mp3"
+ },
+ "cinco por cero es igual a cero": {
+  "n": "clips/cinco-por-cero-es-igual-a-cero-em8q3q-n.mp3"
+ },
+ "cinco por cero, cero": {
+  "n": "clips/cinco-por-cero-cero-posjpn-n.mp3"
+ },
+ "¿Cuánto es cinco por cero?": {
+  "n": "clips/cuanto-es-cinco-por-cero-19rfh98-n.mp3",
+  "s": "clips/cuanto-es-cinco-por-cero-19rfh98-s.mp3"
+ },
+ "cinco por uno es igual a cinco": {
+  "n": "clips/cinco-por-uno-es-igual-a-cinco-142f294-n.mp3"
+ },
+ "cinco por uno, cinco": {
+  "n": "clips/cinco-por-uno-cinco-1890d0j-n.mp3"
+ },
+ "¿Cuánto es cinco por uno?": {
+  "n": "clips/cuanto-es-cinco-por-uno-1rcmoa5-n.mp3",
+  "s": "clips/cuanto-es-cinco-por-uno-1rcmoa5-s.mp3"
+ },
+ "cinco por dos es igual a diez": {
+  "n": "clips/cinco-por-dos-es-igual-a-diez-1wvcixk-n.mp3"
+ },
+ "cinco por dos, diez": {
+  "n": "clips/cinco-por-dos-diez-1kdgq4d-n.mp3"
+ },
+ "¿Cuánto es cinco por dos?": {
+  "n": "clips/cuanto-es-cinco-por-dos-1rcbucb-n.mp3",
+  "s": "clips/cuanto-es-cinco-por-dos-1rcbucb-s.mp3"
+ },
+ "cinco por tres es igual a quince": {
+  "n": "clips/cinco-por-tres-es-igual-a-quince-1r7uarj-n.mp3"
+ },
+ "cinco por tres, quince": {
+  "n": "clips/cinco-por-tres-quince-18ssof8-n.mp3"
+ },
+ "¿Cuánto es cinco por tres?": {
+  "n": "clips/cuanto-es-cinco-por-tres-1a100mn-n.mp3",
+  "s": "clips/cuanto-es-cinco-por-tres-1a100mn-s.mp3"
+ },
+ "cinco por cuatro es igual a veinte": {
+  "n": "clips/cinco-por-cuatro-es-igual-a-veinte-7mf00f-n.mp3"
+ },
+ "cinco por cuatro, veinte": {
+  "n": "clips/cinco-por-cuatro-veinte-vh892s-n.mp3"
  }
 }
