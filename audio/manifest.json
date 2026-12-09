@@ -20108,5 +20108,473 @@
  "¿Cuánto es doce por doce?": {
   "n": "clips/cuanto-es-doce-por-doce-1mr66rh-n.mp3",
   "s": "clips/cuanto-es-doce-por-doce-1mr66rh-s.mp3"
+ },
+ "el león": {
+  "n": "clips/el-leon-16h5bzh-n.mp3"
+ },
+ "la red": {
+  "n": "clips/la-red-1gmu2qu-n.mp3"
+ },
+ "el ratón": {
+  "n": "clips/el-raton-12aq0p3-n.mp3"
+ },
+ "los cazadores": {
+  "n": "clips/los-cazadores-1vyscxs-n.mp3"
+ },
+ "ayudar": {
+  "n": "clips/ayudar-1bu1a2g-n.mp3"
+ },
+ "Un león duerme en el bosque.": {
+  "n": "clips/un-leon-duerme-en-el-bosque-v71ybw-n.mp3",
+  "s": "clips/un-leon-duerme-en-el-bosque-v71ybw-s.mp3"
+ },
+ "Un león duerme en el bosque. Un ratón pequeño pasa por su cara. El león despierta y atrapa al ratón con su pata.": {
+  "n": "clips/un-leon-duerme-en-el-bosque-un-raton-pequeno-pasa-por-su-cara-el-leon-despierta-y-atrapa-al-raton-con-su-pata-21y9yd-n.mp3",
+  "s": "clips/un-leon-duerme-en-el-bosque-un-raton-pequeno-pasa-por-su-cara-el-leon-despierta-y-atrapa-al-raton-con-su-pata-21y9yd-s.mp3"
+ },
+ "duerme": {
+  "n": "clips/duerme-1d6p1qu-n.mp3"
+ },
+ "bosque": {
+  "n": "clips/bosque-1c5jynv-n.mp3"
+ },
+ "Un ratón pequeño pasa por su cara.": {
+  "n": "clips/un-raton-pequeno-pasa-por-su-cara-gc09p0-n.mp3"
+ },
+ "cara": {
+  "n": "clips/cara-1tafh-n.mp3"
+ },
+ "El león despierta y atrapa al ratón con su pata.": {
+  "n": "clips/el-leon-despierta-y-atrapa-al-raton-con-su-pata-1ip8hv1-n.mp3",
+  "s": "clips/el-leon-despierta-y-atrapa-al-raton-con-su-pata-1ip8hv1-s.mp3"
+ },
+ "despierta": {
+  "n": "clips/despierta-utk1yd-n.mp3"
+ },
+ "atrapa": {
+  "n": "clips/atrapa-1br8c9f-n.mp3"
+ },
+ "pata": {
+  "n": "clips/pata-21lb2-n.mp3"
+ },
+ "—¡Por favor, no me comas! —dice el ratón—. Un día te voy a ayudar. El león ríe. Pero el león es bueno y deja ir al ratón.": {
+  "n": "clips/por-favor-no-me-comas-dice-el-raton-un-dia-te-voy-a-ayudar-el-leon-rie-pero-el-leon-es-bueno-y-deja-ir-al-raton-1i1vcqg-n.mp3",
+  "s": "clips/por-favor-no-me-comas-dice-el-raton-un-dia-te-voy-a-ayudar-el-leon-rie-pero-el-leon-es-bueno-y-deja-ir-al-raton-1i1vcqg-s.mp3"
+ },
+ "—¡Por favor, no me comas! —dice el ratón—. Un día te voy a ayudar.": {
+  "n": "clips/por-favor-no-me-comas-dice-el-raton-un-dia-te-voy-a-ayudar-18fkini-n.mp3"
+ },
+ "no me comas": {
+  "n": "clips/no-me-comas-1ik4nl6-n.mp3"
+ },
+ "El león ríe.": {
+  "n": "clips/el-leon-rie-1ss54uv-n.mp3"
+ },
+ "ríe": {
+  "n": "clips/rie-2ia2-n.mp3"
+ },
+ "deja ir": {
+  "n": "clips/deja-ir-plvxld-n.mp3"
+ },
+ "Pero el león es bueno y deja ir al ratón.": {
+  "n": "clips/pero-el-leon-es-bueno-y-deja-ir-al-raton-28tvtb-n.mp3"
+ },
+ "Días después, unos cazadores atrapan al león con una red. El león ruge muy fuerte. El ratón escucha y corre a ayudar. Con sus dientes, el ratón rompe la red. El león está libre.": {
+  "n": "clips/dias-despues-unos-cazadores-atrapan-al-leon-con-una-red-el-leon-ruge-muy-fuerte-el-raton-escucha-y-corre-a-ayudar-con-sus-dientes-el-raton-rompe-la-red-el-leon-esta-libre-b3e21b-n.mp3",
+  "s": "clips/dias-despues-unos-cazadores-atrapan-al-leon-con-una-red-el-leon-ruge-muy-fuerte-el-raton-escucha-y-corre-a-ayudar-con-sus-dientes-el-raton-rompe-la-red-el-leon-esta-libre-b3e21b-s.mp3"
+ },
+ "Días después, unos cazadores atrapan al león con una red.": {
+  "n": "clips/dias-despues-unos-cazadores-atrapan-al-leon-con-una-red-arzm6q-n.mp3"
+ },
+ "cazadores": {
+  "n": "clips/cazadores-14zp8pc-n.mp3"
+ },
+ "atrapan": {
+  "n": "clips/atrapan-1ntxgor-n.mp3"
+ },
+ "red": {
+  "n": "clips/red-2f0x-n.mp3"
+ },
+ "El león ruge muy fuerte.": {
+  "n": "clips/el-leon-ruge-muy-fuerte-1vfpcli-n.mp3",
+  "s": "clips/el-leon-ruge-muy-fuerte-1vfpcli-s.mp3"
+ },
+ "ruge": {
+  "n": "clips/ruge-239sx-n.mp3"
+ },
+ "fuerte": {
+  "n": "clips/fuerte-1e4sap9-n.mp3"
+ },
+ "El ratón escucha y corre a ayudar.": {
+  "n": "clips/el-raton-escucha-y-corre-a-ayudar-khwb64-n.mp3"
+ },
+ "Con sus dientes, el ratón rompe la red.": {
+  "n": "clips/con-sus-dientes-el-raton-rompe-la-red-138dhkf-n.mp3",
+  "s": "clips/con-sus-dientes-el-raton-rompe-la-red-138dhkf-s.mp3"
+ },
+ "dientes": {
+  "n": "clips/dientes-rflh84-n.mp3"
+ },
+ "rompe": {
+  "n": "clips/rompe-1spqrp-n.mp3"
+ },
+ "El león está libre.": {
+  "n": "clips/el-leon-esta-libre-ftf5vs-n.mp3",
+  "s": "clips/el-leon-esta-libre-ftf5vs-s.mp3"
+ },
+ "libre": {
+  "n": "clips/libre-1pax6g-n.mp3"
+ },
+ "—Gracias, amigo —dice el león—. Eres pequeño, pero tienes un gran corazón.": {
+  "n": "clips/gracias-amigo-dice-el-leon-eres-pequeno-pero-tienes-un-gran-corazon-1hxmlqz-n.mp3",
+  "s": "clips/gracias-amigo-dice-el-leon-eres-pequeno-pero-tienes-un-gran-corazon-1hxmlqz-s.mp3"
+ },
+ "corazón": {
+  "n": "clips/corazon-fse63e-n.mp3"
+ },
+ "Había una vez un león grande y fuerte que dormía bajo un árbol.": {
+  "n": "clips/habia-una-vez-un-leon-grande-y-fuerte-que-dormia-bajo-un-arbol-1qfavnc-n.mp3"
+ },
+ "Había una vez un león grande y fuerte que dormía bajo un árbol. Un ratón pequeño pasó corriendo por su cara y lo despertó. El león, enojado, atrapó al ratón con su pata enorme.": {
+  "n": "clips/habia-una-vez-un-leon-grande-y-fuerte-que-dormia-bajo-un-arbol-un-raton-pequeno-paso-corriendo-por-su-cara-y-lo-desperto-el-leon-enojado-atrapo-al-raton-con-su-pata-enorme-1nwvcj0-n.mp3",
+  "s": "clips/habia-una-vez-un-leon-grande-y-fuerte-que-dormia-bajo-un-arbol-un-raton-pequeno-paso-corriendo-por-su-cara-y-lo-desperto-el-leon-enojado-atrapo-al-raton-con-su-pata-enorme-1nwvcj0-s.mp3"
+ },
+ "Había una vez": {
+  "n": "clips/habia-una-vez-hieqog-n.mp3"
+ },
+ "dormía": {
+  "n": "clips/dormia-1d3mkd6-n.mp3"
+ },
+ "despertó": {
+  "n": "clips/desperto-h1534a-n.mp3"
+ },
+ "Un ratón pequeño pasó corriendo por su cara y lo despertó.": {
+  "n": "clips/un-raton-pequeno-paso-corriendo-por-su-cara-y-lo-desperto-10tcxn5-n.mp3"
+ },
+ "El león, enojado, atrapó al ratón con su pata enorme.": {
+  "n": "clips/el-leon-enojado-atrapo-al-raton-con-su-pata-enorme-1qwg383-n.mp3",
+  "s": "clips/el-leon-enojado-atrapo-al-raton-con-su-pata-enorme-1qwg383-s.mp3"
+ },
+ "enojado": {
+  "n": "clips/enojado-18mmvag-n.mp3"
+ },
+ "atrapó": {
+  "n": "clips/atrapo-1br8cdh-n.mp3"
+ },
+ "enorme": {
+  "n": "clips/enorme-1dk2hus-n.mp3"
+ },
+ "—¡Por favor, señor león, no me coma! —gritó el ratón—. Si me deja ir, un día lo voy a ayudar.": {
+  "n": "clips/por-favor-senor-leon-no-me-coma-grito-el-raton-si-me-deja-ir-un-dia-lo-voy-a-ayudar-1i4syls-n.mp3"
+ },
+ "—¡Por favor, señor león, no me coma! —gritó el ratón—. Si me deja ir, un día lo voy a ayudar. El león se rió mucho. ¿Cómo podía un ratón tan pequeño ayudar al rey de la selva? Pero le pareció gracioso y lo dejó ir.": {
+  "n": "clips/por-favor-senor-leon-no-me-coma-grito-el-raton-si-me-deja-ir-un-dia-lo-voy-a-ayudar-el-leon-se-rio-mucho-como-podia-un-raton-tan-pequeno-ayudar-al-rey-de-la-selva-pero-le-parecio-gracioso-y-lo-dejo-ir-5g8f92-n.mp3",
+  "s": "clips/por-favor-senor-leon-no-me-coma-grito-el-raton-si-me-deja-ir-un-dia-lo-voy-a-ayudar-el-leon-se-rio-mucho-como-podia-un-raton-tan-pequeno-ayudar-al-rey-de-la-selva-pero-le-parecio-gracioso-y-lo-dejo-ir-5g8f92-s.mp3"
+ },
+ "no me coma": {
+  "n": "clips/no-me-coma-vjp2qx-n.mp3"
+ },
+ "gritó": {
+  "n": "clips/grito-1mpufx-n.mp3"
+ },
+ "El león se rió mucho.": {
+  "n": "clips/el-leon-se-rio-mucho-1rc638r-n.mp3",
+  "s": "clips/el-leon-se-rio-mucho-1rc638r-s.mp3"
+ },
+ "se rió": {
+  "n": "clips/se-rio-1k0cm32-n.mp3"
+ },
+ "¿Cómo podía un ratón tan pequeño ayudar al rey de la selva?": {
+  "n": "clips/como-podia-un-raton-tan-pequeno-ayudar-al-rey-de-la-selva-p1ebeb-n.mp3"
+ },
+ "rey de la selva": {
+  "n": "clips/rey-de-la-selva-5mzj3-n.mp3"
+ },
+ "Pero le pareció gracioso y lo dejó ir.": {
+  "n": "clips/pero-le-parecio-gracioso-y-lo-dejo-ir-aruquc-n.mp3"
+ },
+ "gracioso": {
+  "n": "clips/gracioso-1gty33-n.mp3"
+ },
+ "le pareció": {
+  "n": "clips/le-parecio-p7dh6q-n.mp3"
+ },
+ "Unos días después, unos cazadores pusieron una red entre los árboles.": {
+  "n": "clips/unos-dias-despues-unos-cazadores-pusieron-una-red-entre-los-arboles-ov3db8-n.mp3"
+ },
+ "Unos días después, unos cazadores pusieron una red entre los árboles. El león cayó en la trampa y no podía moverse. Rugía y rugía, pero la red era muy fuerte.": {
+  "n": "clips/unos-dias-despues-unos-cazadores-pusieron-una-red-entre-los-arboles-el-leon-cayo-en-la-trampa-y-no-podia-moverse-rugia-y-rugia-pero-la-red-era-muy-fuerte-7b1y8r-n.mp3",
+  "s": "clips/unos-dias-despues-unos-cazadores-pusieron-una-red-entre-los-arboles-el-leon-cayo-en-la-trampa-y-no-podia-moverse-rugia-y-rugia-pero-la-red-era-muy-fuerte-7b1y8r-s.mp3"
+ },
+ "El león cayó en la trampa y no podía moverse.": {
+  "n": "clips/el-leon-cayo-en-la-trampa-y-no-podia-moverse-2lth5q-n.mp3",
+  "s": "clips/el-leon-cayo-en-la-trampa-y-no-podia-moverse-2lth5q-s.mp3"
+ },
+ "moverse": {
+  "n": "clips/moverse-kkedoz-n.mp3"
+ },
+ "trampa": {
+  "n": "clips/trampa-1kpoyor-n.mp3"
+ },
+ "Rugía y rugía, pero la red era muy fuerte.": {
+  "n": "clips/rugia-y-rugia-pero-la-red-era-muy-fuerte-a71ja5-n.mp3"
+ },
+ "Rugía": {
+  "n": "clips/rugia-1b848o-n.mp3"
+ },
+ "rugía": {
+  "n": "clips/rugia-1stj88-n.mp3"
+ },
+ "El ratón escuchó los rugidos desde lejos y corrió a buscar a su amigo.": {
+  "n": "clips/el-raton-escucho-los-rugidos-desde-lejos-y-corrio-a-buscar-a-su-amigo-paxewe-n.mp3"
+ },
+ "rugidos": {
+  "n": "clips/rugidos-pjcts3-n.mp3"
+ },
+ "El ratón escuchó los rugidos desde lejos y corrió a buscar a su amigo. Primero miró la red con cuidado. Después empezó a morder las cuerdas con sus dientes pequeños. Al final, la red se rompió y el león quedó libre.": {
+  "n": "clips/el-raton-escucho-los-rugidos-desde-lejos-y-corrio-a-buscar-a-su-amigo-primero-miro-la-red-con-cuidado-despues-empezo-a-morder-las-cuerdas-con-sus-dientes-pequenos-al-final-la-red-se-rompio-y-el-leon-quedo-libre-65mrir-n.mp3",
+  "s": "clips/el-raton-escucho-los-rugidos-desde-lejos-y-corrio-a-buscar-a-su-amigo-primero-miro-la-red-con-cuidado-despues-empezo-a-morder-las-cuerdas-con-sus-dientes-pequenos-al-final-la-red-se-rompio-y-el-leon-quedo-libre-65mrir-s.mp3"
+ },
+ "lejos": {
+  "n": "clips/lejos-1p8j3p-n.mp3"
+ },
+ "Primero miró la red con cuidado.": {
+  "n": "clips/primero-miro-la-red-con-cuidado-11106lk-n.mp3",
+  "s": "clips/primero-miro-la-red-con-cuidado-11106lk-s.mp3"
+ },
+ "con cuidado": {
+  "n": "clips/con-cuidado-wbkfs1-n.mp3"
+ },
+ "Después empezó a morder las cuerdas con sus dientes pequeños.": {
+  "n": "clips/despues-empezo-a-morder-las-cuerdas-con-sus-dientes-pequenos-11s0aoc-n.mp3"
+ },
+ "cuerdas": {
+  "n": "clips/cuerdas-ifsvpz-n.mp3"
+ },
+ "morder": {
+  "n": "clips/morder-1hd0w01-n.mp3"
+ },
+ "Al final, la red se rompió y el león quedó libre.": {
+  "n": "clips/al-final-la-red-se-rompio-y-el-leon-quedo-libre-azlqwd-n.mp3",
+  "s": "clips/al-final-la-red-se-rompio-y-el-leon-quedo-libre-azlqwd-s.mp3"
+ },
+ "se rompió": {
+  "n": "clips/se-rompio-1xz6jmg-n.mp3"
+ },
+ "—Gracias, amiguito —dijo el león—. Hoy aprendí que los pequeños también pueden hacer cosas grandes. Desde ese día, el león y el ratón fueron amigos para siempre.": {
+  "n": "clips/gracias-amiguito-dijo-el-leon-hoy-aprendi-que-los-pequenos-tambien-pueden-hacer-cosas-grandes-desde-ese-dia-el-leon-y-el-raton-fueron-amigos-para-siempre-naqsgr-n.mp3",
+  "s": "clips/gracias-amiguito-dijo-el-leon-hoy-aprendi-que-los-pequenos-tambien-pueden-hacer-cosas-grandes-desde-ese-dia-el-leon-y-el-raton-fueron-amigos-para-siempre-naqsgr-s.mp3"
+ },
+ "—Gracias, amiguito —dijo el león—. Hoy aprendí que los pequeños también pueden hacer cosas grandes.": {
+  "n": "clips/gracias-amiguito-dijo-el-leon-hoy-aprendi-que-los-pequenos-tambien-pueden-hacer-cosas-grandes-1m4307c-n.mp3"
+ },
+ "aprendí": {
+  "n": "clips/aprendi-1lxthqt-n.mp3"
+ },
+ "para siempre": {
+  "n": "clips/para-siempre-fej8kl-n.mp3"
+ },
+ "Desde ese día, el león y el ratón fueron amigos para siempre.": {
+  "n": "clips/desde-ese-dia-el-leon-y-el-raton-fueron-amigos-para-siempre-1s1f5f-n.mp3"
+ },
+ "En una selva lejana vivía un león tan grande y tan fuerte que todos los animales lo llamaban el rey.": {
+  "n": "clips/en-una-selva-lejana-vivia-un-leon-tan-grande-y-tan-fuerte-que-todos-los-animales-lo-llamaban-el-rey-lt14bu-n.mp3"
+ },
+ "lejana": {
+  "n": "clips/lejana-1gqc5r7-n.mp3"
+ },
+ "rey": {
+  "n": "clips/rey-2f1i-n.mp3"
+ },
+ "Una tarde de mucho calor, el león dormía tranquilo a la sombra de un árbol.": {
+  "n": "clips/una-tarde-de-mucho-calor-el-leon-dormia-tranquilo-a-la-sombr-1e7zkbc-n.mp3"
+ },
+ "En una selva lejana vivía un león tan grande y tan fuerte que todos los animales lo llamaban el rey. Una tarde de mucho calor, el león dormía tranquilo a la sombra de un árbol. De pronto, un ratoncito distraído pasó corriendo sobre su nariz y lo despertó.": {
+  "n": "clips/en-una-selva-lejana-vivia-un-leon-tan-grande-y-tan-fuerte-qu-xpbgkl-n.mp3",
+  "s": "clips/en-una-selva-lejana-vivia-un-leon-tan-grande-y-tan-fuerte-qu-xpbgkl-s.mp3"
+ },
+ "sombra": {
+  "n": "clips/sombra-1k77e8w-n.mp3"
+ },
+ "De pronto": {
+  "n": "clips/de-pronto-1hdruuz-n.mp3"
+ },
+ "De pronto, un ratoncito distraído pasó corriendo sobre su nariz y lo despertó.": {
+  "n": "clips/de-pronto-un-ratoncito-distraido-paso-corriendo-sobre-su-nar-ljfuqv-n.mp3"
+ },
+ "distraído": {
+  "n": "clips/distraido-62yg1v-n.mp3"
+ },
+ "nariz": {
+  "n": "clips/nariz-1q9q4w-n.mp3"
+ },
+ "El león abrió los ojos, furioso, y atrapó al ratón con una sola pata.": {
+  "n": "clips/el-leon-abrio-los-ojos-furioso-y-atrapo-al-raton-con-una-sol-1178ba-n.mp3"
+ },
+ "furioso": {
+  "n": "clips/furioso-1qnzjt1-n.mp3"
+ },
+ "El león abrió los ojos, furioso, y atrapó al ratón con una sola pata. —¿Cómo te atreves a despertarme? —rugió—. ¡Te voy a comer de un bocado! —¡Perdóneme, majestad! —suplicó el ratón temblando—. No lo hice a propósito. Si me deja ir, le prometo que algún día le devolveré el favor.": {
+  "n": "clips/el-leon-abrio-los-ojos-furioso-y-atrapo-al-raton-con-una-sol-48kk6u-n.mp3",
+  "s": "clips/el-leon-abrio-los-ojos-furioso-y-atrapo-al-raton-con-una-sol-48kk6u-s.mp3"
+ },
+ "—¿Cómo te atreves a despertarme? —rugió—. ¡Te voy a comer de un bocado!": {
+  "n": "clips/como-te-atreves-a-despertarme-rugio-te-voy-a-comer-de-un-boc-aff5fi-n.mp3"
+ },
+ "te atreves": {
+  "n": "clips/te-atreves-14mutr-n.mp3"
+ },
+ "de un bocado": {
+  "n": "clips/de-un-bocado-1x4j1dq-n.mp3"
+ },
+ "majestad": {
+  "n": "clips/majestad-7moib-n.mp3"
+ },
+ "suplicó": {
+  "n": "clips/suplico-14cr9tn-n.mp3"
+ },
+ "a propósito": {
+  "n": "clips/a-proposito-1lvgxfm-n.mp3"
+ },
+ "—¡Perdóneme, majestad! —suplicó el ratón temblando—. No lo hice a propósito. Si me deja ir, le prometo que algún día le devolveré el favor.": {
+  "n": "clips/perdoneme-majestad-suplico-el-raton-temblando-no-lo-hice-a-p-15uhvmq-n.mp3"
+ },
+ "temblando": {
+  "n": "clips/temblando-q58gri-n.mp3"
+ },
+ "devolveré el favor": {
+  "n": "clips/devolvere-el-favor-10wt93h-n.mp3"
+ },
+ "El león soltó una carcajada.": {
+  "n": "clips/el-leon-solto-una-carcajada-19sw2sk-n.mp3",
+  "s": "clips/el-leon-solto-una-carcajada-19sw2sk-s.mp3"
+ },
+ "El león soltó una carcajada. ¿Un animal tan pequeño prometía ayudar al rey de la selva? La idea le pareció tan graciosa que levantó la pata y dejó escapar al ratón.": {
+  "s": "clips/el-leon-solto-una-carcajada-un-animal-tan-pequeno-prometia-a-1dckp41-s.mp3",
+  "n": "clips/el-leon-solto-una-carcajada-un-animal-tan-pequeno-prometia-a-1dckp41-n.mp3"
+ },
+ "soltó": {
+  "n": "clips/solto-1t9itr-n.mp3"
+ },
+ "carcajada": {
+  "n": "clips/carcajada-1uj3eau-n.mp3"
+ },
+ "graciosa": {
+  "n": "clips/graciosa-1gty2p-n.mp3"
+ },
+ "¿Un animal tan pequeño prometía ayudar al rey de la selva?": {
+  "n": "clips/un-animal-tan-pequeno-prometia-ayudar-al-rey-de-la-selva-l21m61-n.mp3"
+ },
+ "La idea le pareció tan graciosa que levantó la pata y dejó escapar al ratón.": {
+  "n": "clips/la-idea-le-parecio-tan-graciosa-que-levanto-la-pata-y-dejo-e-1nxf8ie-n.mp3"
+ },
+ "escapar": {
+  "n": "clips/escapar-1at40b9-n.mp3"
+ },
+ "Pasaron varias semanas.": {
+  "n": "clips/pasaron-varias-semanas-16cxrhu-n.mp3"
+ },
+ "Pasaron varias semanas. Un grupo de cazadores llegó a la selva y escondió una red enorme entre las ramas. Esa noche, el león cayó en la trampa. Cuanto más luchaba, más se enredaba en las cuerdas. Sus rugidos de rabia y de miedo se escucharon por toda la selva.": {
+  "n": "clips/pasaron-varias-semanas-un-grupo-de-cazadores-llego-a-la-selv-12gpcmz-n.mp3",
+  "s": "clips/pasaron-varias-semanas-un-grupo-de-cazadores-llego-a-la-selv-12gpcmz-s.mp3"
+ },
+ "Un grupo de cazadores llegó a la selva y escondió una red enorme entre las ramas.": {
+  "n": "clips/un-grupo-de-cazadores-llego-a-la-selva-y-escondio-una-red-en-1a48jq7-n.mp3"
+ },
+ "escondió": {
+  "n": "clips/escondio-unv2pm-n.mp3"
+ },
+ "ramas": {
+  "n": "clips/ramas-1sgsls-n.mp3"
+ },
+ "Esa noche, el león cayó en la trampa.": {
+  "n": "clips/esa-noche-el-leon-cayo-en-la-trampa-1h9075c-n.mp3",
+  "s": "clips/esa-noche-el-leon-cayo-en-la-trampa-1h9075c-s.mp3"
+ },
+ "Cuanto más luchaba, más se enredaba en las cuerdas.": {
+  "n": "clips/cuanto-mas-luchaba-mas-se-enredaba-en-las-cuerdas-1bpzzee-n.mp3"
+ },
+ "luchaba": {
+  "n": "clips/luchaba-8fvaia-n.mp3"
+ },
+ "se enredaba": {
+  "n": "clips/se-enredaba-kw8012-n.mp3"
+ },
+ "rabia": {
+  "n": "clips/rabia-1sgkmj-n.mp3"
+ },
+ "Sus rugidos de rabia y de miedo se escucharon por toda la selva.": {
+  "n": "clips/sus-rugidos-de-rabia-y-de-miedo-se-escucharon-por-toda-la-se-gn64r6-n.mp3"
+ },
+ "El ratón reconoció la voz de inmediato y corrió hacia el sonido.": {
+  "n": "clips/el-raton-reconocio-la-voz-de-inmediato-y-corrio-hacia-el-son-jaaiml-n.mp3"
+ },
+ "de inmediato": {
+  "n": "clips/de-inmediato-1vm8zi3-n.mp3"
+ },
+ "Cuando vio al león atrapado, no perdió tiempo.": {
+  "n": "clips/cuando-vio-al-leon-atrapado-no-perdio-tiempo-4cbyjj-n.mp3"
+ },
+ "El ratón reconoció la voz de inmediato y corrió hacia el sonido. Cuando vio al león atrapado, no perdió tiempo. Primero buscó la cuerda más delgada. Después la mordió con paciencia, una y otra vez, hasta cortarla. Luego siguió con la siguiente, y con la siguiente. Al final, la red se abrió y el león salió libre.": {
+  "n": "clips/el-raton-reconocio-la-voz-de-inmediato-y-corrio-hacia-el-son-19ofo4p-n.mp3",
+  "s": "clips/el-raton-reconocio-la-voz-de-inmediato-y-corrio-hacia-el-son-19ofo4p-s.mp3"
+ },
+ "Primero buscó la cuerda más delgada.": {
+  "n": "clips/primero-busco-la-cuerda-mas-delgada-mimpq2-n.mp3",
+  "s": "clips/primero-busco-la-cuerda-mas-delgada-mimpq2-s.mp3"
+ },
+ "delgada": {
+  "n": "clips/delgada-pn4orm-n.mp3"
+ },
+ "Después la mordió con paciencia, una y otra vez, hasta cortarla.": {
+  "n": "clips/despues-la-mordio-con-paciencia-una-y-otra-vez-hasta-cortarl-1i0ndec-n.mp3"
+ },
+ "paciencia": {
+  "n": "clips/paciencia-sx4ssb-n.mp3"
+ },
+ "Luego siguió con la siguiente, y con la siguiente.": {
+  "n": "clips/luego-siguio-con-la-siguiente-y-con-la-siguiente-r0nkih-n.mp3"
+ },
+ "Al final, la red se abrió y el león salió libre.": {
+  "s": "clips/al-final-la-red-se-abrio-y-el-leon-salio-libre-ai8zg6-s.mp3",
+  "n": "clips/al-final-la-red-se-abrio-y-el-leon-salio-libre-ai8zg6-n.mp3"
+ },
+ "—Te reíste de mí porque soy pequeño —dijo el ratón con una sonrisa—, pero hoy un pequeño salvó al rey.": {
+  "n": "clips/te-reiste-de-mi-porque-soy-pequeno-dijo-el-raton-con-una-son-wh9zxk-n.mp3"
+ },
+ "—Te reíste de mí porque soy pequeño —dijo el ratón con una sonrisa—, pero hoy un pequeño salvó al rey. El león bajó la cabeza, agradecido. —Tenías razón, amigo. Nunca más voy a juzgar a nadie por su tamaño. Y desde entonces, el león y el ratón fueron inseparables.": {
+  "n": "clips/te-reiste-de-mi-porque-soy-pequeno-dijo-el-raton-con-una-son-1kupxr0-n.mp3",
+  "s": "clips/te-reiste-de-mi-porque-soy-pequeno-dijo-el-raton-con-una-son-1kupxr0-s.mp3"
+ },
+ "sonrisa": {
+  "n": "clips/sonrisa-11hhsgn-n.mp3"
+ },
+ "salvó": {
+  "n": "clips/salvo-1t0l23-n.mp3"
+ },
+ "El león bajó la cabeza, agradecido.": {
+  "n": "clips/el-leon-bajo-la-cabeza-agradecido-xkm3qd-n.mp3",
+  "s": "clips/el-leon-bajo-la-cabeza-agradecido-xkm3qd-s.mp3"
+ },
+ "bajó": {
+  "n": "clips/bajo-1snd4-n.mp3"
+ },
+ "agradecido": {
+  "n": "clips/agradecido-eryefb-n.mp3"
+ },
+ "juzgar": {
+  "n": "clips/juzgar-1g1byeh-n.mp3"
+ },
+ "—Tenías razón, amigo. Nunca más voy a juzgar a nadie por su tamaño.": {
+  "n": "clips/tenias-razon-amigo-nunca-mas-voy-a-juzgar-a-nadie-por-su-tam-zlxs05-n.mp3"
+ },
+ "tamaño": {
+  "n": "clips/tamano-1kgjyn3-n.mp3"
+ },
+ "inseparables": {
+  "n": "clips/inseparables-19hejyn-n.mp3"
+ },
+ "Y desde entonces, el león y el ratón fueron inseparables.": {
+  "n": "clips/y-desde-entonces-el-leon-y-el-raton-fueron-inseparables-13s2ktm-n.mp3"
  }
 }
