@@ -137,6 +137,12 @@ journal/.)
   - [ ] **D — audio clips for stories** (owner-gated, needs the ElevenLabs
         key): extend tools/generate-audio.mjs with `--cuentos`; until then
         Cuentos speaks via local TTS only and hides audio when no voice.
+        *2026-12-09: tooling built* (`--cuentos`, `--calcula`, `--dry-run`,
+        `--both-speeds`; texts in tools/audio-texts.mjs, guarded by
+        tests/audio-texts.test.mjs). Dry run: Cuentos 906 clips ≈ 50.5k
+        credits (🐢 only where offered) or ≈ 65.3k with both speeds;
+        Calcula 736 clips ≈ 19.2k (≈ 29.9k both speeds). Run awaits the
+        owner's credit go-ahead.
   - [ ] **E — more stories**: Pombo (Rin Rin Renacuajo), Martí (Nené
         traviesa), Quiroga (Las medias de los flamencos), Calleja, and CC BY
         titles (StoryWeaver, Global Storybooks) — each through the validator
