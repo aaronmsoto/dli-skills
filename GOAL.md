@@ -144,6 +144,12 @@ journal/.)
         Calcula 736 clips ≈ 19.2k (≈ 29.9k both speeds). **Calcula clips
         rendered 2026-12-09** (owner: 30k-credit plan, minimum set — 🐢
         only for Escucha). Cuentos run deferred by the owner (≈ 50.5k).
+        *2026-12-09 (owner request): story-by-story runs* —
+        `--cuentos --story <id>`; coverage is all-or-nothing PER STORY
+        (tests/audio-texts.test.mjs). **🦁 leon-raton rendered** (176
+        clips, all 3 levels: paragraphs 🔊+🐢, sentences/read-along,
+        glossary words, key words, vocab, 🎧 Escucha 🔊+🐢; ≈ 9.9k credits).
+        Remaining 4 stories ≈ 40.7k credits (≈ 9.3k–10.7k each).
   - [ ] **E — more stories**: Pombo (Rin Rin Renacuajo), Martí (Nené
         traviesa), Quiroga (Las medias de los flamencos), Calleja, and CC BY
         titles (StoryWeaver, Global Storybooks) — each through the validator

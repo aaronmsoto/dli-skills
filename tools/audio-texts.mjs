@@ -35,10 +35,11 @@ function collector() {
   return { add, list };
 }
 
-export function cuentosTexts() {
+/** All stories, or only `ids` (story ids) — clip runs can go one story at a time. */
+export function cuentosTexts(ids = null) {
   const { add, list } = collector();
   add("Hola");
-  for (const story of STORIES) {
+  for (const story of STORIES.filter((s) => !ids || ids.includes(s.id))) {
     for (const k of story.keyWords ?? []) add(k.es);
     for (const level of story.levels) {
       for (const para of level.paragraphs) {

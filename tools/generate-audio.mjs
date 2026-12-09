@@ -13,6 +13,7 @@
  *   node tools/generate-audio.mjs --sets all         # full dataset
  *   node tools/generate-audio.mjs --stretch          # M26 stretch phrases (all verbs)
  *   node tools/generate-audio.mjs --cuentos          # 📚 Cuentos (stories, glossary, Escucha)
+ *   node tools/generate-audio.mjs --cuentos --story leon-raton   # one story (comma list ok)
  *   node tools/generate-audio.mjs --calcula          # 🔢 Calcula (169 × facts + number words)
  *   add --dry-run to any mode: list what is missing and the credit cost, call nothing
  *
@@ -120,7 +121,10 @@ function hashTag(text) {
   for (const c of text) h = (h * 31 + c.codePointAt(0)) >>> 0;
   return h.toString(36);
 }
-const fileFor = (text, v) => `clips/${slug(text)}-${hashTag(text)}-${v}.mp3`;
+// Slug capped at 60 chars (Cuentos paragraphs would exceed NAME_MAX);
+// the hash is of the FULL text, so names stay unique. Every pre-cap clip's
+// slug is shorter, so existing filenames are unchanged.
+const fileFor = (text, v) => `clips/${slug(text).slice(0, 60).replace(/-$/, "")}-${hashTag(text)}-${v}.mp3`;
 
 // ---- generation ----
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -151,6 +155,7 @@ async function run() {
   const setsArg = args.includes("--sets") ? args[args.indexOf("--sets") + 1] : null;
   const dryRun = args.includes("--dry-run");
   const bothSpeeds = args.includes("--both-speeds");
+  const storyArg = args.includes("--story") ? args[args.indexOf("--story") + 1] : null;
   const ALL = Object.keys(SPEEDS);
   /** [text, variants[]] — Conjuga modes always get both speeds. */
   let jobs = null;
@@ -162,7 +167,12 @@ async function run() {
   } else if (stretchOnly) {
     texts = stretchPhrases();
   } else if (args.includes("--cuentos") || args.includes("--calcula")) {
-    const list = args.includes("--cuentos") ? cuentosTexts() : calculaTexts();
+    const ids = storyArg ? storyArg.split(",") : null;
+    const list = args.includes("--cuentos") ? cuentosTexts(ids) : calculaTexts();
+    if (ids && list.length <= 1) {
+      console.error(`--story: no texts for "${storyArg}" (use story ids, e.g. leon-raton)`);
+      process.exit(1);
+    }
     jobs = list.map(({ text, slow }) => [text, slow || bothSpeeds ? ALL : ["n"]]);
   } else if (setsArg) {
     const ids = setsArg === "all" ? SETS.map((s) => s.id) : setsArg.split(",").map(Number);

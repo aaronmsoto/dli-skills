@@ -11,9 +11,36 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cuentosTexts, calculaTexts, chantLine } from "../tools/audio-texts.mjs";
 import { tableFacts } from "../calcula/js/facts.js";
+import { STORIES } from "../cuentos/js/stories.js";
 import { frase, pregunta, palabra } from "../calcula/js/numeros.js";
 
 const manifest = JSON.parse(readFileSync(new URL("../audio/manifest.json", import.meta.url), "utf8"));
+
+// Coverage is all-or-nothing per Calcula (one run) and per Cuentos STORY
+// (clip runs go one story at a time: --cuentos --story <id>).
+const coverageUnits = [
+  ["calcula", calculaTexts(), "--calcula"],
+  ...STORIES.map((s) => [`cuentos/${s.id}`, cuentosTexts([s.id]), `--cuentos --story ${s.id}`]),
+];
+for (const [name, list, flags] of coverageUnits) {
+  test(`${name}: clip coverage is all-or-nothing`, () => {
+    const own = list.filter((x) => x.text !== "Hola");
+    const have = own.filter((x) => manifest[x.text]?.n).length;
+    // A few short texts can already exist as Conjuga forms (or another story's); a real run covers far more.
+    if (have <= own.length * 0.1) return;
+    const holes = own.filter((x) => !manifest[x.text]?.n || (x.slow && !manifest[x.text]?.s));
+    assert.deepEqual(holes.slice(0, 5).map((x) => x.text), [],
+      `${holes.length} ${name} texts lack clips — run: node tools/generate-audio.mjs ${flags}`);
+  });
+}
+
+test("cuentosTexts(ids) filters by story id and keeps the full list's order", () => {
+  const all = cuentosTexts().map((x) => x.text);
+  const one = cuentosTexts([STORIES[0].id]).map((x) => x.text);
+  assert.ok(one.length > 50 && one.length < all.length);
+  assert.deepEqual(one, all.slice(0, one.length));
+  assert.equal(cuentosTexts(["no-such-story"]).length, 1); // just "Hola"
+});
 
 for (const [name, list] of [["cuentos", cuentosTexts()], ["calcula", calculaTexts()]]) {
   test(`${name}: spoken texts are unique, NFC, trimmed`, () => {
@@ -23,16 +50,6 @@ for (const [name, list] of [["cuentos", cuentosTexts()], ["calcula", calculaText
       assert.equal(t, t.normalize("NFC"), `non-NFC: ${t}`);
       assert.equal(t, t.trim(), `untrimmed: ${JSON.stringify(t)}`);
     }
-  });
-
-  test(`${name}: clip coverage is all-or-nothing`, () => {
-    const own = list.filter((x) => x.text !== "Hola");
-    const have = own.filter((x) => manifest[x.text]?.n).length;
-    // A few short texts can already exist as Conjuga forms; a real run covers far more.
-    if (have <= own.length * 0.1) return;
-    const holes = own.filter((x) => !manifest[x.text]?.n || (x.slow && !manifest[x.text]?.s));
-    assert.deepEqual(holes.slice(0, 5).map((x) => x.text), [],
-      `${holes.length} ${name} texts lack clips — run: node tools/generate-audio.mjs --${name}`);
   });
 }
 
