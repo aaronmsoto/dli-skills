@@ -149,8 +149,10 @@ meanings (the class reads English well — this is RL.3.4 in L2).
 Stars use the shared `starsFor` (3 = 100 %, 2 ≥ 80 %, 1 ≥ 60 %). Story
 total = 45; 🎧 total = 9. Audio gating: `speakable(text)` =
 `ttsAvailable() || hasClip(text)` — never `audioAvailable()` alone (a
-silent 🔊 breaks rule 1; story clips don't exist until the owner's
-ElevenLabs run). Every audio affordance hides when `speakable()` is false
+silent 🔊 breaks rule 1; a story without clips speaks only via a local
+voice). Since 2026-12-09 every v1 story has ElevenLabs clips
+(`node tools/generate-audio.mjs --cuentos --story <id>`; coverage is
+all-or-nothing per story, tests/audio-texts.test.mjs). Every audio affordance hides when `speakable()` is false
 and every activity still works without audio. `say()` honors the sound
 setting; 🎧 Escucha is the one mute exemption.
 
@@ -210,7 +212,6 @@ helpers (`isDue`, `reviewIntervalMs`) drive 🔁 Repasa hoy.
 
 ## 10. Future (not v1)
 
-ElevenLabs clips for story sentences (extend tools/generate-audio.mjs
-with `--cuentos`), Descargas/offline packs, more stories (StoryWeaver
+Descargas/offline packs (story clips shipped 2026-12-09), more stories (StoryWeaver
 CC BY titles, Martí/Pombo/Quiroga/Calleja), a nest-style celebration
 layer, teacher class packs.
