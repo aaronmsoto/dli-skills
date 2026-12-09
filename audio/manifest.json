@@ -21560,5 +21560,486 @@
  },
  "dar las gracias": {
   "n": "clips/dar-las-gracias-1r19vfl-n.mp3"
+ },
+ "el hombre": {
+  "n": "clips/el-hombre-1a7n63s-n.mp3"
+ },
+ "el tigre": {
+  "n": "clips/el-tigre-12byd1o-n.mp3"
+ },
+ "la selva": {
+  "n": "clips/la-selva-7l89ay-n.mp3"
+ },
+ "enfermo": {
+  "n": "clips/enfermo-18hlvu4-n.mp3"
+ },
+ "la ciudad": {
+  "n": "clips/la-ciudad-eoeg6b-n.mp3"
+ },
+ "Un hombre de la ciudad está muy enfermo. El doctor lo manda a vivir a la selva. Allí, el hombre se pone fuerte.": {
+  "n": "clips/un-hombre-de-la-ciudad-esta-muy-enfermo-el-doctor-lo-manda-a-2r2xpp-n.mp3",
+  "s": "clips/un-hombre-de-la-ciudad-esta-muy-enfermo-el-doctor-lo-manda-a-2r2xpp-s.mp3"
+ },
+ "Un hombre de la ciudad está muy enfermo.": {
+  "n": "clips/un-hombre-de-la-ciudad-esta-muy-enfermo-rz42kk-n.mp3"
+ },
+ "El doctor lo manda a vivir a la selva.": {
+  "n": "clips/el-doctor-lo-manda-a-vivir-a-la-selva-1uo5x2c-n.mp3",
+  "s": "clips/el-doctor-lo-manda-a-vivir-a-la-selva-1uo5x2c-s.mp3"
+ },
+ "lo manda": {
+  "n": "clips/lo-manda-1yx6u0q-n.mp3"
+ },
+ "selva": {
+  "n": "clips/selva-1t34w5-n.mp3"
+ },
+ "Allí": {
+  "n": "clips/alli-17szw-n.mp3"
+ },
+ "Allí, el hombre se pone fuerte.": {
+  "n": "clips/alli-el-hombre-se-pone-fuerte-pcllot-n.mp3"
+ },
+ "se pone fuerte": {
+  "n": "clips/se-pone-fuerte-16hmf9l-n.mp3"
+ },
+ "Un día, un tigre ataca a una tortuga gigante.": {
+  "n": "clips/un-dia-un-tigre-ataca-a-una-tortuga-gigante-1qsqctd-n.mp3"
+ },
+ "Un día, un tigre ataca a una tortuga gigante. El hombre grita y el tigre huye. La tortuga está herida. El hombre la cuida en su casa.": {
+  "n": "clips/un-dia-un-tigre-ataca-a-una-tortuga-gigante-el-hombre-grita-ufj913-n.mp3",
+  "s": "clips/un-dia-un-tigre-ataca-a-una-tortuga-gigante-el-hombre-grita-ufj913-s.mp3"
+ },
+ "tigre": {
+  "n": "clips/tigre-1tpdmt-n.mp3"
+ },
+ "ataca": {
+  "n": "clips/ataca-1jg6ek-n.mp3"
+ },
+ "El hombre grita y el tigre huye.": {
+  "s": "clips/el-hombre-grita-y-el-tigre-huye-f1mdh1-s.mp3",
+  "n": "clips/el-hombre-grita-y-el-tigre-huye-f1mdh1-n.mp3"
+ },
+ "tortuga gigante": {
+  "n": "clips/tortuga-gigante-1otvm9h-n.mp3"
+ },
+ "grita": {
+  "n": "clips/grita-1mpubv-n.mp3"
+ },
+ "huye": {
+  "n": "clips/huye-1wwd5-n.mp3"
+ },
+ "La tortuga está herida.": {
+  "n": "clips/la-tortuga-esta-herida-11y33e9-n.mp3"
+ },
+ "herida": {
+  "n": "clips/herida-1euaxrl-n.mp3"
+ },
+ "El hombre la cuida en su casa.": {
+  "n": "clips/el-hombre-la-cuida-en-su-casa-yju4ik-n.mp3",
+  "s": "clips/el-hombre-la-cuida-en-su-casa-yju4ik-s.mp3"
+ },
+ "la cuida": {
+  "n": "clips/la-cuida-7cpoy1-n.mp3"
+ },
+ "Después, el hombre tiene mucha fiebre.": {
+  "n": "clips/despues-el-hombre-tiene-mucha-fiebre-1sr3kw9-n.mp3"
+ },
+ "Después, el hombre tiene mucha fiebre. La tortuga no olvida a su amigo. Lo sube a su espalda y camina muchos días.": {
+  "n": "clips/despues-el-hombre-tiene-mucha-fiebre-la-tortuga-no-olvida-a-8g3aw7-n.mp3",
+  "s": "clips/despues-el-hombre-tiene-mucha-fiebre-la-tortuga-no-olvida-a-8g3aw7-s.mp3"
+ },
+ "fiebre": {
+  "n": "clips/fiebre-1dy6fo3-n.mp3"
+ },
+ "La tortuga no olvida a su amigo.": {
+  "n": "clips/la-tortuga-no-olvida-a-su-amigo-e0vgez-n.mp3",
+  "s": "clips/la-tortuga-no-olvida-a-su-amigo-e0vgez-s.mp3"
+ },
+ "no olvida": {
+  "n": "clips/no-olvida-8zkcuk-n.mp3"
+ },
+ "Lo sube": {
+  "n": "clips/lo-sube-w422rm-n.mp3"
+ },
+ "Lo sube a su espalda y camina muchos días.": {
+  "n": "clips/lo-sube-a-su-espalda-y-camina-muchos-dias-2xqnq1-n.mp3"
+ },
+ "espalda": {
+  "n": "clips/espalda-1b0994a-n.mp3"
+ },
+ "Al final, llegan a la ciudad.": {
+  "n": "clips/al-final-llegan-a-la-ciudad-15xpg06-n.mp3"
+ },
+ "Al final, llegan a la ciudad. El hombre va al hospital y se cura. Cada tarde, él visita a la tortuga en el zoológico.": {
+  "n": "clips/al-final-llegan-a-la-ciudad-el-hombre-va-al-hospital-y-se-cu-160zq0j-n.mp3",
+  "s": "clips/al-final-llegan-a-la-ciudad-el-hombre-va-al-hospital-y-se-cu-160zq0j-s.mp3"
+ },
+ "El hombre va al hospital y se cura.": {
+  "n": "clips/el-hombre-va-al-hospital-y-se-cura-1abfhhw-n.mp3",
+  "s": "clips/el-hombre-va-al-hospital-y-se-cura-1abfhhw-s.mp3"
+ },
+ "se cura": {
+  "n": "clips/se-cura-vjwab3-n.mp3"
+ },
+ "Cada tarde, él visita a la tortuga en el zoológico.": {
+  "n": "clips/cada-tarde-el-visita-a-la-tortuga-en-el-zoologico-uylo2h-n.mp3"
+ },
+ "Cada tarde": {
+  "n": "clips/cada-tarde-1x8ckqp-n.mp3"
+ },
+ "zoológico": {
+  "n": "clips/zoologico-t45pdb-n.mp3"
+ },
+ "Había una vez un hombre que vivía en Buenos Aires.": {
+  "n": "clips/habia-una-vez-un-hombre-que-vivia-en-buenos-aires-1mrcn29-n.mp3",
+  "s": "clips/habia-una-vez-un-hombre-que-vivia-en-buenos-aires-1mrcn29-s.mp3"
+ },
+ "Había una vez un hombre que vivía en Buenos Aires. Un día se puso muy enfermo. —Vaya a vivir a la selva —le dijo el doctor.": {
+  "n": "clips/habia-una-vez-un-hombre-que-vivia-en-buenos-aires-un-dia-se-1knigq4-n.mp3",
+  "s": "clips/habia-una-vez-un-hombre-que-vivia-en-buenos-aires-un-dia-se-1knigq4-s.mp3"
+ },
+ "Un día se puso muy enfermo.": {
+  "n": "clips/un-dia-se-puso-muy-enfermo-1n4h0x-n.mp3"
+ },
+ "se puso muy enfermo": {
+  "n": "clips/se-puso-muy-enfermo-p7g59o-n.mp3"
+ },
+ "—Vaya a vivir a la selva —le dijo el doctor.": {
+  "n": "clips/vaya-a-vivir-a-la-selva-le-dijo-el-doctor-hx54pq-n.mp3"
+ },
+ "Vaya": {
+  "n": "clips/vaya-1kzrn-n.mp3"
+ },
+ "le dijo": {
+  "n": "clips/le-dijo-1yvcslt-n.mp3"
+ },
+ "Entonces se fue a la selva de Misiones.": {
+  "n": "clips/entonces-se-fue-a-la-selva-de-misiones-tafpa0-n.mp3"
+ },
+ "Entonces se fue a la selva de Misiones. Allí vivía solo y comía lo que la selva le daba. Poco a poco, se puso fuerte.": {
+  "n": "clips/entonces-se-fue-a-la-selva-de-misiones-alli-vivia-solo-y-com-1isfnre-n.mp3",
+  "s": "clips/entonces-se-fue-a-la-selva-de-misiones-alli-vivia-solo-y-com-1isfnre-s.mp3"
+ },
+ "se fue": {
+  "n": "clips/se-fue-1k0cdd4-n.mp3"
+ },
+ "lo que la selva le daba": {
+  "n": "clips/lo-que-la-selva-le-daba-js7r95-n.mp3"
+ },
+ "Allí vivía solo y comía lo que la selva le daba.": {
+  "n": "clips/alli-vivia-solo-y-comia-lo-que-la-selva-le-daba-1wr8wff-n.mp3",
+  "s": "clips/alli-vivia-solo-y-comia-lo-que-la-selva-le-daba-1wr8wff-s.mp3"
+ },
+ "Poco a poco": {
+  "n": "clips/poco-a-poco-6uj3en-n.mp3"
+ },
+ "Poco a poco, se puso fuerte.": {
+  "n": "clips/poco-a-poco-se-puso-fuerte-1ug363h-n.mp3"
+ },
+ "se puso fuerte": {
+  "n": "clips/se-puso-fuerte-jp358e-n.mp3"
+ },
+ "Una tarde, vio un tigre que iba a atacar a una tortuga gigante.": {
+  "n": "clips/una-tarde-vio-un-tigre-que-iba-a-atacar-a-una-tortuga-gigant-17qzvdk-n.mp3"
+ },
+ "iba a atacar": {
+  "n": "clips/iba-a-atacar-1rj7ly5-n.mp3"
+ },
+ "Una tarde, vio un tigre que iba a atacar a una tortuga gigante. El hombre gritó y el tigre huyó. La pobre tortuga estaba herida. El hombre la llevó a su casa y le limpió la herida. Pronto, la tortuga se curó.": {
+  "n": "clips/una-tarde-vio-un-tigre-que-iba-a-atacar-a-una-tortuga-gigant-9i89i3-n.mp3",
+  "s": "clips/una-tarde-vio-un-tigre-que-iba-a-atacar-a-una-tortuga-gigant-9i89i3-s.mp3"
+ },
+ "El hombre gritó y el tigre huyó.": {
+  "n": "clips/el-hombre-grito-y-el-tigre-huyo-mlb34l-n.mp3",
+  "s": "clips/el-hombre-grito-y-el-tigre-huyo-mlb34l-s.mp3"
+ },
+ "huyó": {
+  "n": "clips/huyo-1wwh3-n.mp3"
+ },
+ "La pobre tortuga estaba herida.": {
+  "n": "clips/la-pobre-tortuga-estaba-herida-1r5drfe-n.mp3"
+ },
+ "estaba herida": {
+  "n": "clips/estaba-herida-2crcqf-n.mp3"
+ },
+ "El hombre la llevó a su casa y le limpió la herida.": {
+  "n": "clips/el-hombre-la-llevo-a-su-casa-y-le-limpio-la-herida-13tqgq6-n.mp3"
+ },
+ "le limpió la herida": {
+  "n": "clips/le-limpio-la-herida-e8c565-n.mp3"
+ },
+ "Pronto, la tortuga se curó.": {
+  "n": "clips/pronto-la-tortuga-se-curo-1oakh06-n.mp3"
+ },
+ "se curó": {
+  "n": "clips/se-curo-vjwaf5-n.mp3"
+ },
+ "Más tarde, el hombre se enfermó otra vez. Tenía mucha fiebre y no podía caminar.": {
+  "n": "clips/mas-tarde-el-hombre-se-enfermo-otra-vez-tenia-mucha-fiebre-y-1i5dhv8-n.mp3",
+  "s": "clips/mas-tarde-el-hombre-se-enfermo-otra-vez-tenia-mucha-fiebre-y-1i5dhv8-s.mp3"
+ },
+ "Más tarde, el hombre se enfermó otra vez.": {
+  "n": "clips/mas-tarde-el-hombre-se-enfermo-otra-vez-lk2c0y-n.mp3"
+ },
+ "se enfermó": {
+  "n": "clips/se-enfermo-1o2cmci-n.mp3"
+ },
+ "otra vez": {
+  "n": "clips/otra-vez-1kannfj-n.mp3"
+ },
+ "Tenía mucha fiebre y no podía caminar.": {
+  "n": "clips/tenia-mucha-fiebre-y-no-podia-caminar-1x1pl4m-n.mp3",
+  "s": "clips/tenia-mucha-fiebre-y-no-podia-caminar-1x1pl4m-s.mp3"
+ },
+ "no podía caminar": {
+  "n": "clips/no-podia-caminar-tf837j-n.mp3"
+ },
+ "Pero la tortuga no olvidó a su amigo.": {
+  "n": "clips/pero-la-tortuga-no-olvido-a-su-amigo-k8ojob-n.mp3"
+ },
+ "no olvidó": {
+  "n": "clips/no-olvido-8zkcym-n.mp3"
+ },
+ "—Ahora yo te voy a ayudar —dijo.": {
+  "n": "clips/ahora-yo-te-voy-a-ayudar-dijo-d560rb-n.mp3"
+ },
+ "Pero la tortuga no olvidó a su amigo. —Ahora yo te voy a ayudar —dijo. Primero, subió al hombre a su caparazón y lo ató con lianas. Después, caminó días y días hacia la ciudad. Le daba agua y casi no descansaba. Al final, un ratoncito le dijo: —¡Ya llegaste a Buenos Aires!": {
+  "n": "clips/pero-la-tortuga-no-olvido-a-su-amigo-ahora-yo-te-voy-a-ayuda-714j7m-n.mp3",
+  "s": "clips/pero-la-tortuga-no-olvido-a-su-amigo-ahora-yo-te-voy-a-ayuda-714j7m-s.mp3"
+ },
+ "Primero, subió al hombre a su caparazón y lo ató con lianas.": {
+  "n": "clips/primero-subio-al-hombre-a-su-caparazon-y-lo-ato-con-lianas-1269gck-n.mp3"
+ },
+ "caparazón": {
+  "n": "clips/caparazon-10hey8n-n.mp3"
+ },
+ "lianas": {
+  "n": "clips/lianas-1gsdul8-n.mp3"
+ },
+ "lo ató": {
+  "n": "clips/lo-ato-1guiuwz-n.mp3"
+ },
+ "Después, caminó días y días hacia la ciudad.": {
+  "n": "clips/despues-camino-dias-y-dias-hacia-la-ciudad-1cquzji-n.mp3",
+  "s": "clips/despues-camino-dias-y-dias-hacia-la-ciudad-1cquzji-s.mp3"
+ },
+ "hacia": {
+  "n": "clips/hacia-1mynfm-n.mp3"
+ },
+ "Le daba agua y casi no descansaba.": {
+  "n": "clips/le-daba-agua-y-casi-no-descansaba-1t7fc0o-n.mp3"
+ },
+ "ratoncito": {
+  "n": "clips/ratoncito-8jcen9-n.mp3"
+ },
+ "descansaba": {
+  "n": "clips/descansaba-1eokv4b-n.mp3"
+ },
+ "Al final, un ratoncito le dijo: —¡Ya llegaste a Buenos Aires!": {
+  "n": "clips/al-final-un-ratoncito-le-dijo-ya-llegaste-a-buenos-aires-dk6ya8-n.mp3"
+ },
+ "Ya llegaste": {
+  "n": "clips/ya-llegaste-1dg4dh9-n.mp3"
+ },
+ "El hombre fue al hospital y se curó. La tortuga se quedó a vivir en el zoológico. Cada tarde, su amigo la visitaba con frutas.": {
+  "n": "clips/el-hombre-fue-al-hospital-y-se-curo-la-tortuga-se-quedo-a-vi-1kduq7x-n.mp3",
+  "s": "clips/el-hombre-fue-al-hospital-y-se-curo-la-tortuga-se-quedo-a-vi-1kduq7x-s.mp3"
+ },
+ "El hombre fue al hospital y se curó.": {
+  "n": "clips/el-hombre-fue-al-hospital-y-se-curo-imba4n-n.mp3"
+ },
+ "La tortuga se quedó a vivir en el zoológico.": {
+  "n": "clips/la-tortuga-se-quedo-a-vivir-en-el-zoologico-2iyyl5-n.mp3",
+  "s": "clips/la-tortuga-se-quedo-a-vivir-en-el-zoologico-2iyyl5-s.mp3"
+ },
+ "se quedó": {
+  "n": "clips/se-quedo-1iy10si-n.mp3"
+ },
+ "Cada tarde, su amigo la visitaba con frutas.": {
+  "n": "clips/cada-tarde-su-amigo-la-visitaba-con-frutas-u544xb-n.mp3"
+ },
+ "Un invierno se enfermó y se puso tan débil que apenas podía caminar.": {
+  "n": "clips/un-invierno-se-enfermo-y-se-puso-tan-debil-que-apenas-podia-1u2nkpx-n.mp3"
+ },
+ "Había una vez un hombre que vivía en Buenos Aires. Un invierno se enfermó y se puso tan débil que apenas podía caminar. —Necesita aire puro y sol —le dijo el médico—. Váyase a vivir a la selva.": {
+  "n": "clips/habia-una-vez-un-hombre-que-vivia-en-buenos-aires-un-inviern-1t4bvxq-n.mp3",
+  "s": "clips/habia-una-vez-un-hombre-que-vivia-en-buenos-aires-un-inviern-1t4bvxq-s.mp3"
+ },
+ "invierno": {
+  "n": "clips/invierno-afo3ba-n.mp3"
+ },
+ "débil": {
+  "n": "clips/debil-1n6ajk-n.mp3"
+ },
+ "apenas": {
+  "n": "clips/apenas-1bot4cq-n.mp3"
+ },
+ "aire puro": {
+  "n": "clips/aire-puro-1p7tt3-n.mp3"
+ },
+ "—Necesita aire puro y sol —le dijo el médico—. Váyase a vivir a la selva.": {
+  "n": "clips/necesita-aire-puro-y-sol-le-dijo-el-medico-vayase-a-vivir-a-1apm0ve-n.mp3"
+ },
+ "Váyase": {
+  "n": "clips/vayase-187sjl1-n.mp3"
+ },
+ "Así llegó a la selva de Misiones, donde los árboles eran altísimos.": {
+  "n": "clips/asi-llego-a-la-selva-de-misiones-donde-los-arboles-eran-alti-3igesu-n.mp3"
+ },
+ "altísimos": {
+  "n": "clips/altisimos-154alg7-n.mp3"
+ },
+ "Así llegó a la selva de Misiones, donde los árboles eran altísimos. Allí vivía solo en una casita y comía lo que la selva le daba. Poco a poco, el sol y el aire puro le devolvieron la fuerza.": {
+  "n": "clips/asi-llego-a-la-selva-de-misiones-donde-los-arboles-eran-alti-1dhsu2c-n.mp3",
+  "s": "clips/asi-llego-a-la-selva-de-misiones-donde-los-arboles-eran-alti-1dhsu2c-s.mp3"
+ },
+ "casita": {
+  "n": "clips/casita-1cewash-n.mp3"
+ },
+ "Allí vivía solo en una casita y comía lo que la selva le daba.": {
+  "n": "clips/alli-vivia-solo-en-una-casita-y-comia-lo-que-la-selva-le-dab-f2xuaj-n.mp3"
+ },
+ "Poco a poco, el sol y el aire puro le devolvieron la fuerza.": {
+  "n": "clips/poco-a-poco-el-sol-y-el-aire-puro-le-devolvieron-la-fuerza-1hzrojl-n.mp3"
+ },
+ "le devolvieron la fuerza": {
+  "n": "clips/le-devolvieron-la-fuerza-1zw0o-n.mp3"
+ },
+ "Una tarde, mientras caminaba entre los árboles, oyó un ruido extraño.": {
+  "n": "clips/una-tarde-mientras-caminaba-entre-los-arboles-oyo-un-ruido-e-yhb4wc-n.mp3"
+ },
+ "Una tarde, mientras caminaba entre los árboles, oyó un ruido extraño. Un tigre enorme estaba a punto de atacar a una tortuga gigante. El hombre gritó con todas sus fuerzas y el tigre, asustado, huyó. La tortuga estaba herida y no podía moverse.": {
+  "n": "clips/una-tarde-mientras-caminaba-entre-los-arboles-oyo-un-ruido-e-qsttv7-n.mp3",
+  "s": "clips/una-tarde-mientras-caminaba-entre-los-arboles-oyo-un-ruido-e-qsttv7-s.mp3"
+ },
+ "mientras caminaba": {
+  "n": "clips/mientras-caminaba-116gj1z-n.mp3"
+ },
+ "ruido extraño": {
+  "n": "clips/ruido-extrano-dlwgtb-n.mp3"
+ },
+ "Un tigre enorme estaba a punto de atacar a una tortuga gigante.": {
+  "n": "clips/un-tigre-enorme-estaba-a-punto-de-atacar-a-una-tortuga-gigan-1nkg62a-n.mp3"
+ },
+ "a punto de": {
+  "n": "clips/a-punto-de-xyq664-n.mp3"
+ },
+ "con todas sus fuerzas": {
+  "n": "clips/con-todas-sus-fuerzas-s2a7q6-n.mp3"
+ },
+ "asustado": {
+  "n": "clips/asustado-1u0pfd4-n.mp3"
+ },
+ "El hombre gritó con todas sus fuerzas y el tigre, asustado, huyó.": {
+  "n": "clips/el-hombre-grito-con-todas-sus-fuerzas-y-el-tigre-asustado-hu-rukpt3-n.mp3"
+ },
+ "La tortuga estaba herida y no podía moverse.": {
+  "n": "clips/la-tortuga-estaba-herida-y-no-podia-moverse-qg0zfc-n.mp3",
+  "s": "clips/la-tortuga-estaba-herida-y-no-podia-moverse-qg0zfc-s.mp3"
+ },
+ "no podía moverse": {
+  "n": "clips/no-podia-moverse-14wh7sd-n.mp3"
+ },
+ "El hombre la llevó con mucho esfuerzo hasta su casita.": {
+  "n": "clips/el-hombre-la-llevo-con-mucho-esfuerzo-hasta-su-casita-w8oh18-n.mp3"
+ },
+ "Todos los días le limpiaba la herida, le ponía vendas y le daba hojas frescas.": {
+  "n": "clips/todos-los-dias-le-limpiaba-la-herida-le-ponia-vendas-y-le-da-q5h3oz-n.mp3"
+ },
+ "El hombre la llevó con mucho esfuerzo hasta su casita. Todos los días le limpiaba la herida, le ponía vendas y le daba hojas frescas. Pasaron semanas, y la tortuga se curó por completo. Pero un día, el hombre se enfermó otra vez. Tenía una fiebre terrible y estaba completamente solo.": {
+  "n": "clips/el-hombre-la-llevo-con-mucho-esfuerzo-hasta-su-casita-todos-1gdyezd-n.mp3",
+  "s": "clips/el-hombre-la-llevo-con-mucho-esfuerzo-hasta-su-casita-todos-1gdyezd-s.mp3"
+ },
+ "limpiaba": {
+  "n": "clips/limpiaba-jd2913-n.mp3"
+ },
+ "vendas": {
+  "n": "clips/vendas-1lguzkn-n.mp3"
+ },
+ "hojas frescas": {
+  "n": "clips/hojas-frescas-1rgg0c0-n.mp3"
+ },
+ "por completo": {
+  "n": "clips/por-completo-7btcog-n.mp3"
+ },
+ "Pasaron semanas, y la tortuga se curó por completo.": {
+  "n": "clips/pasaron-semanas-y-la-tortuga-se-curo-por-completo-1fquvot-n.mp3"
+ },
+ "Pero un día, el hombre se enfermó otra vez.": {
+  "n": "clips/pero-un-dia-el-hombre-se-enfermo-otra-vez-1chyxr0-n.mp3",
+  "s": "clips/pero-un-dia-el-hombre-se-enfermo-otra-vez-1chyxr0-s.mp3"
+ },
+ "Tenía una fiebre terrible y estaba completamente solo.": {
+  "n": "clips/tenia-una-fiebre-terrible-y-estaba-completamente-solo-84pdsp-n.mp3"
+ },
+ "completamente solo": {
+  "n": "clips/completamente-solo-uv9dvx-n.mp3"
+ },
+ "Entonces la tortuga, que nunca había olvidado la bondad del hombre, tomó una decisión.": {
+  "n": "clips/entonces-la-tortuga-que-nunca-habia-olvidado-la-bondad-del-h-1w2298d-n.mp3"
+ },
+ "bondad": {
+  "n": "clips/bondad-1c5ghly-n.mp3"
+ },
+ "Entonces la tortuga, que nunca había olvidado la bondad del hombre, tomó una decisión. Con gran esfuerzo, lo subió a su caparazón y lo ató con lianas. Caminó días y semanas, y cargaba agua en una cáscara para darle de beber. Casi no dormía, pero nunca se detuvo.": {
+  "n": "clips/entonces-la-tortuga-que-nunca-habia-olvidado-la-bondad-del-h-1cdw24l-n.mp3",
+  "s": "clips/entonces-la-tortuga-que-nunca-habia-olvidado-la-bondad-del-h-1cdw24l-s.mp3"
+ },
+ "tomó una decisión": {
+  "n": "clips/tomo-una-decision-12vgj5b-n.mp3"
+ },
+ "Con gran esfuerzo, lo subió a su caparazón y lo ató con lianas.": {
+  "n": "clips/con-gran-esfuerzo-lo-subio-a-su-caparazon-y-lo-ato-con-liana-1bwlaa8-n.mp3"
+ },
+ "Caminó días y semanas, y cargaba agua en una cáscara para darle de beber.": {
+  "n": "clips/camino-dias-y-semanas-y-cargaba-agua-en-una-cascara-para-dar-scl6cr-n.mp3"
+ },
+ "cargaba": {
+  "n": "clips/cargaba-95uoh9-n.mp3"
+ },
+ "cáscara": {
+  "n": "clips/cascara-1xs3jz6-n.mp3"
+ },
+ "darle de beber": {
+  "n": "clips/darle-de-beber-v6j02n-n.mp3"
+ },
+ "Casi no dormía, pero nunca se detuvo.": {
+  "n": "clips/casi-no-dormia-pero-nunca-se-detuvo-ojvgx9-n.mp3",
+  "s": "clips/casi-no-dormia-pero-nunca-se-detuvo-ojvgx9-s.mp3"
+ },
+ "se detuvo": {
+  "n": "clips/se-detuvo-1r76gzt-n.mp3"
+ },
+ "Al fin, cuando ya no tenía fuerzas, vio las luces de la ciudad.": {
+  "n": "clips/al-fin-cuando-ya-no-tenia-fuerzas-vio-las-luces-de-la-ciudad-1vl9tqi-n.mp3"
+ },
+ "fuerzas": {
+  "n": "clips/fuerzas-1qh06pc-n.mp3"
+ },
+ "luces": {
+  "n": "clips/luces-1pilgo-n.mp3"
+ },
+ "—¿Adónde vas? —le preguntó un ratoncito—. ¡Ya estás en Buenos Aires!": {
+  "n": "clips/adonde-vas-le-pregunto-un-ratoncito-ya-estas-en-buenos-aires-cck1zv-n.mp3"
+ },
+ "Al fin, cuando ya no tenía fuerzas, vio las luces de la ciudad. —¿Adónde vas? —le preguntó un ratoncito—. ¡Ya estás en Buenos Aires! Llevaron al hombre a un hospital, y en pocas semanas se curó. Desde entonces, la tortuga vivió en el zoológico, y cada tarde su amigo la visitaba con frutas. Los dos sabían que un favor, cuando nace del corazón, siempre encuentra el camino de regreso.": {
+  "n": "clips/al-fin-cuando-ya-no-tenia-fuerzas-vio-las-luces-de-la-ciudad-rko2s2-n.mp3",
+  "s": "clips/al-fin-cuando-ya-no-tenia-fuerzas-vio-las-luces-de-la-ciudad-rko2s2-s.mp3"
+ },
+ "Llevaron al hombre a un hospital, y en pocas semanas se curó.": {
+  "n": "clips/llevaron-al-hombre-a-un-hospital-y-en-pocas-semanas-se-curo-10xdymq-n.mp3",
+  "s": "clips/llevaron-al-hombre-a-un-hospital-y-en-pocas-semanas-se-curo-10xdymq-s.mp3"
+ },
+ "nace del corazón": {
+  "n": "clips/nace-del-corazon-1c76tbu-n.mp3"
+ },
+ "Desde entonces, la tortuga vivió en el zoológico, y cada tarde su amigo la visitaba con frutas.": {
+  "n": "clips/desde-entonces-la-tortuga-vivio-en-el-zoologico-y-cada-tarde-1rcuwl1-n.mp3"
+ },
+ "Los dos sabían que un favor, cuando nace del corazón, siempre encuentra el camino de regreso.": {
+  "n": "clips/los-dos-sabian-que-un-favor-cuando-nace-del-corazon-siempre-1ef5dh6-n.mp3"
+ },
+ "camino de regreso": {
+  "n": "clips/camino-de-regreso-b22bm1-n.mp3"
  }
 }

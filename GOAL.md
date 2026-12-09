@@ -150,9 +150,10 @@ journal/.)
         clips, all 3 levels: paragraphs 🔊+🐢, sentences/read-along,
         glossary words, key words, vocab, 🎧 Escucha 🔊+🐢; ≈ 9.9k credits).
         **🐢 liebre-tortuga + 👵 pobre-viejecita rendered** the same day
-        (370 clips, ≈ 20.0k credits). Remaining: tortuga-gigante ≈ 10.1k,
-        muneca-negra ≈ 10.5k (≈ 20.6k; exceeds the plan's balance until
-        the next monthly reset).
+        (370 clips, ≈ 20.0k credits). **🐢 tortuga-gigante rendered**
+        (181 clips, ≈ 10.1k). Remaining: muneca-negra ≈ 10.5k — then D
+        is done. (ElevenLabs' usage counters lag by hours; trust the
+        tool's own per-run credit totals.)
   - [ ] **E — more stories**: Pombo (Rin Rin Renacuajo), Martí (Nené
         traviesa), Quiroga (Las medias de los flamencos), Calleja, and CC BY
         titles (StoryWeaver, Global Storybooks) — each through the validator
