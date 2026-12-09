@@ -134,7 +134,7 @@ journal/.)
         screens, so the /conjuga/ move changes nothing historically.
         Clients already send the new names (dropped with 204 until the
         redeploy). **Owner:** `npx wrangler deploy` from server/ (README).
-  - [ ] **D — audio clips for stories** (owner-gated, needs the ElevenLabs
+  - [x] **D — audio clips for stories** (owner-gated, needs the ElevenLabs
         key): extend tools/generate-audio.mjs with `--cuentos`; until then
         Cuentos speaks via local TTS only and hides audio when no voice.
         *2026-12-09: tooling built* (`--cuentos`, `--calcula`, `--dry-run`,
@@ -151,9 +151,12 @@ journal/.)
         glossary words, key words, vocab, 🎧 Escucha 🔊+🐢; ≈ 9.9k credits).
         **🐢 liebre-tortuga + 👵 pobre-viejecita rendered** the same day
         (370 clips, ≈ 20.0k credits). **🐢 tortuga-gigante rendered**
-        (181 clips, ≈ 10.1k). Remaining: muneca-negra ≈ 10.5k — then D
-        is done. (ElevenLabs' usage counters lag by hours; trust the
-        tool's own per-run credit totals.)
+        (181 clips, ≈ 10.1k). **🧸 muneca-negra rendered** (179 clips,
+        ≈ 10.5k) — **D done 2026-12-09: all 5 stories, 916 clips,
+        ≈ 50.5k credits.** New stories (E) need a
+        `--cuentos --story <id>` run (≈ 9–11k credits each; the per-story
+        coverage test enforces all-or-nothing). (ElevenLabs' usage
+        counters lag by hours; trust the tool's own per-run totals.)
   - [ ] **E — more stories**: Pombo (Rin Rin Renacuajo), Martí (Nené
         traviesa), Quiroga (Las medias de los flamencos), Calleja, and CC BY
         titles (StoryWeaver, Global Storybooks) — each through the validator
