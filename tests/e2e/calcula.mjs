@@ -82,7 +82,15 @@ async function screenChecks(name, p = page) {
 }
 const store = (p = page) => p.evaluate(() => JSON.parse(localStorage.getItem("calcula.v1") || "{}"));
 // storage is read at module load → reload after any direct storage write
-const seed = async (data, p = page) => { await p.evaluate((d) => localStorage.setItem("calcula.v1", JSON.stringify(d)), data); await p.reload(); };
+// Seed from the neutral home route: reloading an activity route would re-run
+// that screen on boot (e.g. Tarjetas records a visit) and overwrite the seed.
+const seed = async (data, p = page) => {
+  await p.evaluate(() => { location.hash = "#/"; });
+  await p.waitForFunction(() => location.hash === "#/");
+  await p.evaluate((d) => localStorage.setItem("calcula.v1", JSON.stringify(d)), data);
+  await p.reload();
+  await p.waitForSelector(".site-footer");
+};
 const echoText = (loc) => loc.evaluate((e) => e.textContent.replace(/\s+/g, " ").trim());
 const currentFact = async (p = page, sel = ".ca-prompt") => parseFactId(await p.locator(sel).first().getAttribute("data-fact"));
 
@@ -371,8 +379,11 @@ await go("#/juego/3/elige");
   await screenChecks("elige-results");
   // CW-7: ▶️ Sigue — the table just played, its next step (Tarjetas: never opened since the reset)
   await go("#/");
+  // wait for the Sigue card's text to render (hash routing re-renders after the
+  // footer from the previous screen already matched go()'s wait)
+  await page.waitForSelector('.ca-sigue:has-text("Sigue con la tabla del 3")', { timeout: 5000 }).catch(() => {});
   const sig = page.locator(".ca-sigue");
-  if ((await sig.getAttribute("data-table")) !== "3" || (await sig.getAttribute("data-act")) !== "tarjetas" || !(await sig.innerText()).includes("Sigue con la tabla del 3")) fail(`home: ▶️ Sigue card, got ${await sig.count() ? await sig.innerText() : "none"}`);
+  if ((await sig.getAttribute("data-table")) !== "3" || (await sig.getAttribute("data-act")) !== "tarjetas" || !(await sig.innerText()).includes("Sigue con la tabla del 3")) fail(`home: ▶️ Sigue card, got ${await sig.count() ? await sig.innerText() : "none"} | count=${await sig.count()} | url=${page.url()} | html=${await page.evaluate(() => [...document.querySelectorAll(".ca-sigue")].map((n) => n.outerHTML).join(" ¦ "))} | h1=${await page.locator("h1").first().innerText().catch(() => "?")}`);
   if (await page.locator(".start-here").count()) fail("home: ¡Empieza aquí! only when nothing has been played");
   await go("#/juego/3/elige");
   await playRound(page, "choice");
@@ -830,6 +841,63 @@ await go("#/informe");
   await dark.screenshot({ path: `${SHOTS}/calcula-dark-mapa.png`, fullPage: true });
   await dark.close();
   ok("dark mode: Prado dark tokens");
+}
+
+
+// Real-Chrome-like speech stub: voices arrive LATE (getVoices() → [] until a
+// voiceschanged event), optional "end" never fires, cancel() calls counted.
+const lateVoiceStub = ({ delay = 400, fireEnd = true } = {}) => `(() => {
+  const fakeVoice = { lang: "es-MX", localService: true, name: "Fake ES" };
+  let voices = [];
+  const listeners = [];
+  window.__spoken = []; window.__cancels = 0;
+  const synth = {
+    speaking: false, pending: false,
+    getVoices: () => voices,
+    addEventListener: (ev, fn) => { if (ev === "voiceschanged") listeners.push(fn); },
+    removeEventListener: (ev, fn) => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); },
+    cancel: () => { window.__cancels++; },
+    resume: () => {},
+    speak: (u) => { window.__spoken.push({ text: u.text, at: Date.now() }); ${fireEnd ? "setTimeout(() => u._cbs?.end?.(), 0);" : ""} },
+  };
+  Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; this._cbs = {}; this.addEventListener = (ev, fn) => { this._cbs[ev] = fn; }; };
+  setTimeout(() => { voices = [fakeVoice]; for (const fn of listeners.slice()) fn(); }, ${delay});
+})()`;
+
+// ---------- audio regression (2026-12-02): late voices, lost "end" events ----------
+{
+  // (a) voices arrive 400 ms after load — audio UI must appear without navigating
+  const late = await newVoiceless();
+  await late.addInitScript(lateVoiceStub({ delay: 400 }));
+  await go("#/estudia/3", late);
+  await late.waitForSelector(".ca-rows .ca-say", { timeout: 5000 }).catch(() => {});
+  if ((await late.locator(".ca-rows .ca-say").count()) !== 13) fail("audio: Estudia 🔊 must appear when voices load late (Chrome)");
+  if (!(await late.locator(".ca-chant").count())) fail("audio: 🎶 chant must appear when voices load late");
+  await go("#/tabla/3", late);
+  if (!(await late.locator('.ca-acts [data-act="escucha"]').count())) fail("audio: 🎧 Escucha card must appear when voices load late");
+  // (c) a tap while idle must not cancel() first (Chrome drops the next utterance)
+  await go("#/estudia/3", late);
+  await late.waitForSelector(".ca-rows .ca-say");
+  await late.evaluate(() => { window.__cancels = 0; window.__spoken = []; });
+  await late.locator(".ca-rows .ca-say").nth(4).click();
+  const tap = await late.evaluate(() => ({ cancels: window.__cancels, spoken: window.__spoken.map((x) => x.text) }));
+  if (tap.cancels !== 0) fail(`audio: idle tap must not cancel() first (got ${tap.cancels})`);
+  if (tap.spoken[0] !== "tres por cuatro es igual a doce") fail(`audio: row 🔊 said ${JSON.stringify(tap.spoken)}`);
+  await late.close();
+
+  // (b) "end" never fires (Chrome GC quirk) — the chant must keep going via the watchdog
+  const lost = await newVoiceless();
+  await lost.addInitScript(lateVoiceStub({ delay: 0, fireEnd: false }));
+  await go("#/estudia/3", lost);
+  await lost.waitForSelector(".ca-chant");
+  await lost.click(".ca-chant");
+  await lost.waitForFunction(() => window.__spoken.length >= 3, null, { timeout: 20000 }).catch(() => {});
+  const n = await lost.evaluate(() => window.__spoken.length);
+  if (n < 3) fail(`audio: chant stalled after ${n} line(s) when "end" never fires`);
+  await lost.click(".ca-chant"); // stop
+  await lost.close();
+  ok("audio: late Chrome voices show 🔊/chant/🎧 without navigation; idle taps don't cancel; chant survives lost end events");
 }
 
 // ---------- voiced context (stubbed local Spanish voice) ----------

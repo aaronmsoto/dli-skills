@@ -190,6 +190,13 @@ extra card, not a rewrite. Spanish operator words: `por` (×),
   nueve…”; “la tabla del tres”, “las tablas de multiplicar”, “producto”,
   “factor”, **“matriz”** for arrays; “¿Cuánto es…?”; future ÷ “entre”;
   no vosotros; numbers as standalone cardinals (“veintiuno”).
+- Spelling note for adults (owner Q, 2026-12-03): number words follow the
+  current RAE/ASALE norm, identical across Latin America, the US and Spain
+  — one word for 16–19 and 21–29 (*dieciséis*, *veintiuno*; the older
+  *diez y seis*, *veinte y uno* are no longer recommended) with required
+  accents on *dieciséis, veintidós, veintitrés, veintiséis*. Regional
+  difference is pronunciation only, so device voices prefer Latin American
+  Spanish (`chooseSpanishVoice` in js/audio.js).
 
 ## 7. Activities & scoring tracks (rule 3)
 
@@ -362,6 +369,7 @@ Binding changes:
 - **A (this build):** everything above for ×, site integration, docs.
 - **B:** UX evaluation + fixes (same method as Cuentos).
 - **C [owner]:** Worker redeploy (calcula-* pages); ElevenLabs clips for
-  the 169 fact phrases + number words (`tools/generate-audio.mjs --calcula`).
+  the 169 fact phrases + number words (`tools/generate-audio.mjs --calcula`;
+  rendered 2026-12-09: 737 clips, 🐢 slow clip only for 🎧 Escucha).
 - **D:** ÷ División as fact families (+ missing-factor items).
 - **E:** Spanish word problems (SME-written), Lola flight reward.

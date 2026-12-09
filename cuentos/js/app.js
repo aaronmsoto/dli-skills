@@ -17,7 +17,7 @@ import * as store from "./storage.js";
 import { STANDARDS_INFO } from "./standards-info.js";
 import { createReader, passagePanel, markedSentence, stopReading, closeBubble, reducedMotion } from "./reader.js";
 import { el, createMenuButton } from "../../js/menu.js";
-import { speak, ttsAvailable, hasClip, initClips } from "../../js/audio.js";
+import { speak, ttsAvailable, hasClip, initClips, voicesSettled, onVoicesChange } from "../../js/audio.js";
 import { createLola } from "../../js/mascot.js";
 import { pageView } from "../../js/beacon.js";
 
@@ -290,7 +290,12 @@ document.addEventListener("keydown", (e) => {
   keyHandler(e);
 });
 
+// Set by the first render: the boot render (after clips + voices settle)
+// must not repaint a screen a hashchange already drew — that would restart a
+// round or re-record a visit (2026-12-02).
+let painted = false;
 function render() {
+  painted = true;
   const route = parseRoute();
   stopReading();
   closeBubble();
@@ -1198,4 +1203,6 @@ function renderFooter() {
 }
 
 // boot: learn whether clips exist, then paint (offline → instant fallback)
-initClips("../audio/").finally(render);
+// Same voice race as Calcula: wait for the voice list, re-render on change.
+Promise.all([initClips("../audio/"), voicesSettled()]).finally(() => { if (!painted) render(); });
+onVoicesChange(() => { if (!["juego", "lee"].includes(parseRoute().screen)) render(); });

@@ -962,6 +962,39 @@ ok("unknown routes fall back to the Biblioteca");
   ok(`axe-core: zero critical/serious across ${routes.length} routes + bubble/miss/results/menu/erase dialog/mapa miss/ordena wrong/info dialog states`);
 }
 
+
+// Real-Chrome-like speech stub: voices arrive LATE (getVoices() → [] until a
+// voiceschanged event), optional "end" never fires, cancel() calls counted.
+const lateVoiceStub = ({ delay = 400, fireEnd = true } = {}) => `(() => {
+  const fakeVoice = { lang: "es-MX", localService: true, name: "Fake ES" };
+  let voices = [];
+  const listeners = [];
+  window.__spoken = []; window.__cancels = 0;
+  const synth = {
+    speaking: false, pending: false,
+    getVoices: () => voices,
+    addEventListener: (ev, fn) => { if (ev === "voiceschanged") listeners.push(fn); },
+    removeEventListener: (ev, fn) => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); },
+    cancel: () => { window.__cancels++; },
+    resume: () => {},
+    speak: (u) => { window.__spoken.push({ text: u.text, at: Date.now() }); ${fireEnd ? "setTimeout(() => u._cbs?.end?.(), 0);" : ""} },
+  };
+  Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; this._cbs = {}; this.addEventListener = (ev, fn) => { this._cbs[ev] = fn; }; };
+  setTimeout(() => { voices = [fakeVoice]; for (const fn of listeners.slice()) fn(); }, ${delay});
+})()`;
+
+// ---------- audio regression (2026-12-02): voices arriving late ----------
+{
+  const late = await newVoiceless();
+  await late.addInitScript(lateVoiceStub({ delay: 400 }));
+  await late.goto(`${BASE}#/lee/leon-raton/1`);
+  await late.waitForSelector(".cu-say", { timeout: 5000 }).catch(() => {});
+  if (!(await late.locator(".cu-say").count())) fail("audio: Lee 🔊 must appear when voices load late (Chrome)");
+  await late.close();
+  ok("audio: Cuentos shows 🔊 when Chrome's voices load after first paint");
+}
+
 // ---------- wrap up ----------
 if (errors.length) fail(`console/page errors: ${JSON.stringify(errors)}`);
 await browser.close();

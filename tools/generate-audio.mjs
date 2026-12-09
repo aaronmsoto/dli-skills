@@ -12,6 +12,13 @@
  *   node tools/generate-audio.mjs --sets 1,2         # specific groups
  *   node tools/generate-audio.mjs --sets all         # full dataset
  *   node tools/generate-audio.mjs --stretch          # M26 stretch phrases (all verbs)
+ *   node tools/generate-audio.mjs --cuentos          # 📚 Cuentos (stories, glossary, Escucha)
+ *   node tools/generate-audio.mjs --calcula          # 🔢 Calcula (169 × facts + number words)
+ *   add --dry-run to any mode: list what is missing and the credit cost, call nothing
+ *
+ * Cuentos/Calcula texts come from tools/audio-texts.mjs. They get the slow
+ * "s" clip only where the app offers 🐢 Despacio (paragraphs, Escucha);
+ * pass --both-speeds to render "s" for every text anyway.
  *
  * Output: audio/clips/<slug>-<hash>.mp3 + audio/manifest.json mapping
  * EXACT spoken text → clip path. Two variants per form: person-prefixed
@@ -25,6 +32,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { SETS } from "../js/verbs.js";
 import { conjugate, conjugateStretch, TENSES, STRETCH_TENSES } from "../js/conjugator.js";
+import { cuentosTexts, calculaTexts } from "./audio-texts.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT = join(ROOT, "audio");
@@ -49,10 +57,6 @@ const FORMAT = process.env.ELEVENLABS_FORMAT || "mp3_22050_32"; // compact; shor
 // and 🐢 despacio play REAL clips at different paces — no playbackRate
 // tricks. 0.70 is ElevenLabs' floor.
 const SPEEDS = { n: 0.85, s: 0.70 };
-if (!KEY) {
-  console.error("ELEVENLABS_API_KEY missing (env or .env). Aborting — nothing generated.");
-  process.exit(1);
-}
 
 // Must match SPEECH_PERSONS in js/app.js (short spoken person words).
 const SPEECH_PERSONS = ["yo", "tú", "él", "nosotros", "vosotros", "ellos"];
@@ -144,7 +148,12 @@ async function run() {
   const samplesOnly = args.includes("--samples");
   const nestOnly = args.includes("--nest");
   const stretchOnly = args.includes("--stretch");
-  const setsArg = args[args.indexOf("--sets") + 1];
+  const setsArg = args.includes("--sets") ? args[args.indexOf("--sets") + 1] : null;
+  const dryRun = args.includes("--dry-run");
+  const bothSpeeds = args.includes("--both-speeds");
+  const ALL = Object.keys(SPEEDS);
+  /** [text, variants[]] — Conjuga modes always get both speeds. */
+  let jobs = null;
   let texts;
   if (samplesOnly) {
     texts = SAMPLES;
@@ -152,24 +161,42 @@ async function run() {
     texts = NEST_PHRASES;
   } else if (stretchOnly) {
     texts = stretchPhrases();
+  } else if (args.includes("--cuentos") || args.includes("--calcula")) {
+    const list = args.includes("--cuentos") ? cuentosTexts() : calculaTexts();
+    jobs = list.map(({ text, slow }) => [text, slow || bothSpeeds ? ALL : ["n"]]);
   } else if (setsArg) {
     const ids = setsArg === "all" ? SETS.map((s) => s.id) : setsArg.split(",").map(Number);
     texts = phrasesForSets(ids);
   } else {
-    console.error("Pass --samples, --nest, --stretch, or --sets 1,2 | --sets all");
+    console.error("Pass --samples, --nest, --stretch, --cuentos, --calcula, or --sets 1,2 | --sets all");
     process.exit(1);
   }
 
-  mkdirSync(CLIPS, { recursive: true });
-  // manifest: text → { n: path, s: path } (normal 0.85 / slow 0.70)
+  jobs ??= texts.map((t) => [t, ALL]);
+  // manifest: text → { n: path, s?: path } (normal 0.85 / slow 0.70)
   const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {};
   const todo = [];
-  for (const text of texts) {
-    for (const v of Object.keys(SPEEDS)) {
+  let wanted = 0;
+  for (const [text, variants] of jobs) {
+    for (const v of variants) {
+      wanted++;
       if (!(manifest[text]?.[v] && existsSync(join(OUT, manifest[text][v])))) todo.push([text, v]);
     }
   }
-  const skipped = texts.length * 2 - todo.length;
+  const skipped = wanted - todo.length;
+  if (dryRun) {
+    const cost = todo.reduce((n, [t]) => n + t.length, 0);
+    const slow = todo.filter(([, v]) => v === "s").length;
+    console.log(`dry run: ${jobs.length} texts, ${todo.length} clips missing (${todo.length - slow} normal, ${slow} slow), ${skipped} present`);
+    console.log(`would use ≈ ${cost} credits (1 per character, ${MODEL})`);
+    for (const [t, v] of todo.slice(0, 8)) console.log(`  ${v}  ${t.length > 90 ? t.slice(0, 87) + "…" : t}`);
+    return;
+  }
+  if (!KEY) {
+    console.error("ELEVENLABS_API_KEY missing (env or .env). Aborting — nothing generated.");
+    process.exit(1);
+  }
+  mkdirSync(CLIPS, { recursive: true });
   let made = 0, chars = 0;
   // small worker pool (Creator tier supports concurrency); manifest
   // checkpoints after every clip so an interrupted run resumes cleanly
@@ -191,7 +218,7 @@ async function run() {
     }
   }
   await Promise.all(Array.from({ length: POOL }, worker));
-  console.log(`done: ${made} generated (${chars} credits ≈ chars), ${skipped} already present, manifest ${Object.keys(manifest).length} texts × 2 speeds`);
+  console.log(`done: ${made} generated (${chars} credits ≈ chars), ${skipped} already present, manifest ${Object.keys(manifest).length} texts`);
 }
 
 run().catch((e) => { console.error(e.message); process.exit(1); });
